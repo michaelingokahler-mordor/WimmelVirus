@@ -2,7 +2,36 @@
 
 [Projektübersicht](../README.md) · [Spielkonzept](spielkonzept.md) · [Namensrecherche](namensrecherche.md)
 
-## Drei Ansichten desselben Platzes
+## Der Diorama-Tisch
+
+Für Wimmelvirus haben wir uns für eine **zusammenhängende Miniaturstadt auf einem Holzsockel** entschieden. Der erhöhte Blick aus der isometrischen Stadtansicht macht die Wege gut lesbar. Das Diorama gibt der Stadt einen sichtbaren Rand. Vom Wimmelbild bleiben die kleinen Geschichten, die man beim Heranzoomen entdeckt.
+
+![Der vollständige Diorama-Tisch mit Wohnviertel, Schule, Krankenhaus, Park und Marktplatz. Die Bedienfelder liegen rechts neben der Stadt.](bilder/diorama-tisch.png)
+
+In der Grundansicht passen alle Viertel auf den Bildschirm. Die hohen Häuser stehen überwiegend hinten. Der Marktplatz, die Haltestellen und die wichtigsten Wege bleiben auch ohne Drehen sichtbar. Am hinteren Tischrand sollen die Figuren ebenso scharf zu erkennen sein wie vorn am Bus.
+
+### Vom ganzen Tisch bis ins Busfenster
+
+Der Zoom soll stufenlos von der Übersicht über einzelne Straßenzüge bis zu den Figuren führen. In der Nahansicht kannst du dem Bus zur nächsten Haltestelle folgen. Beim Heranzoomen an die Schule könnte das Dach durchsichtig werden und den Blick auf die Klassenräume freigeben.
+
+Unten links zeigt der Entwurf die Tasten für Verkleinern, Vergrößern und Drehen. Für den ersten Versuch bieten sich Drehungen um jeweils 90 Grad an. Ein Doppelklick auf den Sockel könnte zur Gesamtansicht zurückführen. Welche Steuerung sich dafür am besten eignet, bleibt zu testen.
+
+### Bedienung und Nachrichten
+
+Auf einem Breitbildschirm bekommt die Stadt ungefähr 78 Prozent der Breite, die rechte Spalte 22 Prozent. Bei jedem Zoom bleiben die Bedienelemente an derselben Stelle.
+
+| Bereich | Inhalt |
+| --- | --- |
+| Rechts oben | Logo, Tag, Uhrzeit, Sonnenstand, Pause und Zeitraffer |
+| Rechts mittig | Einwohnerzahl, vier Gesundheitszähler, Verlaufskurve, Budget, Zufriedenheit und Wirtschaft |
+| Rechts unten | Sechs Maßnahmen in zwei Spalten. Aktive Felder sind mintgrün hinterlegt. |
+| Unterer Bildschirmrand | Laufende Weltnachrichten über die volle Breite |
+
+Die [Sonderausgabe des Stadtboten](bilder/diorama-sonderausgabe.png) legt sich über die abgedunkelte Stadt. Zeitungskopf, roter Stempel, Papierfalz und das gerasterte Titelbild heben sie vom farbigen Modell ab. Die Taste **Weiter** sitzt am unteren Papierrand. Im [Spielkonzept](spielkonzept.md#nachrichten-aus-der-stadt-und-der-welt) stehen Beispiele für Schlagzeilen und Tickertexte.
+
+## Frühere Entwürfe
+
+### Drei Ansichten desselben Platzes
 
 Im Café links sitzen zwei rote Figuren. Zwei weitere warten am gelben Bus. Wer die Ansichten vergleicht, kann zuerst nach diesen vier Figuren suchen und dann den Weg vom Café zur Haltestelle verfolgen.
 
@@ -14,13 +43,7 @@ Im Café links sitzen zwei rote Figuren. Zwei weitere warten am gelben Bus. Wer 
 | **02 · Diorama** | Die ganze Kleinstadt steht als plastische Miniatur auf einem Sockel. Eine Runde hat einen klar begrenzten Schauplatz. | Hinter hohen Gebäuden können Figuren verschwinden. Drehung und Zoom wären denkbar. |
 | **03 · Wimmelbild** | Aus der niedrigeren Perspektive fallen kleine Geschichten auf, etwa die Katze am Fenster oder die Begegnung an der Ampel. | Personen im Hintergrund werden kleiner. Gebäude, Bäume und Menschen verdecken einander häufiger. |
 
-### Empfohlener Versuch
-
-Eine **isometrisch dargestellte 3D-Miniatur** verbindet die ersten beiden Ideen. Die Isometrie beschreibt die Kamera, das Diorama die Gestaltung der Welt. Die gezeichneten Details der dritten Variante geben der Stadt Charakter.
-
-Der Vorschlag ist eine erhöhte Standardansicht, in der die ganze Stadt auf den Bildschirm passt. Wer möchte, zoomt zum Café oder folgt dem Bus. Die wichtigsten Wege bleiben auch ohne Drehen sichtbar. Ob die Kamera frei drehbar sein soll, ist offen. Die drei Illustrationen legen weder die technische Umsetzung noch eine Spiel-Engine fest.
-
-## Stadtansicht und Bedienung
+### Erste Stadtansicht mit Bedienfeldern im Bild
 
 ![Entwurf der Spieloberfläche mit Logo, Stadtwerten, Uhr und sechs Maßnahmen rund um die belebte Stadt.](bilder/stadtansicht.png)
 
@@ -34,7 +57,7 @@ Die Beispielszene spielt am zweiten Tag um 08:30 Uhr. Links öffnet das Café, i
 | Bildmitte | Freie Sicht auf Menschen, Fahrzeuge, Treffpunkte und Gebäude |
 | Unten mittig | Masken, Hygiene, Aufklärung, Impfen, Homeoffice und Lockdown. Das aktive Maskenfeld ist mintgrün hinterlegt. |
 
-Der [Maßnahmenkatalog](spielkonzept.md) beschreibt die sichtbaren Folgen jedes Eingriffs. Die Darstellung weiterer Werte wie Zufriedenheit und Wirtschaft bleibt offen. Ein Vorschlag ist, sie bei der Auswahl einer Maßnahme und in der Schlussbilanz zu zeigen. So bleibt der Platz vor dem Bus frei.
+In diesem frühen Entwurf verdecken die Schaltflächen einen Teil des Platzes vor dem Bus. Die rechte Spalte im aktuellen Entwurf hält den Platz frei und bietet zusätzlich Raum für die Verlaufskurve, Zufriedenheit und Wirtschaft.
 
 ## Wie sich die Stadt lebendig anfühlt
 
@@ -48,19 +71,24 @@ Der [Maßnahmenkatalog](spielkonzept.md) beschreibt die sichtbaren Folgen jedes 
 
 Die Kleinstadt ist der Ausgangspunkt. Für spätere, eventuell freischaltbare Dioramen wurden folgende Motive gesammelt. Die Beispiele skizzieren mögliche Alltagsszenen.
 
-| Schauplatz | Was es zu beobachten gäbe |
-| --- | --- |
-| Kleinstadt | Die Buslinie verbindet Wohnviertel, Platz und Büro. |
-| Großstadt | Mehrere Linien treffen am Bahnhof aufeinander. |
-| Ferieninsel | Eine Fähre bringt Urlaubsgäste zum Hafen. |
-| Bergdorf | Die Seilbahn pendelt zwischen Tal und Bergstation. |
-| Freizeitpark | Warteschlangen wandern von einem Fahrgeschäft zum nächsten. |
-| Kreuzfahrtschiff | Die Passagiere wechseln zwischen Kabinen, Speisesaal und Sonnendeck. |
-| Musikfestival | Bei jedem Programmwechsel zieht das Publikum zu einer anderen Bühne. |
+| Schauplatz | Simuliert | Gleichzeitig sichtbar | Was es zu beobachten gäbe |
+| --- | ---: | ---: | --- |
+| Kleinstadt | 2.500 | 120–180 | Die Buslinie verbindet Wohnviertel, Platz und Büro. |
+| Bergdorf | 500 | 40–70 | Die Seilbahn pendelt zwischen Tal und Bergstation. |
+| Ferieninsel | 5.000 | 150–220 | Eine Fähre bringt Urlaubsgäste zum Hafen. |
+| Großstadt | 10.000 | 180–300 | Mehrere Linien treffen am Bahnhof aufeinander. |
+| Metropole | 50.000 | 250–400 | Zur Stoßzeit füllen sich mehrere Verkehrsknoten gleichzeitig. |
+| Freizeitpark | offen | offen | Warteschlangen wandern von einem Fahrgeschäft zum nächsten. |
+| Kreuzfahrtschiff | offen | offen | Die Passagiere wechseln zwischen Kabinen, Speisesaal und Sonnendeck. |
+| Musikfestival | offen | offen | Bei jedem Programmwechsel zieht das Publikum zu einer anderen Bühne. |
+
+Die Zahlen sind Vorschläge für Spieltests. Wie dicht die Stadt wirken darf und wie groß die Simulation werden kann, ist noch offen.
 
 ## Bildnachweis
 
-Die beiden KI-generierten Konzeptbilder wurden für diese Dokumentation anhand der ursprünglichen Bildentwürfe neu erstellt. Sie zeigen eine mögliche Gestaltung. Die Zahlen in der Oberfläche veranschaulichen die Anzeige und lassen sich nicht durch Abzählen der sichtbaren Figuren prüfen.
+Die vier KI-generierten Konzeptbilder zeigen Gestaltungsentwürfe. Die Zahlen in der Oberfläche veranschaulichen die Anzeige und lassen sich nicht durch Abzählen der sichtbaren Figuren prüfen.
 
+- [Diorama-Tisch mit Statistik und Nachrichtenticker](bilder/diorama-tisch.png) · PNG · 1.672 × 941 Pixel
+- [Sonderausgabe des Stadtboten](bilder/diorama-sonderausgabe.png) · PNG · 1.672 × 941 Pixel
 - [Stadtansicht mit Spieloberfläche](bilder/stadtansicht.png) · PNG · 1.672 × 941 Pixel
 - [Vergleich der drei Perspektiven](bilder/perspektiven.png) · PNG · 1.086 × 1.448 Pixel

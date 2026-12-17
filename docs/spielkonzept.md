@@ -33,7 +33,7 @@ Für die erste Kleinstadt wollen wir **2.500 Einwohner individuell simulieren**.
 
 In der Gesamtansicht sollen tagsüber meist **120 bis 180 Strichmännchen gleichzeitig** zu sehen sein. Wie viele es tatsächlich sind, ergibt sich aus dem Tagesablauf und deinen Entscheidungen. Morgens können an den Haltestellen mehr Menschen zusammenkommen. Nachts oder während eines Lockdowns dürfen die Straßen fast leer sein.
 
-Die Statistik erfasst die ganze Stadt. Im Bild sind am dritten Tag um 08:30 Uhr von den ursprünglich 2.500 Einwohnern 2.284 gesund, 146 krank, 62 genesen und 8 verstorben. Nur ein Teil der 146 Erkrankten ist draußen zu sehen. Ein Klick auf die Schule könnte zum Beispiel zeigen, wie viele Menschen sich gerade dort aufhalten und wie viele davon krank sind.
+Die Statistik erfasst die ganze Stadt. Von den 146 Erkrankten im Konzeptbild ist nur ein Teil draußen zu sehen. Ein Klick auf die Schule könnte zum Beispiel zeigen, wie viele Menschen sich gerade dort aufhalten und wie viele davon krank sind.
 
 ### Tagesablauf und sichtbare Figuren
 
@@ -53,23 +53,61 @@ Im Bus genügt es, die Fahrgäste der jeweiligen Fahrt zuzuordnen. In einem Geb�
 
 Für spätere Städte wollen wir die Simulation mit **10.000 Einwohnern** testen. **50.000** wären ein weiterer Belastungstest. Ein erster Rechenversuch hat nur Ortswechsel und Zähler erfasst. Wie viele Einwohner mit Wegfindung, Begegnungen, Grafik und Zeitraffer flüssig laufen, muss der spielbare Prototyp zeigen.
 
-### Der erste Fall
+## Agentenbasierte SEIRD-Simulation
 
-Ein Ausbruch beginnt mit einer oder wenigen erkrankten Figuren. Begegnungen können zu weiteren Erkrankungen führen. Wer sich neu angesteckt hat, trägt die Krankheit im Laufe des eigenen Tages an andere Orte. Aus wenigen roten Punkten können ganze Gruppen werden. Weitere Ausbrüche sind für neue Runden vorgesehen. Ob es mehrere Wellen innerhalb einer Runde gibt, ist offen.
+Ein Kind fährt morgens mit der Linie 1 zur Schule. Im Bus steckt es sich an. Beim Aussteigen ist es noch blau und kann niemanden anstecken. Erst später wechselt es zu Rot. Wenn du inzwischen Homeoffice eingeführt hast, siehst du schon weniger Fahrgäste, während die rote Kurve noch steigen kann. Die Busfahrt von heute Morgen wirkt nach.
 
-### Was die Farben erzählen
+### Wie aus einzelnen Wegen die Stadtkurve entsteht
 
-Blau und Rot sind die beiden zentralen Signale. Die übrigen Zustände sind Vorschläge für die Auswertung und die Darstellung im Spiel.
+Das **Agentenmodell** beschreibt, wer wem begegnet. Jeder Einwohner ist ein eigener Agent mit einem Haushalt, regelmäßigen Zielen und einem Tagesplan. Kinder treffen in der Schule wieder auf ihre Klasse, Erwachsene im Büro auf ihre Kollegen. In der Linie 1 können Menschen aus verschiedenen Haushalten und Stadtvierteln zusammenkommen. Wenn sich zwei Figuren in der Perspektive des Dioramas überdecken, können sie trotzdem in verschiedenen Stockwerken sein. Für die Begegnung zählt, ob sie zur selben Zeit tatsächlich am selben Ort sind.
 
-| Zustand | Darstellung | Bedeutung im Spiel |
+Das **SEIRD-Modell** beschreibt, in welchem Zustand sich jeder Einwohner befindet. Eine Partie beginnt mit einer oder wenigen infektiösen Figuren. Bei einer passenden Begegnung entscheidet der Zufall mit, ob es zu einer Ansteckung kommt. Deshalb können zwei Partien in derselben Stadt unterschiedlich verlaufen. Ob es mehrere Wellen innerhalb einer Runde geben soll, bleibt offen.
+
+Die Stadtstatistik zählt die einzelnen Einwohner. Daraus entstehen die Verlaufskurve und die Zahlen für den Stadtboten. Wer Homeoffice anordnet, verändert zunächst die Wege der Figuren. Wie sich die Kurve danach entwickelt, ergibt sich aus dem weiteren Spielverlauf.
+
+### Fünf Zustände pro Einwohner
+
+| Kürzel | Zustand | Darstellung und Bedeutung im Spiel |
 | --- | --- | --- |
-| Gesund | Blau, ursprünglich auch Schwarz erwogen | Die Figur geht ihrem Alltag nach. |
-| Krank | Rot, gelegentlich mit kleinen Hustenstrichen | Die Figur kann andere anstecken. |
-| Genesen | Grün | Die Figur hat die Krankheit überstanden und ist im Spiel vorerst immun. |
-| Geimpft | Violett oder kleines Abzeichen | Die Figur hat an der Impfkampagne teilgenommen. |
-| Verstorben | Grau in Statistik und Bilanz | Die Figur nimmt nicht mehr am Stadtleben teil. |
+| **S** · Susceptible | Empfänglich | Blau. Die Person kann sich anstecken. |
+| **E** · Exposed | Angesteckt, noch nicht infektiös | Zunächst ebenfalls blau. Die Person trägt die Infektion bereits in sich, kann sie aber noch nicht weitergeben. |
+| **I** · Infectious | Infektiös | Rot. Die Person kann andere anstecken. Kleine Hustenstriche können die Farbe ergänzen. |
+| **R** · Recovered | Genesen | Grün. Für den ersten Entwurf bleibt die Person bis zum Ende der Runde immun. |
+| **D** · Dead | Verstorben | Grau in Statistik und Bilanz. Die Person nimmt nicht mehr am Stadtleben teil. |
 
-**Vorschlag für eindeutige Zähler.** Eine Impfung kann sich mit anderen Zuständen überschneiden. Deshalb könnte ein Abzeichen die Impfung zeigen, während die Körperfarbe den aktuellen Gesundheitszustand angibt. Wer geimpft und krank ist, bleibt so als rote Figur sichtbar und wird in der Bevölkerung nur einmal gezählt.
+Für die fiktive Krankheit sind zwei Verläufe vorgesehen. Wer wieder gesund wird, durchläuft **S → E → I → R**. Bei einem tödlichen Verlauf folgt auf I der Zustand **D**. Die Phase E endet, sobald die Person ansteckend wird. Der erste Entwurf erfasst den Beginn von Symptomen nicht gesondert und nennt alle Personen in I vereinfacht „krank“.
+
+Eine **Impfung** ist ein zusätzliches Merkmal. Ein Abzeichen kann es unabhängig von der Körperfarbe zeigen. Eine geimpfte Person in I bleibt rot und zählt einmal unter „Krank“.
+
+### Was die vier Zähler verraten
+
+Im Konzeptbild heißt der blaue Zähler noch „Gesund“. Für den ersten Spieltest schlagen wir **„Unauffällig“** vor. So bleibt die Phase E zunächst verborgen, ohne dass die Anzeige alle blauen Figuren als gesund ausweist.
+
+| Anzeige am dritten Tag um 08:30 Uhr | Was die Stadt zählt | Beispiel |
+| --- | --- | ---: |
+| Unauffällig | S und E zusammen | 2.284 |
+| Krank | I, zugleich der Wert der roten Kurve | 146 |
+| Genesen | R | 62 |
+| Verstorben | D | 8 |
+| **Einwohner zu Rundenbeginn** | **S + E + I + R + D** | **2.500** |
+
+Jeder der 2.500 Einwohner gehört zu jedem Zeitpunkt genau einer der fünf Gruppen an. Die Schlagzeile „146 Erkrankte“ meint die 146 aktuell roten Personen in der ganzen Stadt. Ob die Phase E für Spielende verständlich genug ist, wollen wir in der Auswertung prüfen. Dort könnte eine zweite Kurve rückblickend zeigen, wie viele Menschen bereits angesteckt waren, als die Maßnahme begann.
+
+### Wissenschaftliche Grundlagen und Quellen
+
+Die Forschung liefert die Einteilung der Zustände und Vorbilder für den Alltag der Einwohner. Die Dauer der einzelnen Phasen, die Wirkung der Maßnahmen und das Spieltempo stimmen wir für die fiktive Krankheit in Spieltests ab. Wirtschaft, Zufriedenheit und Nachrichten gehören zum Spielentwurf. Die verlinkten Programme dienen als Anschauungsmaterial.
+
+**Vom SIR-Modell zu SEIRD**
+
+- W. O. Kermack und A. G. McKendrick (1927) legten eine Grundlage der mathematischen Epidemiemodellierung. Im klassischen SIR-Modell unterscheidet man empfängliche, infektiöse und aus dem Übertragungsgeschehen ausgeschiedene Personen. [A Contribution to the Mathematical Theory of Epidemics](https://doi.org/10.1098/rspa.1927.0118)
+- Carlos Balsa und Kollegen (2021) beschreiben ein stochastisches SEIR-Modell. Die zusätzliche Phase E erklärt den zeitlichen Abstand zwischen Ansteckung und eigener Infektiosität. [Computational simulation of the COVID-19 epidemic with the SEIR stochastic model](https://pmc.ncbi.nlm.nih.gov/articles/PMC8007662/)
+- Achim Doerre und Gabriele Doblhammer (2022) trennen in ihrem SEIRD-Modell Genesene und Verstorbene. Abbildung 3 zeigt die fünf Gruppen auf Bevölkerungsebene. Für Wimmelvirus übernehmen wir die Gruppen und vereinfachen die möglichen Verläufe pro Figur. [SEIRD-Modell in PLOS ONE, Abb. 3](https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0268119#pone-0268119-g003)
+
+**Vorbilder für die Stadt**
+
+- Elizabeth Hunter, Brian Mac Namee und John Kelleher (2018) kombinierten individuelle Tagesabläufe mit SEIR und verglichen 33 irische Orte. Selbst ähnlich große Orte zeigten unterschiedliche Verläufe. Das gibt uns einen Ansatz für Dioramen, die sich auch bei gleicher Einwohnerzahl unterschiedlich spielen. [An open-data-driven agent-based model to simulate infectious disease outbreaks](https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0208775)
+- John J. Grefenstette und Kollegen (2013) beschreiben im Forschungsprojekt FRED eine künstlich zusammengestellte Bevölkerung mit Haushalten, Schulen und Arbeitsplätzen. Für unsere Stadt sind die wiederkehrenden Begegnungen an diesen Orten besonders interessant. [FRED – A Framework for Reconstructing Epidemic Dynamics](https://pmc.ncbi.nlm.nih.gov/articles/PMC3852955/)
+- Die NetLogo-Lehrmodelle von C. Yang und U. Wilensky (2011) zeigen, wie sich einzelne Figuren und die Kurven der gesamten Bevölkerung gemeinsam beobachten lassen. [epiDEM Basic](https://ccl.northwestern.edu/netlogo/models/epiDEMBasic) · [epiDEM Travel and Control](https://ccl.northwestern.edu/netlogo/models/epiDEMTravelandControl)
 
 ## Entscheidungen während der Runde
 
@@ -154,7 +192,7 @@ Im besten Fall klingt der Ausbruch ab und die Stadt überlebt. Im Extremfall erk
 >
 > 62 % Budget übrig · 78 % Zufriedenheit · 84 % Wirtschaftsleistung
 
-Die Zahl der aktuell Erkrankten kann am Ende null sein, obwohl im Verlauf der Runde Hunderte krank waren. Die Bilanz trennt diese beiden Angaben.
+Die Bilanz zählt alle Personen, die irgendwann in der Runde in I waren, einschließlich der ersten Fälle. Die rote Kurve kann am Ende schon wieder bei null liegen. Solange noch jemand in E ist, kann später eine weitere Figur rot werden. In einer geschlossenen Stadt ohne neue Fälle von außen ist der Ausbruch erst vorbei, wenn E und I beide leer sind.
 
 ## Fragen für einen ersten Spieltest
 
@@ -166,3 +204,4 @@ Die Zahl der aktuell Erkrankten kann am Ende null sein, obwohl im Verlauf der Ru
 6. Reichen drei bis fünf Minuten zum Beobachten und Eingreifen oder spielt sich die Stadt mit zehn bis fünfzehn Minuten besser?
 7. Welche der drei Größen Budget, Zufriedenheit und Wirtschaft verändert tatsächlich eine Entscheidung?
 8. Können Spielende nach der Bilanz sagen, was sie in der nächsten Runde anders machen möchten?
+9. Können Spielende erklären, warum nach dem Leeren der Busse noch neue rote Figuren auftauchen? Hilft ihnen der Rückblick auf die Phase E?

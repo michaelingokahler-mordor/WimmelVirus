@@ -1,6 +1,6 @@
 # Wimmelvirus – Entwicklungsplan
 
-[Projektübersicht](../README.md) · [Spielkonzept](spielkonzept.md) · [Gestaltung](gestaltung.md) · [Arbeitsplan M1](superpowers/plans/2026-12-18-linie-1.md) · [Arbeitsplan M2](superpowers/plans/2026-12-18-stadttag.md)
+[Projektübersicht](../README.md) · [Spielkonzept](spielkonzept.md) · [Gestaltung](gestaltung.md) · [Arbeitsplan M1](superpowers/plans/2026-12-18-linie-1.md) · [Arbeitsplan M2](superpowers/plans/2026-12-18-stadttag.md) · [Arbeitsplan M3](superpowers/plans/2026-12-18-erster-fall.md)
 
 **Stand 18. Dezember 2026** · Der [Stadttag mit 2.500 Einwohnern](../README.md#die-linie-1-ausprobieren) ist spielbar. Die [technischen Prüfungen zum Verkehr und zum Alltag in den Detailansichten](messungen/m2-verkehr.md) sind bestanden. Die erste Busfahrt wurde angespielt. Beobachtungen zur Bedienung ohne Einweisung stehen noch aus.
 
@@ -56,6 +56,8 @@ Die [Gesamtansicht](bilder/diorama-tisch.png) und die [Sonderausgabe](bilder/dio
 **Abnahme:** Zu jedem Prüfzeitpunkt sind alle 2.500 Personen genau einmal verortet. Am selben Spielzeitpunkt stimmen die Belegungen beider Durchläufe überein. Tagsüber sollen meist 120–180 Figuren erkennbar sein. Abweichungen prüfen wir am Tagesplan, ohne zusätzliche Statisten einzublenden.
 
 ## M3 – Der erste Fall
+
+[Arbeitsschritte, Dateien und Tests für M3](superpowers/plans/2026-12-18-erster-fall.md) · Auf der zweiten Fahrt der Linie 1 prüfen wir, ob eine Begegnung im Bus auch dann zählt, wenn gerade das Büro zu sehen ist.
 
 - [ ] **3.1** Die [fünf Zustände aus dem Spielkonzept](spielkonzept.md#fünf-zustände-pro-einwohner) pro Person abbilden. Für die fiktive Krankheit mit einer oder wenigen roten Figuren beginnen. Begegnungen aus dem Stadtzustand ableiten, unabhängig von Kamera und Bildrate.
 - [ ] **3.2** Die vier Stadtzähler und die rote Verlaufskurve anschließen. S und E bleiben gemeinsam blau unter „Unauffällig“, I ist rot, R grün und D grau in der Bilanz. Verstorbene nehmen am Tagesablauf nicht mehr teil.

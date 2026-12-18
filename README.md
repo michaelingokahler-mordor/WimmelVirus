@@ -68,6 +68,7 @@ Die Hintergründe für Stadt, Marktplatz und Büro sind KI-generierte Entwürfe.
 | [Arbeitsplan für M1](docs/superpowers/plans/2026-12-18-linie-1.md) | Prüffälle, technische Umsetzung und offener Spieltest der Linie 1 |
 | [Arbeitsplan für M2](docs/superpowers/plans/2026-12-18-stadttag.md) | Haushalte, Tagespläne, Wege, Belegung der drei Detailansichten und Messung des Morgenverkehrs |
 | [M2 mit Straßenverkehr](docs/messungen/m2-verkehr.md) | Kreisfahrt der Linie 1, Fahrgemeinschaften, animierte Details und getrennte Zählung für die ganze Stadt und den sichtbaren Ausschnitt |
+| [Arbeitsplan für M3](docs/superpowers/plans/2026-12-18-erster-fall.md) | Der erste Fall in der Linie 1, Erkrankte vor Ort, vier Stadtzähler und die rote Verlaufskurve |
 | [Spielkonzept](docs/spielkonzept.md) | Simulation, Tagesablauf, Maßnahmen, Nachrichten und Rundenauswertung |
 | [Stadt und Gestaltung](docs/gestaltung.md) | Diorama-Tisch, inszenierter Zoom, Bedienung, frühere Entwürfe und weitere Szenarien |
 | [Titel und Namensrecherche](docs/namensrecherche.md) | Warum Wimmelvirus auf der Shortlist vorne liegt, frühere Spiele namens Sick City und Registerquellen |

@@ -18,6 +18,7 @@ Am unteren Bildrand laufen die Weltnachrichten. Wenn in der Stadt etwas Besonder
 
 | Dokument | Inhalt |
 | --- | --- |
+| [Entwicklungsplan](docs/entwicklungsplan.md) | Acht Etappen mit Aufgaben und Abnahmekriterien, von der ersten Busfahrt bis zur spielbaren Kleinstadt |
 | [Spielkonzept](docs/spielkonzept.md) | Simulation, Tagesablauf, Maßnahmen, Nachrichten und Rundenauswertung |
 | [Stadt und Gestaltung](docs/gestaltung.md) | Diorama-Tisch, inszenierter Zoom, Bedienung, frühere Entwürfe und weitere Szenarien |
 | [Titel und Namensrecherche](docs/namensrecherche.md) | Warum Wimmelvirus auf der Shortlist vorne liegt, frühere Spiele namens Sick City und Registerquellen |

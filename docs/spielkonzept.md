@@ -1,6 +1,6 @@
 # Spielkonzept
 
-[Projektübersicht](../README.md) · [Gestaltung](gestaltung.md) · [Namensrecherche](namensrecherche.md)
+[Projektübersicht](../README.md) · [Entwicklungsplan](entwicklungsplan.md) · [Gestaltung](gestaltung.md) · [Namensrecherche](namensrecherche.md)
 
 ## Die erste Busfahrt
 

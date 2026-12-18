@@ -72,7 +72,7 @@ Pro Abschnitt nur die genannten Dateien, neue `.gd.uid`-Dateien und den Fortschr
 
 **Schnittstellen** · `class_name Outbreak` erbt von `RefCounted`. `reset(seed_value: int, ids: Array, initial: Dictionary = {}) -> void` legt pro ID einen Eintrag in `phase` an. `initial` enthält Abweichungen von S, etwa `{6: &"I"}`. `due` enthält die nächste fällige Stadtminute für E und I. `advance_due(minute: int) -> Array` gibt die neu verstorbenen IDs zurück.
 
-- [ ] `test_health_phases` mit den IDs 6 und 7 schreiben. Aus E wird erst in der fälligen Minute I. Für I beide Ausgänge prüfen. R und D bleiben bis zum Neustart unverändert.
+- [x] `test_health_phases` mit den IDs 6 und 7 schreiben. Aus E wird erst in der fälligen Minute I. Für I beide Ausgänge prüfen. R und D bleiben bis zum Neustart unverändert.
 
 ```gdscript
 health.reset(42, [6, 7], {6: &"I", 7: &"E"})
@@ -83,11 +83,11 @@ health.advance_due(20)
 check(health.phase[7] == &"I", "test_health_phases: Wechsel fehlt")
 ```
 
-- [ ] Testlauf starten. Die fehlende Zustandsverwaltung muss auffallen.
-- [ ] In `Outbreak` die beiden Wege S → E → I → R und S → E → I → D abbilden. Für den ersten Spielversuch 20 Stadtminuten in E und 180 in I ansetzen. Nur für E und I jeweils einen Folgetermin setzen. Einen eigenen `RandomNumberGenerator` mit dem Startwert zurücksetzen. Die Erzeugung der Stadt und die Animationen verwenden ihn nie.
-- [ ] Für den Test in `first_case.gd` von `Outbreak` erben. Die Entscheidung `ends_in_d(id: int) -> bool` für vorgegebene IDs erzwingen. Den normalen Zufallsentscheid und dessen Spielwert in `outbreak.gd` bündeln. Der Test darf den Ausgang wechseln, ohne die Uhr oder den Zustandswechsel zu ersetzen.
-- [ ] Testlauf wiederholen. Einen Ablauf bis R und einen bis D prüfen. Beim nächsten Aufruf darf dieselbe ID kein zweites Mal als verstorben gemeldet werden. Ein erneutes `reset` entfernt alle alten Termine.
-- [ ] Als `M3.1a · Gesundheitszustände pro Einwohner führen` committen.
+- [x] Testlauf starten. Die fehlende Zustandsverwaltung muss auffallen.
+- [x] In `Outbreak` die beiden Wege S → E → I → R und S → E → I → D abbilden. Für den ersten Spielversuch 20 Stadtminuten in E und 180 in I ansetzen. Nur für E und I jeweils einen Folgetermin setzen. Einen eigenen `RandomNumberGenerator` mit dem Startwert zurücksetzen. Die Erzeugung der Stadt und die Animationen verwenden ihn nie.
+- [x] Für den Test in `first_case.gd` von `Outbreak` erben. Die Entscheidung `ends_in_d(id: int) -> bool` für vorgegebene IDs erzwingen. Den normalen Zufallsentscheid und dessen Spielwert in `outbreak.gd` bündeln. Der Test darf den Ausgang wechseln, ohne die Uhr oder den Zustandswechsel zu ersetzen.
+- [x] Testlauf wiederholen. Einen Ablauf bis R und einen bis D prüfen. Beim nächsten Aufruf darf dieselbe ID kein zweites Mal als verstorben gemeldet werden. Ein erneutes `reset` entfernt alle alten Termine.
+- [x] Als `M3.1a · Gesundheitszustände pro Einwohner führen` committen.
 
 ### Task 3.1b · Wer ist wirklich zusammen unterwegs?
 

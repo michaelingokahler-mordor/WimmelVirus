@@ -35,12 +35,13 @@ func run() -> void:
 	test_day_rollover()
 	test_full_day()
 	await test_morning_replay()
+	test_health_phases()
 	OS.remove_logger(test_log)
 	failures.append_array(test_log.errors)
 	for failure in failures:
 		printerr("FAIL ", failure)
 	if failures.is_empty():
-		print("M2-Tests OK")
+		print("M3-Tests OK")
 	quit(0 if failures.is_empty() else 1)
 
 func check(ok: bool, message: String) -> void:
@@ -678,3 +679,28 @@ func test_morning_replay() -> void:
 	check(completed == [0,12,0,12], "test_morning_replay: Ansichten %s" % [completed])
 	for game in games:
 		game.free()
+
+func test_health_phases() -> void:
+	if not ResourceLoader.exists("res://city/outbreak.gd"):
+		check(false, "test_health_phases: Gesundheitszustände fehlen")
+		return
+	var health = load("res://tests/fixtures/first_case.gd").new()
+	health.fatal = [6]
+	health.reset(42,[6,7,9],{6:&"I",7:&"E"})
+	check(health.phase == {6:&"I",7:&"E",9:&"S"}, "test_health_phases: Start")
+	health.advance_due(19)
+	check(health.phase[7] == &"E", "test_health_phases: zu früh sichtbar")
+	health.advance_due(20)
+	check(health.phase[7] == &"I", "test_health_phases: Wechsel fehlt")
+	check(health.advance_due(179).is_empty() and health.phase[6] == &"I","test_health_phases: vorzeitig beendet")
+	check(health.advance_due(180) == [6] and health.phase[6] == &"D","test_health_phases: Todesfall fehlt")
+	check(health.advance_due(181).is_empty(), "test_health_phases: doppelt")
+	health.advance_due(199)
+	check(health.phase[7] == &"I","test_health_phases: verkürzte Dauer")
+	health.advance_due(200)
+	health.advance_due(500)
+	check(health.phase == {6:&"D",7:&"R",9:&"S"} and health.due.is_empty(), "test_health_phases: Endzustand")
+	health.reset(42,[7],{7:&"E"})
+	health.reset(42,[6,7])
+	health.advance_due(20)
+	check(health.phase == {6:&"S",7:&"S"} and health.due.is_empty(), "test_health_phases: Neustart")

@@ -27,6 +27,7 @@ func run() -> void:
 	await test_restart()
 	await test_stationary_pointer()
 	test_population()
+	test_full_bus()
 	OS.remove_logger(test_log)
 	failures.append_array(test_log.errors)
 	for failure in failures:
@@ -309,3 +310,69 @@ func test_population() -> void:
 	check(s == day.snapshot(), "test_population: Neustart")
 	s.people[7].plan.clear()
 	check(not day.snapshot().people[7].plan.is_empty(), "test_population: veränderliche Referenz")
+
+func commuter(at: int, back := 110) -> Dictionary:
+	return {"home": &"home_0001", "role": &"work", "goal": &"office", "mode": &"bus",
+		"plan": [Population.leg(at,&"office",true),Population.leg(back,&"home_0001",true)]}
+
+func check_transit(s: Dictionary) -> void:
+	for stop in [&"market",&"office"]:
+		var ids: Array = s.queues[stop].duplicate()
+		ids.sort()
+		var occupants: Array = s.members["stop_"+stop].duplicate()
+		occupants.sort()
+		check(ids == occupants, "Haltestelle %s bei %d" % [stop,s.minute])
+	var aboard: Array = s.seats.filter(func(id): return id != 0)
+	aboard.sort()
+	var passengers: Array = s.members.bus.duplicate()
+	passengers.sort()
+	check(aboard == passengers and s.seats.size() == 5, "Sitzplätze bei %d" % s.minute)
+	check(s.walks.size() == s.members.walk.size(), "Fußwege bei %d" % s.minute)
+
+func test_full_bus() -> void:
+	var day := CityDay.new()
+	if not day.has_method("advance_minutes"):
+		check(false, "test_full_bus: Fahrplan fehlt")
+		return
+	var small := {}
+	for id in [1,2,3,4,5,7]:
+		small[id] = commuter(46 + small.size(),136)
+	var reference := CityDay.new()
+	day.reset(42,small)
+	reference.reset(42,small)
+	for t in [59,65,75,90,105,110,140,170,210,218]:
+		day.advance_minutes(t - day.minute)
+		while reference.minute < t:
+			reference.advance_minutes(1)
+			var s := reference.snapshot()
+			check_population(s,[1,2,3,4,5,7])
+			check_transit(s)
+		check(day.snapshot() == reference.snapshot(), "test_full_bus: Zeitsprung bis %s" % t)
+		var now := day.snapshot()
+		if t == 59:
+			check(now.queues.market == [1,2,3,4,5,7], "test_full_bus: Ankunftsfolge")
+			check(now.members.get(&"home_0001",null) == [], "test_full_bus: leere Wohnung fehlt")
+		if t == 65:
+			check(now.last_full == 65, "test_full_bus: Meldung bei Abfahrt")
+			check(now.seats == [1,2,3,4,5] and now.queues.market == [7], "test_full_bus: sechster Fahrgast")
+		if t == 90:
+			check(now.seats.count(7) == 1, "test_full_bus: nächster Bus")
+		if t == 105:
+			check(now.places[7] == &"walk", "test_full_bus: Ausstieg")
+		if t == 110:
+			check(now.places[7] == &"office", "test_full_bus: Büro")
+		if t == 210:
+			check(now.places[7] == &"walk" and now.members.home_0001.size() == 5, "test_full_bus: zweiter Rückweg")
+		if t == 218:
+			check(now.members.home_0001.size() == 6, "test_full_bus: Heimfahrt")
+	day.reset(42,{9:commuter(47), 3:commuter(47)})
+	day.advance_minutes(60)
+	check(day.snapshot().seats[0] == 3, "test_full_bus: Gleichstand")
+	day.reset(42,{1:commuter(47,889)})
+	day.advance_minutes(900)
+	check(day.snapshot().places[1] == &"walk", "test_full_bus: letzter Bus verpasst")
+	day.advance_minutes(80)
+	check(day.snapshot().places[1] == &"home_0001", "test_full_bus: Heimweg zu Fuß")
+	day.reset(42,{1:commuter(200)})
+	day.advance_minutes(65)
+	check(day.snapshot().members.bus.is_empty(), "test_full_bus: leerer Halt")

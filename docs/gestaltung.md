@@ -10,15 +10,17 @@ Für Wimmelvirus haben wir uns für eine **zusammenhängende Miniaturstadt auf e
 
 In der Grundansicht passen alle Viertel auf den Bildschirm. Die hohen Häuser stehen überwiegend hinten. Der Marktplatz, die Haltestellen und die wichtigsten Wege bleiben auch ohne Drehen sichtbar. Am hinteren Tischrand sollen die Figuren ebenso scharf zu erkennen sein wie vorn am Bus.
 
-### Vom ganzen Tisch bis ins Busfenster
+### Inszenierter Zoom zwischen zwei Dioramen
 
-Der Zoom soll stufenlos von der Übersicht über einzelne Straßenzüge bis zu den Figuren führen. In der Nahansicht kannst du dem Bus zur nächsten Haltestelle folgen. Beim Heranzoomen an die Schule könnte das Dach durchsichtig werden und den Blick auf die Klassenräume freigeben.
+Die Gesamtansicht hat einen festen Blickwinkel. Ein dezenter Umriss zeigt beim Überfahren mit der Maus, welches Gebäude, Fahrzeug oder Gelände sich öffnen lässt. Der Bus und das Wartehäuschen sollen auch dann einzeln anwählbar sein, wenn der Bus gerade hält.
 
-Unten links zeigt der Entwurf die Tasten für Verkleinern, Vergrößern und Drehen. Für den ersten Versuch bieten sich Drehungen um jeweils 90 Grad an. Ein Doppelklick auf den Sockel könnte zur Gesamtansicht zurückführen. Welche Steuerung sich dafür am besten eignet, bleibt zu testen.
+Ein Klick auf das Café bringt die gestreifte Markise näher. Während der Rest der Stadt verblasst, erscheint dieselbe Markise über der Terrasse des Detaildioramas. Jetzt sieht man auch die Tische im Innenraum und den Tresen. Solche wiedererkennbaren Details verbinden die beiden Ansichten. Der eigene Bildausschnitt erlaubt es, ein Büro wie ein Puppenhaus zu öffnen oder einen Bus von der Seite zu zeigen.
+
+Im Detaildiorama stehen der Ortsname und die Schaltfläche **Zurück zur Stadt** gut sichtbar am Rand. Die Rückfahrt endet wieder beim ganzen Tisch. Die Tasten für freien Zoom und Drehung unten links im Konzeptbild stammen aus einem früheren Entwurf und entfallen. Das [Spielkonzept](spielkonzept.md#mit-einem-klick-ins-detaildiorama) beschreibt die anklickbaren Orte der ersten Stadt.
 
 ### Bedienung und Nachrichten
 
-Auf einem Breitbildschirm bekommt die Stadt ungefähr 78 Prozent der Breite, die rechte Spalte 22 Prozent. Bei jedem Zoom bleiben die Bedienelemente an derselben Stelle.
+Auf einem Breitbildschirm bekommt das aktuelle Diorama ungefähr 78 Prozent der Breite, die rechte Spalte 22 Prozent. Beim Wechsel bleiben die Bedienelemente an derselben Stelle.
 
 | Bereich | Inhalt |
 | --- | --- |
@@ -67,11 +69,11 @@ In diesem frühen Entwurf verdecken die Schaltflächen einen Teil des Platzes vo
 
 **Tageslicht und Ton.** Morgens hört man Verkehr, auf dem Marktplatz Stimmen und im Park Vögel. Abends gehen die Fensterlichter an. Beim Lockdown bleibt der Brunnen hörbar, während Motoren und Stimmen allmählich verstummen.
 
-## Weitere Schauplätze
+## Weitere Szenarien
 
-Die Kleinstadt ist der Ausgangspunkt. Für spätere, eventuell freischaltbare Dioramen wurden folgende Motive gesammelt. Die Beispiele skizzieren mögliche Alltagsszenen.
+Die Kleinstadt ist das erste Szenario. Jedes weitere Szenario bekommt einen eigenen Tisch und eine Auswahl passender Detaildioramen. Im Bergdorf könnten das die Talstation und die Gondel sein, auf der Ferieninsel der Hafen und das Passagierdeck. Die Zahlen beziehen sich jeweils auf die Gesamtansicht.
 
-| Schauplatz | Simuliert | Gleichzeitig sichtbar | Was es zu beobachten gäbe |
+| Szenario | Simuliert | Gleichzeitig sichtbar | Was es zu beobachten gäbe |
 | --- | ---: | ---: | --- |
 | Kleinstadt | 2.500 | 120–180 | Die Buslinie verbindet Wohnviertel, Platz und Büro. |
 | Bergdorf | 500 | 40–70 | Die Seilbahn pendelt zwischen Tal und Bergstation. |

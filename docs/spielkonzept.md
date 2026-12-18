@@ -8,14 +8,14 @@ Du entdeckst ein rotes Strichmännchen zwischen den blauen auf dem Weg zur Arbei
 
 Beim nächsten Versuch führst du früh eine Maskenpflicht ein. Die Masken sind sofort zu sehen. Ob du damit durch die morgendliche Stoßzeit kommst, zeigt sich erst, wenn die Menschen aus den Büros zur Mittagspause zurückkehren.
 
-Diese kleine Geschichte beschreibt den Kern des Spiels. Man soll einer Figur aus Neugier folgen können und dabei etwas über die ganze Stadt erfahren.
+Vielleicht erkennst du am Café die Figur mit der gelben Tasche aus dem Bus wieder. Solche kleinen Beobachtungen sollen dir zeigen, wie die Orte in der Stadt miteinander verbunden sind.
 
 ## Grundidee
 
 - **Rolle** – Du leitest das Gesundheitsministerium und entscheidest für die ganze Stadt. Die Strichmännchen wählen ihre Wege selbst.
 - **Ziel** – Möglichst viele Menschen sollen den Ausbruch überleben. Wer die Ausbreitung eindämmt und Immunität aufbaut, kann die Stadt durch die Krise bringen.
 - **Dauer** – Der erste Entwurf sieht drei bis fünf Minuten Spielzeit vor. Als längere Variante stehen zehn bis fünfzehn Minuten zur Diskussion. Die Lesezeit während einer Sonderausgabe kommt jeweils hinzu.
-- **Wiederholung** – Nach der Auswertung kannst du dieselbe Stadt mit einer anderen Strategie spielen oder zu einem neuen Schauplatz wechseln.
+- **Wiederholung** – Nach der Auswertung kannst du dieselbe Stadt mit einer anderen Strategie spielen oder ein neues Szenario wählen.
 
 Die Krankheit bleibt fiktiv. Das Spiel veranschaulicht Ansteckungsketten und die Folgen von Entscheidungen. Es liefert keine medizinischen Vorhersagen. Sämtliche Zahlen in den Entwürfen sind Spielbeispiele.
 
@@ -23,9 +23,32 @@ Die Krankheit bleibt fiktiv. Das Spiel veranschaulicht Ansteckungsketten und die
 
 ![Spielansicht mit der Miniaturstadt auf einem Holzsockel, dem gelben Bus im Vordergrund, der Statistik und sechs Maßnahmen rechts sowie dem Nachrichtenticker unten.](bilder/diorama-tisch.png)
 
-In der Grundansicht siehst du die ganze Stadt bis zum Rand des Holzsockels. Du kannst den Weg von den Wohnhäusern über den Marktplatz bis zur Schule überblicken, ohne über eine Karte zu scrollen. Zoomst du näher heran, erkennst du erst die Schlange an der Haltestelle, dann die einzelnen Fahrgäste und schließlich die weißen Masken in den Busfenstern.
+Jede Runde beginnt in der **Gesamtansicht**. Du siehst alle Viertel bis zum Rand des Holzsockels. Auf den Straßen fahren Autos, der gelbe Bus hält am Marktplatz und die Schlange vor dem Café wächst. Von hier aus kannst du die ganze Stadt beobachten und alle Maßnahmen steuern.
 
-Rechts bleiben Uhr, Pause, Zeitraffer, Stadtwerte und die sechs Maßnahmen beim Zoomen an ihrem Platz. Die rote Kurve zeigt, wie sich die Zahl der aktuell Erkrankten entwickelt. Darunter siehst du, wie viel Geld noch da ist und wie es um Zufriedenheit und Wirtschaft steht. Unten läuft der Nachrichtenticker über die gesamte Bildschirmbreite.
+### Mit einem Klick ins Detaildiorama
+
+Fährst du mit dem Mauszeiger über einen anklickbaren Schauplatz, hebt er sich dezent ab. Ein Klick startet den **inszenierten Zoom**. Die Kamera fährt auf den gewählten Ort zu, die übrige Stadt tritt in den Hintergrund und die Ansicht geht fließend in ein eigenes Miniaturmodell über. Jeder Schauplatz hat einen festen Bildausschnitt. Mit **Zurück zur Stadt** fährt die Kamera wieder bis zur Gesamtansicht zurück.
+
+Klickst du an der Haltestelle auf das Wartehäuschen, siehst du, wer in der Schlange steht. Klickst du in der Gesamtansicht auf den Bus selbst, öffnet sich die Seitenwand des Miniaturbusses. Du erkennst die Fahrgäste auf ihren Sitzen und siehst, wer am nächsten Halt aussteigt. Welche Szene du beobachtest, entscheidest du durch die Wahl des Ortes. Freies Zoomen, Drehen und die automatische Verfolgung einzelner Figuren sind für die erste Fassung nicht vorgesehen.
+
+Für die Kleinstadt wollen wir **acht bis zwölf anklickbare Schauplätze** erproben. Welche sich anbieten, hängt vom jeweiligen Szenario ab.
+
+| Schauplatz | Was du aus der Nähe siehst |
+| --- | --- |
+| Haltestelle | Die Warteschlange rückt vor, wenn sich die Bustüren öffnen. |
+| Bus der Linie 1 | Fahrgäste steigen ein, setzen sich oder bleiben im Gang stehen. |
+| Büro | An den Schreibtischen und in der Kaffeeküche wird es nach Einführung von Homeoffice ruhiger. |
+| Wohnung | Die Familie kommt zum Abendessen zusammen. Am Küchentisch steht noch der Arbeitslaptop. |
+| Schule | In der Pause wechseln die Kinder vom Klassenzimmer auf den Hof. |
+| Krankenhaus | Im Wartezimmer füllen sich die Stühle. Das Personal wechselt zwischen den Zimmern. |
+| Café | Auf der Terrasse werden Tische frei, während neue Gäste vor der Tür warten. |
+| Supermarkt | An der Kasse stauen sich die Einkaufswagen. |
+| Park | Kinder schaukeln, ein Hund jagt die Enten vom Teich zum Brunnen. |
+| Fabrik | Beim Schichtwechsel begegnen sich zwei Gruppen vor der Umkleide. |
+
+### Was beim Wechsel sichtbar bleibt
+
+Rechts bleiben Uhr, Pause, Zeitraffer, Stadtwerte und die sechs Maßnahmen an ihrem Platz. Die rote Kurve gilt immer für die ganze Stadt. Darunter siehst du, wie viel Geld noch da ist und wie es um Zufriedenheit und Wirtschaft steht. Unten läuft der Nachrichtenticker weiter. Im Detaildiorama könnte neben dem Ortsnamen zusätzlich die örtliche Belegung stehen, etwa **Büro · 48 anwesend · 3 krank**. Die drei Erkrankten zählen bereits zur Stadtstatistik.
 
 ## Wer in der Stadt lebt
 
@@ -49,7 +72,9 @@ Die folgenden Zahlen sind Richtwerte für die Gestaltung der Gesamtansicht. Sie 
 
 ### Was im Hintergrund weiterläuft
 
-Im Bus genügt es, die Fahrgäste der jeweiligen Fahrt zuzuordnen. In einem Gebäude kann die Simulation festhalten, wer sich in welchem Raum aufhält und wann die nächste Aktivität beginnt. Nur die sichtbaren Figuren brauchen eine laufende Animation. Ein Kameraschwenk oder Zoom darf weder Begegnungen noch die Stadtwerte verändern.
+Alle Dioramen zeigen dieselbe laufende Partie. Für jeden Einwohner hält die Simulation fest, wo er sich aufhält, was er tut und wann seine nächste Aktivität beginnt. Nur die Figuren im aktuellen Bildausschnitt brauchen eine laufende Animation. Beim Öffnen eines Detaildioramas erscheinen dort die Einwohner, die sich zu diesem Zeitpunkt tatsächlich dort aufhalten.
+
+Während du das Büro beobachtest, fährt die Linie 1 weiter. Wer inzwischen ausgestiegen ist, sitzt beim nächsten Blick in den Bus nicht mehr auf seinem Platz. Der Wechsel selbst verbraucht keine zusätzliche Spielzeit und verändert weder Wege noch Begegnungen. Auch eine laufende Pause bleibt beim Wechsel erhalten.
 
 Für spätere Städte wollen wir die Simulation mit **10.000 Einwohnern** testen. **50.000** wären ein weiterer Belastungstest. Ein erster Rechenversuch hat nur Ortswechsel und Zähler erfasst. Wie viele Einwohner mit Wegfindung, Begegnungen, Grafik und Zeitraffer flüssig laufen, muss der spielbare Prototyp zeigen.
 
@@ -144,7 +169,7 @@ Es raschelt, die Uhr bleibt stehen und eine Zeitung landet leicht schräg auf de
 
 ![Der Stadtbote liegt über dem abgedunkelten Diorama. Die Titelseite zeigt die Schlagzeile „146 Erkrankte – Sorge um die Linie 1“, ein Foto der Haltestelle und die Schaltfläche „Weiter“.](bilder/diorama-sonderausgabe.png)
 
-Am dritten Tag meldet die Zeitung **„146 Erkrankte – Sorge um die Linie 1“**. Die Zahl stammt aus der Stadtstatistik. Das gerasterte Schwarz-Weiß-Foto zeigt die volle Haltestelle am Marktplatz. Vor der Bustür fällt eine einzige rote Figur auf. Nach dem Lesen kannst du direkt zur Haltestelle zoomen und beobachten, wohin die Fahrgäste weiterfahren.
+Am dritten Tag meldet die Zeitung **„146 Erkrankte – Sorge um die Linie 1“**. Die Zahl stammt aus der Stadtstatistik. Das gerasterte Schwarz-Weiß-Foto zeigt die volle Haltestelle am Marktplatz. Vor der Bustür fällt eine einzige rote Figur auf. Nach dem Lesen kannst du in der Gesamtansicht die Haltestelle anklicken und nachsehen, ob dort noch immer so viele Menschen warten.
 
 Welche Ausgabe erscheint, hängt vom Verlauf der Partie ab. Datum, Uhrzeit, Zahlen und Schauplatz sollen zur Situation passen. Für das Titelbild könnte das Spiel im entscheidenden Moment selbst eine Aufnahme vom Tisch machen.
 
@@ -196,7 +221,7 @@ Die Bilanz zählt alle Personen, die irgendwann in der Runde in I waren, einschl
 
 ## Fragen für einen ersten Spieltest
 
-1. Kann man vom ersten roten Strichmännchen bis zum nächsten Halt verfolgen, wer im Bus mitgefahren ist?
+1. Erkennen Spielende, dass sie Haltestelle und Bus getrennt anklicken können? Finden sie von beiden Orten zurück zur Stadt?
 2. Erkennen Spielende den Unterschied zwischen Homeoffice und Lockdown allein am Stadtbild?
 3. Lassen sich bei 120 bis 180 sichtbaren Figuren die roten Strichmännchen auch am hinteren Tischrand finden? Bleibt die Haltestelle im Berufsverkehr lesbar?
 4. Verstehen Spielende, warum die Statistik mehr Erkrankte zählt, als sie auf der Straße sehen?
@@ -205,3 +230,4 @@ Die Bilanz zählt alle Personen, die irgendwann in der Runde in I waren, einschl
 7. Welche der drei Größen Budget, Zufriedenheit und Wirtschaft verändert tatsächlich eine Entscheidung?
 8. Können Spielende nach der Bilanz sagen, was sie in der nächsten Runde anders machen möchten?
 9. Können Spielende erklären, warum nach dem Leeren der Busse noch neue rote Figuren auftauchen? Hilft ihnen der Rückblick auf die Phase E?
+10. Erkennt man die Fahrgäste nach dem Einsteigen im Bus wieder? Ist beim Wechsel ins Büro klar, dass die Linie 1 weiterfährt und die rechte Spalte weiterhin die ganze Stadt zeigt?

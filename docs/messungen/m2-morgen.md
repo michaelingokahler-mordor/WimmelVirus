@@ -1,5 +1,7 @@
 # M2 · Morgenverkehr in der Kleinstadt
 
+Diese Messung dokumentiert den Stand vor dem Ausbau der oberen Straße. Für den damaligen Fahrplan und die ursprünglichen Vergleichszeiten dient Commit `97b6210`. Seit der Bus links aus dem Bild fährt, beginnt der Zoom auf den Bus drei Stadtminuten früher. Siehe [M2 mit Straßenverkehr](m2-verkehr.md).
+
 [Arbeitsplan](../superpowers/plans/2026-12-18-stadttag.md) · [Ablauf für M8](../../game/tests/fixtures/morning.json) · [Entwicklungsplan](../entwicklungsplan.md#abnahmeprotokoll)
 
 ## Ein kompletter Stadttag

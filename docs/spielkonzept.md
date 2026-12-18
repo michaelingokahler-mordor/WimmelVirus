@@ -58,6 +58,14 @@ In der Gesamtansicht sollen tagsüber meist **120 bis 180 Strichmännchen gleich
 
 Die Statistik erfasst die ganze Stadt. Von den 146 Erkrankten im Konzeptbild ist nur ein Teil draußen zu sehen. Ein Klick auf die Schule könnte zum Beispiel zeigen, wie viele Menschen sich gerade dort aufhalten und wie viele davon krank sind.
 
+### Wie viel Verkehr auf den Tisch passt
+
+Auf der oberen Straße teilen sich die Einwohner Autos für den Weg zwischen zwei Tiefgaragen. Die Fahrer zählen bei der Belegung mit. Wird nur noch eine Person pro Wagen zugelassen, fahren bestehende Gruppen gemeinsam bis zum Ziel. Die neue Regel gilt ab der nächsten Abfahrt. Auf der unteren Straße fährt die Linie 1 immer nach links. Sie verlässt den Tisch am linken Rand und kommt rechts wieder ins Bild. Die Fahrt läuft dazwischen weiter.
+
+Mit wachsender Stadt darf der Tisch einen Ausschnitt des Verkehrs zeigen. Die Statistik zählt alle Fahrzeuge und alle Personen. Für die Übersicht wählen wir tatsächlich fahrende Autos aus. Die Auswahl soll den Unterschied zwischen einer ruhigen Straße, einer Stoßzeit und vielen Einzelfahrten zeigen. Ein ausgewähltes Auto bleibt bis zur Ausfahrt oder Garage sichtbar. So verschwinden Fahrzeuge nicht mitten auf der Straße, wenn anderswo eines hinzukommt.
+
+Im Nahverkehr zählen die Plätze des simulierten Fahrzeugs. Zeigt ein Detaildiorama beispielsweise acht von 32 Fahrgästen, steht dort **8 von 32 im Bild**. Alle acht gehören zu diesem Bus. Beim Einsteigen gelten alle belegten Plätze. Wer keinen Platz bekommt, wartet auch dann, wenn im gezeichneten Ausschnitt noch ein Sitz frei aussieht. Eine Bezugsperson wie die Figur mit der gelben Tasche soll während ihrer Fahrt erkennbar bleiben. Im Büro verwenden wir dieses Prinzip bereits.
+
 ### Tagesablauf und sichtbare Figuren
 
 Die folgenden Zahlen sind Richtwerte für die Gestaltung der Gesamtansicht. Sie sind weder feste Obergrenzen noch gemessene Leistungswerte.

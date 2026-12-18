@@ -2,7 +2,7 @@
 
 [Projektübersicht](../README.md) · [Spielkonzept](spielkonzept.md) · [Gestaltung](gestaltung.md) · [Arbeitsplan M1](superpowers/plans/2026-12-18-linie-1.md) · [Arbeitsplan M2](superpowers/plans/2026-12-18-stadttag.md)
 
-**Stand 18. Dezember 2026** · Der [Stadttag mit 2.500 Einwohnern](../README.md#die-linie-1-ausprobieren) ist spielbar. Die [technischen Prüfungen für M2](messungen/m2-morgen.md) sind bestanden. Die erste Busfahrt wurde angespielt. Beobachtungen zur Bedienung ohne Einweisung stehen noch aus.
+**Stand 18. Dezember 2026** · Der [Stadttag mit 2.500 Einwohnern](../README.md#die-linie-1-ausprobieren) ist spielbar. Die [technischen Prüfungen zum Verkehr und zum Alltag in den Detailansichten](messungen/m2-verkehr.md) sind bestanden. Die erste Busfahrt wurde angespielt. Beobachtungen zur Bedienung ohne Einweisung stehen noch aus.
 
 **Erstes Ziel:** Auf dem Tisch hält die Linie 1. Du klickst auf das Wartehäuschen, siehst eine Person mit gelber Tasche einsteigen und findest sie anschließend im Bus wieder. Während du ins Büro schaust, fährt der Bus weiter. Zurück auf dem Tisch siehst du, wo er inzwischen ist.
 
@@ -102,6 +102,7 @@ Die [Gesamtansicht](bilder/diorama-tisch.png) und die [Sonderausgabe](bilder/dio
 - [ ] **7.4** Für jeden Ort eine leere und eine belebte Szene prüfen. Park und Fabrik nur ergänzen, wenn sie eine eigene Beobachtung ermöglichen, etwa die Entenmeldung oder den Schichtwechsel.
 - [ ] **7.5** Platzhalter durch zusammenpassende Kulissen, Figuren und Animationen ersetzen. Licht, Fenster, Stadtgeräusche, Brunnen, Bus und Papierrascheln auf Tageszeit und Maßnahmen abstimmen. Lautstärke regelbar machen.
 - [ ] **7.6** Die drei ersten Zoomszenen weiter ausbauen. An der Haltestelle soll jemand zum Bus eilen, im Bus soll man Fahrgäste bis zum Ausstieg verfolgen können. Im Büro sollen Besprechungen, Mittagspause und Feierabend die Arbeitsplätze sichtbar leeren. Bei längerem Zuschauen auf Wiederholungen und sich kreuzende Figuren achten.
+- [ ] **7.7** Für große Szenarien die [sichtbare Verkehrsdichte](spielkonzept.md#wie-viel-verkehr-auf-den-tisch-passt) getrennt von den simulierten Autos und Fahrgästen steuern. Fahrzeuge pro Straßenabschnitt auswählen, Fahrgäste je Fahrzeug. Ausgewählte IDs bis zur Ausfahrt oder zum Ausstieg behalten. Tatsächliche Belegung und gezeigten Ausschnitt im Zoom ausweisen.
 
 **Abnahme:** Mindestens acht Orte lassen sich vom Tisch aus öffnen und wieder verlassen. Ohne Beschriftung erkennt man den jeweils gewählten Ort wieder. Figuren am hinteren Rand, Farben, Symbole und Schaltflächen bleiben auch bei kleinerem Fenster lesbar.
 
@@ -113,6 +114,7 @@ Die [Gesamtansicht](bilder/diorama-tisch.png) und die [Sonderausgabe](bilder/dio
 - [ ] **8.4** Anhand der Spieltests Rundendauer, vorzeitiges Ende, Siegschwelle und mögliche Sterne festlegen. Die wichtigste Wertung bleibt die Zahl der Überlebenden. Beispiele für knappen Sieg, Niederlage und überstandenen Ausbruch prüfen.
 - [ ] **8.5** Den Lasttest aus M2 mit fertiger Grafik und Zeitung wiederholen. Als vorläufiges Ziel bei 1.920 × 1.080 auf dem dokumentierten Testrechner mindestens 30 Bilder pro Sekunde in der morgendlichen Gesamtansicht anstreben. Stockende Übergänge einzeln untersuchen.
 - [ ] **8.6** Eine lokale Testversion exportieren, in einem frischen Ordner ohne Editor starten und bis zur zweiten Partie spielen. Versionsnummer, Bedienung, bekannte Probleme und Pfad zum getesteten Paket festhalten. Den Projektstand in der README aktualisieren.
+- [ ] **8.7** Dieselbe Pendlerfahrt mit vollständiger und ausgedünnter Darstellung vergleichen. Warteschlangen, Sitzvergabe, Ankunftszeiten und Stadtzahlen müssen gleich bleiben. Mit einer Testperson prüfen, ob sie auch bei reduzierter Darstellung eine volle Linie und die Zunahme von Einzelfahrten erkennt.
 
 **Abnahme:** Eine außenstehende Person kann die Testversion starten, ohne Erklärung eine Runde beenden und mit derselben Stadt neu beginnen. Für die offenen Entscheidungen liegt ein begründetes Ergebnis vor. Verbleibende Probleme sind mit Schritten zum Nachstellen erfasst.
 
@@ -136,6 +138,7 @@ Beim Abschluss einer Etappe eine Zeile ergänzen. Bei einem offenen Problem die 
 | M1 · Technik | 18.12.2026 · Windows x64, `Wimmelvirus-M1.exe` | Beide Auflösungen geprüft. Bus und Haltestelle sind getrennt anwählbar. Alle 30 Zustände mit und ohne Kamerafahrt stimmen überein. Wechsel bei Pause funktioniert. Windows-Start ohne Grafik geprüft. | **Abnahme offen.** Eine Person ohne Einweisung spielen lassen. Gefundene Orte, Wiedererkennen der Tasche und Rückweg aus dem Büro dokumentieren. |
 | M1 · Spieltest | 18.12.2026 · Linie 1, Stand `e422f75` | Erste Fahrt angespielt. | Die Beobachtungen zur Bedienung ohne Einweisung stehen noch aus. |
 | M2 · Stadttag | 18.12.2026 · `97b6210` | 15 Tests bestanden. 1.441 Minutenstände mit je 2.500 eindeutigen IDs. Fünf Bildpaare bei 720p und 1080p geprüft. 32 von 48 Tagesproben im Zielbereich. In vier Läufen alle 151 Stadtminuten identisch. | [Messwerte und Sichtprüfung](messungen/m2-morgen.md) für M8 aufbewahren. An Kreuzungen können Figuren einander verdecken. Wiedererkennen der Tasche mit einer Testperson prüfen. |
+| M2 · Verkehr und Detailansichten | 18.12.2026 · `26d6225` | 18 Tests bestanden. Für 588 Personenfahrten waren mit Fahrgemeinschaften 337 Autofahrten nötig, bei Einzelbelegung 588. Alle 24 Zoomwechsel abgeschlossen. | [Messbericht](messungen/m2-verkehr.md) für M8. Belegung und Lesbarkeit bei mehr Verkehr vergleichen. Bei längerem Spiel die Wiederholungen im Büro beobachten. |
 
 ## Nach der ersten Testversion
 

@@ -67,6 +67,10 @@ In diesem frühen Entwurf verdecken die Schaltflächen einen Teil des Platzes vo
 
 **Bewegung.** Wenn der Bus hält, öffnen sich die Türen. Figuren steigen aus, die Schlange rückt auf und ein Radfahrer wartet an der Ampel. Kinder schaukeln im Park, im Brunnen plätschert Wasser. Die Stadt soll auch dann interessant bleiben, wenn man eine Weile nur zuschaut. Kleine Gedankenblasen könnten einzelne Situationen erklären.
 
+Die Linie 1 zeigt immer mit der Fahrerkabine nach links. Am linken Straßenende verschwindet auch das Heck, bevor rechts die Front erscheint. Wer währenddessen im Bus bleibt, sieht die Kulisse weiterziehen. Die obere Straße verbindet zwei mit **P** gekennzeichnete Tiefgaragen. Durch die Fenster sieht man, ob jemand allein fährt oder Mitfahrer dabeihat.
+
+Im Detail entstehen kleine Handlungen aus der Situation. Beim Einstieg rückt die nächste Person auf. Im Bus lesen einige Fahrgäste, andere schauen aufs Handy. Im Büro tippt jemand am Laptop, ein Kollege bringt Papiere, am Wasserspender holt sich jemand einen Becher. Die Personen behalten ihre Identität, auch wenn nur ein Teil eines größeren Raums zu sehen ist.
+
 **Tageslicht und Ton.** Morgens hört man Verkehr, auf dem Marktplatz Stimmen und im Park Vögel. Abends gehen die Fensterlichter an. Beim Lockdown bleibt der Brunnen hörbar, während Motoren und Stimmen allmählich verstummen.
 
 ## Weitere Szenarien

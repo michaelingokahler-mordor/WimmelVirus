@@ -38,7 +38,7 @@ static func generate(seed_value: int) -> Dictionary:
 			role = &"pupil"
 			goal = &"school"
 			var end := rng.randi_range(400, 565)
-			plan = [leg(rng.randi_range(42,120),goal), leg(end,home)]
+			plan = [leg(rng.randi_range(45,123),goal), leg(end,home)]
 			if rng.randf() < 0.6:
 				plan.append_array([leg(end+45,&"park"), leg(end+120,home)])
 		elif chance < 0.64:
@@ -62,6 +62,19 @@ static func generate(seed_value: int) -> Dictionary:
 			var out := rng.randi_range(100,300)
 			var visit := rng.randi_range(409,843)
 			plan = [leg(out,goal), leg(out+65,home), leg(visit,&"market"), leg(visit+65,home)]
+		# Pool longer cross-town trips. The lunch break remains a walking trip.
+		var west := Routes.west_home(home)
+		if mode == &"walk" and west and (role in [&"shift",&"night"] or (role == &"work" and plan[0].at <= 180)) and id%4 == 1:
+			mode = &"car"
+			plan[0].garage = &"garage_west"
+			plan[-1].garage = &"garage_east"
+		elif not west and role == &"local" and id%5 == 0:
+			mode = &"car"
+			# Later departures for shopping keep the garage clear for commuters.
+			plan[0].at += 40
+			plan[1].at += 40
+			for i in plan.size():
+				plan[i].garage = &"garage_east" if i%2 == 0 else &"garage_west"
 		residents[id] = {"home": home, "role": role, "goal": goal, "mode": mode, "plan": plan}
 	return residents
 

@@ -3,12 +3,16 @@ extends Control
 const DESIGN := Vector2(1536, 1024)
 const Shelter := preload("res://views/shelter.gd")
 var street := preload("res://views/street.gd").new()
+var upper_road := preload("res://views/upper_road.gd").new()
 var light := preload("res://views/lighting.gd").new()
 var crowd := preload("res://views/crowd.gd").new()
 var hovered: StringName
 var inside := false
 
 func _ready() -> void:
+	upper_road.name = "UpperRoad"
+	upper_road.mouse_filter = MOUSE_FILTER_IGNORE
+	$World.add_child(upper_road)
 	$World.add_child(light)
 	crowd.mouse_filter = MOUSE_FILTER_IGNORE
 	$World.add_child(crowd)
@@ -33,17 +37,20 @@ func _ready() -> void:
 	_fit()
 
 func render(state: Dictionary) -> void:
+	upper_road.state = state
 	street.state = state
 	crowd.state = state
 	light.render(state)
 	var dusk := Color.WHITE.lerp(Color("97b7e5"),state.dark)
 	street.self_modulate = dusk
 	for item in $World.get_children():
-		if item != light and item != $World/Town:
+		if item != light and item != $World/Town and item != upper_road:
 			item.self_modulate = dusk
+	upper_road.self_modulate = $World/Town.self_modulate.lerp(dusk,0.28)
 	if $Navigation.visible:
 		$Navigation.render(state)
 	if not $Navigation.visible or $Navigation.moving:
+		upper_road.queue_redraw()
 		street.queue_redraw()
 		crowd.queue_redraw()
 		if inside:

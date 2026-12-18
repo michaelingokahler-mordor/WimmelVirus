@@ -53,7 +53,9 @@ func sync_minute(day: CityDay) -> void:
 	var m := day.members
 	var away: int = m.school.size()+m.office.size()+m.workshop.size()+m.cafe.size()+m.market.size()+m.park.size()
 	var out: int = m.walk.size()+m.bus.size()+m.stop_market.size()+m.stop_office.size()
+	out += m.car.size()+m.garage_west.size()+m.garage_east.size()
 	var counts := {"stop":m.stop_market.size(),"office":m.office.size(),"bus":m.bus.size(),
+		"cars":day.cars.size(),"riders":m.car.size(),"west":m.garage_west.size(),"east":m.garage_east.size(),
 		"home":day.people.size()-out-away,"away":away,"out":out}
 	var still := {}
 	var office := _occupants(day,&"office",12)
@@ -79,6 +81,15 @@ func build(day: CityDay, fraction: float) -> Dictionary:
 	frame.now = day.minute + fraction
 	frame.dark = smoothstep(770,910,frame.now) * (1.0-smoothstep(1370,1440,frame.now))
 	var sources := {}
+	frame.cars = []
+	frame.car_limit = day.car_limit
+	for driver in day.cars:
+		var car: Dictionary = day.cars[driver]
+		var travel: float = (frame.now-car.start)/CityDay.DRIVE_TIME
+		var x := lerpf(134.0,1402.0,travel if car.eastbound else 1.0-travel)
+		frame.cars.append({"ids":car.ids,"x":x,"eastbound":car.eastbound})
+		for id in car.ids:
+			sources[id] = &"car"
 	var silhouettes := []
 	for id in frame.still:
 		var item: Dictionary = frame.still[id]
@@ -106,7 +117,13 @@ func build(day: CityDay, fraction: float) -> Dictionary:
 
 func _add_walker(day: CityDay, id: int, now: float, occupied: Dictionary, figures: Array, sources: Dictionary) -> void:
 	var pos := Routes.position_on(day.walks[id],now)
-	pos += Vector2((id*23)%31 - 15,(id*13)%31 - 15)
+	# Four pedestrian underpasses connect the two sides of the upper road.
+	if pos.y > 241 and pos.y < 302:
+		return
+	var jitter := Vector2((id*23)%31 - 15,(id*13)%31 - 15)
+	if pos.y <= 241:
+		jitter.y = minf(jitter.y,240-pos.y)
+	pos += jitter
 	# Only one body is readable at the same spot. Suppress the covered sprite
 	# without changing its position, destination, membership or arrival time.
 	var scaled := pos / Vector2(10.5,13)

@@ -29,6 +29,7 @@ func run() -> void:
 	await test_stationary_pointer()
 	test_population()
 	test_full_bus()
+	test_cars()
 	test_stable_places()
 	test_day_rollover()
 	test_full_day()
@@ -400,6 +401,57 @@ func test_full_bus() -> void:
 	day.advance_minutes(620)
 	check(day.members.bus.size() == 5 and day.queues.office.is_empty(), "test_full_bus: freier Platz um 16:20")
 
+func test_cars() -> void:
+	var main = load("res://main.tscn").instantiate()
+	root.add_child(main)
+	main.set_process(false)
+	var day = main.day
+	check(main.get_node_or_null("Table/World/UpperRoad") != null, "test_cars: obere Straße und Tiefgaragen fehlen")
+	var group := {}
+	for t in range(1,241):
+		main.advance_time(0.5)
+		for car in day.cars.values():
+			if car.ids.size() == 3:
+				group = car.duplicate(true)
+				break
+		if not group.is_empty():
+			break
+	check(not group.is_empty(), "test_cars: keine Fahrgemeinschaft zur Arbeit")
+	main.get_node("%Pause").pressed.emit()
+	main.get_node("%Solo").pressed.emit()
+	check(day.car_limit == 1 and main.get_node("%Solo").button_pressed, "test_cars: Einzelbelegung")
+	if not group.is_empty():
+		check(day.cars[group.ids[0]] == group, "test_cars: laufende Fahrt verändert")
+	var cut: int = day.minute
+	var held: Dictionary = day.snapshot()
+	main.advance_time(15)
+	check(day.snapshot() == held, "test_cars: Pause")
+	var starts := 0
+	var east := false
+	var west := false
+	for t in range(cut+1,1441):
+		day.advance_minutes(1)
+		for car in day.cars.values():
+			if car.start == t:
+				check(car.ids.size() == 1, "test_cars: Mitfahrer trotz Beschränkung")
+				starts += 1
+				east = east or car.eastbound
+				west = west or not car.eastbound
+	check(starts > 0 and east and west, "test_cars: Gegenverkehr")
+	check(day.members.car.is_empty() and day.members.garage_west.is_empty() and day.members.garage_east.is_empty(), "test_cars: Heimwege")
+	main.get_node("%Reset").pressed.emit()
+	check(day.car_limit == 3 and day.cars.is_empty() and main.get_node("%Shared").button_pressed, "test_cars: Neustart")
+	main.advance_time(45)
+	var normal: int = day.cars.size()
+	main.get_node("%Reset").pressed.emit()
+	main.get_node("%Solo").pressed.emit()
+	main.advance_time(45)
+	check(day.cars.size() > normal and day.cars.size() == day.members.car.size(), "test_cars: mehr Autos bei Einzelbelegung")
+	main.get_node("%Shared").pressed.emit()
+	main.advance_time(14)
+	check(day.members.car.size() > day.cars.size(), "test_cars: Fahrgemeinschaft nach Lockerung")
+	main.free()
+
 func test_stable_places() -> void:
 	var day := CityDay.new()
 	var projection := CityFrame.new()
@@ -425,6 +477,8 @@ func test_stable_places() -> void:
 
 func drawn_once(frame: Dictionary) -> bool:
 	var drawn := []
+	for car in frame.get("cars",[]):
+		drawn.append_array(car.ids)
 	for item in frame.figures:
 		drawn.append(item.id)
 	for line in frame.queues.values():
@@ -460,6 +514,7 @@ func test_full_day() -> void:
 	day.reset(42)
 	var samples := []
 	var hits := 0
+	var longest_queue := 0
 	for t in range(1441):
 		var state := day.state()
 		var frame := projection.build(day,0.0)
@@ -477,6 +532,19 @@ func test_full_day() -> void:
 			check(not Rect2(272,626,202,109).has_point(frame.still[7].pos), "test_full_day: Tasche hinter Haltestelle")
 		check_population(state,expected)
 		check_transit(state)
+		var drivers := []
+		for car in state.cars.values():
+			drivers.append_array(car.ids)
+			check(car.ids.size() >= 1 and car.ids.size() <= 3,"test_full_day: Sitze im Auto")
+		var members: Array = state.members.car.duplicate()
+		members.sort()
+		drivers.sort()
+		check(drivers == members,"test_full_day: Personen im Auto bei %s" % t)
+		longest_queue = maxi(longest_queue,maxi(state.members.garage_west.size(),state.members.garage_east.size()))
+		var transit := members.size()
+		for place in [&"walk",&"bus",&"stop_market",&"stop_office",&"garage_east",&"garage_west"]:
+			transit += state.members[place].size()
+		check(frame.counts.out == transit, "test_full_day: Verkehr")
 		check(frame.counts.home+frame.counts.out+frame.counts.away == 2500, "test_full_day: Summe")
 		check(drawn_once(frame), "test_full_day: doppelte Darstellung bei %d" % t)
 		for id in frame.visible_ids:
@@ -494,6 +562,10 @@ func test_full_day() -> void:
 		if t != 1440:
 			day.advance_minutes(1)
 	print("Tagesstichproben 120–180: %d/48" % hits)
+	check(longest_queue < 20, "test_full_day: überfüllte Tiefgarage im Normalbetrieb (%d)" % longest_queue)
+	for t in [90,240,390,690,1020]:
+		var target: Array = {90:[160,220],240:[80,120],390:[140,180],690:[100,150],1020:[10,30]}[t]
+		check(samples[t].visible >= target[0] and samples[t].visible <= target[1], "test_full_day: Verkehr um %s" % samples[t].clock)
 	var end := day.snapshot()
 	day.advance_minutes(1)
 	check(day.minute == 1440 and day.snapshot() == end, "test_full_day: Tagesende")

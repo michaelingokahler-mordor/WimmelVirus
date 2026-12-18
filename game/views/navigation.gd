@@ -39,6 +39,7 @@ func back_to_table() -> void:
 	if moving or not detail:
 		return
 	world.show()
+	table.upper_road.queue_redraw()
 	table.street.queue_redraw()
 	table.crowd.queue_redraw()
 	_transition(0.0)

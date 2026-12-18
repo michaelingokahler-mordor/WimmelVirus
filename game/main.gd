@@ -11,6 +11,7 @@ func _ready() -> void:
 	resized.connect(_fit)
 	$Sidebar/PanelArt.speed_selected.connect(_speed_selected)
 	$Sidebar/PanelArt.restart.connect(_restart)
+	$Sidebar/PanelArt.capacity_selected.connect(_capacity_selected)
 	_fit()
 	_render()
 
@@ -36,6 +37,10 @@ func _restart() -> void:
 	fraction = 0.0
 	$Table/Navigation.reset_view()
 	_speed_selected(1.0)
+
+func _capacity_selected(seats: int) -> void:
+	day.set_car_limit(seats)
+	_render()
 
 func _speed_selected(value: float) -> void:
 	speed = value

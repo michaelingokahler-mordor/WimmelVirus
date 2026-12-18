@@ -2,7 +2,10 @@ class_name CityDay
 extends RefCounted
 
 const END := 1440
-const SITES := [&"office",&"school",&"cafe",&"park",&"workshop",&"market",&"stop_market",&"stop_office",&"walk",&"bus"]
+const SITES := [&"office",&"school",&"cafe",&"park",&"workshop",&"market",&"stop_market",&"stop_office",&"walk",&"bus",&"garage_west",&"garage_east",&"car"]
+const GARAGES := [&"garage_west",&"garage_east"]
+const DRIVE_TIME := 14
+const CAR_SEATS := 3
 const STOPS := {&"market":&"stop_market",&"office":&"stop_office"}
 
 var minute := 0
@@ -12,6 +15,8 @@ var members := {}
 var walks := {}
 var queues := {}
 var seats := []
+var cars := {}
+var car_limit := CAR_SEATS
 var last_full := -1
 var routes := Routes.new()
 var _departures := {}
@@ -27,6 +32,8 @@ func reset(seed_value: int, roster: Dictionary = {}) -> void:
 	walks = {}
 	queues = {&"market":[],&"office":[]}
 	seats = [0,0,0,0,0]
+	cars = {}
+	car_limit = CAR_SEATS
 	_departures.clear()
 	_arrivals.clear()
 	_next.clear()
@@ -75,7 +82,7 @@ func _tick() -> void:
 			_move(id,target)
 			if target == &"stop_market" or target == &"stop_office":
 				queues[&"market" if target == &"stop_market" else &"office"].append(id)
-			else:
+			elif not target in GARAGES:
 				_destinations.erase(id)
 				_schedule(id)
 		_arrivals.erase(minute)
@@ -84,12 +91,15 @@ func _tick() -> void:
 			var leg: Dictionary = people[id].plan[_next[id]]
 			_next[id] += 1
 			_destinations[id] = leg.target
-			if leg.bus and minute < Line1.LAST:
+			if leg.has("garage"):
+				_walk(id,places[id],leg.garage)
+			elif leg.bus and minute < Line1.LAST:
 				var homeward: bool = places[id] == &"office"
 				_walk(id,places[id],&"stop_office" if homeward else &"stop_market",5 if homeward else 8)
 			else:
 				_walk(id,places[id],leg.target)
 		_departures.erase(minute)
+	_drive()
 	var waiting: Array = queues[bus.stop]
 	# Stagger boarding, then take everyone who fits before closing the doors.
 	while bus.open and not waiting.is_empty():
@@ -108,6 +118,31 @@ func _tick() -> void:
 			for id in queue:
 				_walk(id,places[id],_destinations[id])
 			queue.clear()
+
+func set_car_limit(limit: int) -> void:
+	car_limit = clampi(limit,1,CAR_SEATS)
+
+func _drive() -> void:
+	# Each vehicle is identified by its driver. Park first, then walk to the
+	# destination stored for each individual, including separate home addresses.
+	for driver in cars.keys():
+		var car: Dictionary = cars[driver]
+		if minute == car.start + DRIVE_TIME:
+			var garage := &"garage_east" if car.eastbound else &"garage_west"
+			for id in car.ids:
+				_walk(id,garage,_destinations[id])
+			cars.erase(driver)
+	# The garage membership is already ordered by arrival time and ID.
+	# A change of capacity affects departures only, never active passengers.
+	for garage in GARAGES:
+		var waiting: Array = members[garage]
+		var eastbound: bool = garage == &"garage_west"
+		if waiting.is_empty() or (minute + (0 if eastbound else 1)) % car_limit != 0:
+			continue
+		var ids := waiting.slice(0,car_limit)
+		cars[ids[0]] = {"start":minute,"eastbound":eastbound,"ids":ids}
+		for id in ids:
+			_move(id,&"car")
 
 func _walk(id: int, origin: StringName, target: StringName, duration := 0) -> void:
 	var points := routes.path(origin,target)
@@ -135,7 +170,7 @@ func _rebuild_members() -> void:
 func state() -> Dictionary:
 	return {"minute":minute,"places":places,"members":members,
 		"walks":walks,"queues":queues,"seats":seats,"next":_next,
-		"destinations":_destinations,"last_full":last_full}
+		"destinations":_destinations,"last_full":last_full,"cars":cars,"car_limit":car_limit}
 
 func snapshot() -> Dictionary:
 	var s := state()

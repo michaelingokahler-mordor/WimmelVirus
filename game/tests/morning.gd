@@ -3,7 +3,7 @@ extends SceneTree
 ## so that copying the day never distorts the intervals measured here.
 
 const INPUT := "res://tests/fixtures/morning.json"
-const DIR := "res://../build/"
+const DIR := "res://../build/m3-morgen/"
 var failures: Array[String] = []
 
 func _initialize() -> void:
@@ -27,7 +27,7 @@ func run() -> void:
 			var data := await measure(spec,speed,tour,folder)
 			result.runs.append(data)
 			print(JSON.stringify(data))
-	var summary := FileAccess.open(folder.path_join("m2-morgen.json"),FileAccess.WRITE)
+	var summary := FileAccess.open(folder.path_join("m3-morgen.json"),FileAccess.WRITE)
 	if not summary:
 		quit(1)
 		return
@@ -45,7 +45,9 @@ func measure(spec: Dictionary, speed: int, tour: bool, folder: String) -> Dictio
 	var game = load("res://main.tscn").instantiate()
 	root.add_child(game)
 	var nav = game.get_node("Table/Navigation")
-	game.day.reset(int(spec.seed))
+	game.day.reset(int(spec.seed),{},game.initial_health)
+	if game.day.stats.sick != 1:
+		failures.append("Der erste Fall fehlt am Morgen")
 	game.get_node("%Double" if speed == 2 else "%Normal").pressed.emit()
 	game.advance_time((spec.start-6)/(speed*2.0))
 	var label := "%dx-%s" % [speed, "zoom" if tour else "stadt"]
@@ -104,7 +106,7 @@ func measure(spec: Dictionary, speed: int, tour: bool, folder: String) -> Dictio
 		failures.append(label+" unvollständige Übergänge")
 	game.queue_free()
 	await process_frame
-	var file := FileAccess.open(folder.path_join("m2-"+label+".csv"),FileAccess.WRITE)
+	var file := FileAccess.open(folder.path_join("m3-"+label+".csv"),FileAccess.WRITE)
 	if file:
 		file.store_csv_line(["frame","minute","view","transition","ms"])
 		for row in rows:

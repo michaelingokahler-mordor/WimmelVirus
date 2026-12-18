@@ -2,7 +2,7 @@
 
 [Projektübersicht](../README.md) · [Spielkonzept](spielkonzept.md) · [Gestaltung](gestaltung.md) · [Arbeitsplan M1](superpowers/plans/2026-12-18-linie-1.md) · [Arbeitsplan M2](superpowers/plans/2026-12-18-stadttag.md) · [Arbeitsplan M3](superpowers/plans/2026-12-18-erster-fall.md)
 
-**Stand 18. Dezember 2026** · Der [Stadttag mit 2.500 Einwohnern](../README.md#die-linie-1-ausprobieren) ist spielbar. Die [technischen Prüfungen zum Verkehr und zum Alltag in den Detailansichten](messungen/m2-verkehr.md) sind bestanden. Die erste Busfahrt wurde angespielt. Beobachtungen zur Bedienung ohne Einweisung stehen noch aus.
+**Stand 18. Dezember 2026** · [Der erste Fall](../README.md#die-zweite-busfahrt-nachspielen) ist spielbar. Der [M3-Testbericht](messungen/m3-erster-fall.md) dokumentiert die Ortszahlen, den Stadtverlauf und die Zeitmessungen. Die Beobachtung mit einer Person ohne Einweisung steht noch aus.
 
 **Erstes Ziel:** Auf dem Tisch hält die Linie 1. Du klickst auf das Wartehäuschen, siehst eine Person mit gelber Tasche einsteigen und findest sie anschließend im Bus wieder. Während du ins Büro schaust, fährt der Bus weiter. Zurück auf dem Tisch siehst du, wo er inzwischen ist.
 
@@ -62,7 +62,7 @@ Die [Gesamtansicht](bilder/diorama-tisch.png) und die [Sonderausgabe](bilder/dio
 - [x] **3.1** Die [fünf Zustände aus dem Spielkonzept](spielkonzept.md#fünf-zustände-pro-einwohner) pro Person abbilden. Für die fiktive Krankheit mit einer oder wenigen roten Figuren beginnen. Begegnungen aus dem Stadtzustand ableiten, unabhängig von Kamera und Bildrate.
 - [x] **3.2** Die vier Stadtzähler und die rote Verlaufskurve anschließen. S und E bleiben gemeinsam blau unter „Unauffällig“, I ist rot, R grün und D grau in der Bilanz. Verstorbene nehmen am Tagesablauf nicht mehr teil.
 - [x] **3.3** Erkrankte vor Ort, aktuell Erkrankte in der ganzen Stadt und alle jemals Erkrankten getrennt zählen. Den Verlauf von E für den Rückblick aufzeichnen.
-- [ ] **3.4** Einen vorgegebenen Teststand mit 2.284 unauffälligen, 146 kranken, 62 genesenen und 8 verstorbenen Personen prüfen. Zusätzlich einen Stand mit I = 0 und E > 0 abspielen.
+- [x] **3.4** Einen vorgegebenen Teststand mit 2.284 unauffälligen, 146 kranken, 62 genesenen und 8 verstorbenen Personen prüfen. Zusätzlich einen Stand mit I = 0 und E > 0 abspielen.
 
 **Abnahme:** Die vier Zähler ergeben immer 2.500. Die Kurve zeigt im Teststand 146, auch wenn gerade ein leeres Büro offen ist. Bei verbleibenden Personen in E gilt der Ausbruch weiter als aktiv. Gleicher Startwert und gleiche Eingaben liefern denselben Verlauf.
 
@@ -141,6 +141,7 @@ Beim Abschluss einer Etappe eine Zeile ergänzen. Bei einem offenen Problem die 
 | M1 · Spieltest | 18.12.2026 · Linie 1, Stand `e422f75` | Erste Fahrt angespielt. | Die Beobachtungen zur Bedienung ohne Einweisung stehen noch aus. |
 | M2 · Stadttag | 18.12.2026 · `97b6210` | 15 Tests bestanden. 1.441 Minutenstände mit je 2.500 eindeutigen IDs. Fünf Bildpaare bei 720p und 1080p geprüft. 32 von 48 Tagesproben im Zielbereich. In vier Läufen alle 151 Stadtminuten identisch. | [Messwerte und Sichtprüfung](messungen/m2-morgen.md) für M8 aufbewahren. An Kreuzungen können Figuren einander verdecken. Wiedererkennen der Tasche mit einer Testperson prüfen. |
 | M2 · Verkehr und Detailansichten | 18.12.2026 · `26d6225` | 18 Tests bestanden. Für 588 Personenfahrten waren mit Fahrgemeinschaften 337 Autofahrten nötig, bei Einzelbelegung 588. Alle 24 Zoomwechsel abgeschlossen. | [Messbericht](messungen/m2-verkehr.md) für M8. Belegung und Lesbarkeit bei mehr Verkehr vergleichen. Bei längerem Spiel die Wiederholungen im Büro beobachten. |
+| M3 · Der erste Fall | 18.12.2026 · Spielcode `ac023a7` | 28 Tests bestanden. Die vier Zähler ergeben bei allen 1.441 Ständen 2.500. Im leeren Büro bleibt die Kurve beim Referenzwert 146. Alle 24 Kamerafahrten sind abgeschlossen. | [Testbericht](messungen/m3-erster-fall.md) · Vor M4 prüfen, wie eine Testperson das spätere Rotwerden und den Unterschied zwischen Orts- und Stadtwert erklärt. |
 
 ## Nach der ersten Testversion
 

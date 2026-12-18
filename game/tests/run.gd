@@ -35,6 +35,9 @@ func run() -> void:
 	test_day_rollover()
 	test_full_day()
 	await test_morning_replay()
+	test_reference_counts()
+	await test_health_replay()
+	test_health_day()
 	test_office_counts()
 	test_history()
 	test_city_counters()
@@ -658,6 +661,9 @@ func test_full_day() -> void:
 	check(report.sample(day,projection.build(day,0.0)) == samples[0], "test_full_day: Neustart")
 
 func test_morning_replay() -> void:
+	await compare_morning(false,false)
+
+func compare_morning(with_cases: bool, solo: bool) -> void:
 	var path := "res://tests/fixtures/morning.json"
 	if not FileAccess.file_exists(path):
 		check(false, "test_morning_replay: Vergleichslauf fehlt")
@@ -667,10 +673,14 @@ func test_morning_replay() -> void:
 	var completed := [0,0,0,0]
 	var states := []
 	for i in 4:
-		var main = traffic_scene()
+		var main = load("res://main.tscn").instantiate() if with_cases else traffic_scene()
 		root.add_child(main)
 		main.set_process(false)
-		main.day.reset(int(spec.seed))
+		main.day.reset(int(spec.seed),{},main.initial_health)
+		if with_cases and main.day.stats.sick != 1:
+			check(false,"test_health_replay: Startfall beim Zurücksetzen verloren")
+			main.free()
+			return
 		main.get_node("%Double" if i >= 2 else "%Normal").pressed.emit()
 		main.advance_time(spec.start/(2*main.speed))
 		games.append(main)
@@ -683,6 +693,8 @@ func test_morning_replay() -> void:
 				if i < 2:
 					game.advance_time(0.25)
 			check(game.day.minute == minute, "test_morning_replay: Zeit")
+			if solo and minute == 75:
+				game.get_node("%Solo").pressed.emit()
 			if i % 2 == 1 and action_index < spec.switches.size() and spec.switches[action_index][0] == minute:
 				var nav = game.get_node("Table/Navigation")
 				var place := StringName(spec.switches[action_index][1])
@@ -694,16 +706,126 @@ func test_morning_replay() -> void:
 					nav.transition.custom_step(1.0)
 					if not nav.moving and nav.active == place:
 						completed[i] += 1
-			if i > 0:
-				check(game.day.state() == games[0].day.state(), "test_morning_replay: Abweichung bei %s, Lauf %d" % [minute,i])
+			if i > 0 and game.day.state() != games[0].day.state():
+				var culprit := 0
+				for id in game.day.people:
+					if game.day.health.phase[id] != games[0].day.health.phase[id] or game.day.places[id] != games[0].day.places[id]:
+						culprit = id
+						break
+				check(false,"test_morning_replay: Minute %d, Lauf %d, ID %s, Ansicht %s" % [minute,i,culprit,game.get_node("Table/Navigation").active])
 		states.append(minute)
 		if action_index < spec.switches.size() and spec.switches[action_index][0] == minute:
 			action_index += 1
 			await process_frame
 	check(states.size() == 151, "test_morning_replay: Minuten 30 bis 180")
 	check(completed == [0,12,0,12], "test_morning_replay: Ansichten %s" % [completed])
+	print("Morgen ",states.size()," Stände, Fälle ",with_cases,", Solo ",solo,", Wechsel ",completed)
 	for game in games:
 		game.free()
+
+func test_reference_counts() -> void:
+	var path := "res://tests/fixtures/health_cases.gd"
+	if not ResourceLoader.exists(path):
+		check(false, "test_reference_counts: Startstände fehlen")
+		return
+	var cases = load(path)
+	for key in [&"counts",&"hidden",&"clear"]:
+		var main = load("res://main.tscn").instantiate()
+		main.initial_health = cases.initial(key)
+		root.add_child(main)
+		main.set_process(false)
+		main.get_node("%Pause").pressed.emit()
+		var nav = main.get_node("Table/Navigation")
+		nav.open_detail(&"office")
+		nav.transition.custom_step(1.0)
+		var frame: Dictionary = nav.detail.state
+		var day: CityDay = main.day
+		var panel = main.get_node("Sidebar/PanelArt")
+		check(day.minute == 0 and frame.counts.office == 0 and frame.local_sick.office == 0,"test_reference_counts: leeres Büro")
+		check(day.stats.is_active() == (key != &"clear"),"test_reference_counts: aktiv %s" % key)
+		if key == &"counts":
+			check(frame.health == {"quiet":2284,"sick":146,"recovered":62,"dead":8},"test_reference_counts: Stadt")
+			check(panel.state.curve[-1] == 146 and day.stats.ever_sick == 216 and day.stats.exposed_curve[0] == 14,"test_reference_counts: Kurve und Bilanz")
+			check(day.members.inactive.size() == 8 and frame.counts.home == 2492,"test_reference_counts: Todesfälle")
+		elif key == &"hidden":
+			check(frame.health.quiet == 2500 and day.stats.ever_sick == 0 and frame.curve[-1] == 0,"test_reference_counts: blau")
+			main.get_node("%Normal").pressed.emit()
+			main.advance_time(10)
+			check(panel.state.curve[19] == 0 and panel.state.curve[20] == 1 and day.stats.ever_sick == 1,"test_reference_counts: neuer Fall")
+		else:
+			check(day.stats.ever_sick == 1 and frame.health.recovered == 1 and frame.curve[-1] == 0,"test_reference_counts: Ende")
+		main.free()
+
+func test_health_replay() -> void:
+	if not ResourceLoader.exists("res://tests/second_bus.gd"):
+		check(false, "test_health_replay: wiederholbare zweite Busfahrt fehlt")
+		return
+	await compare_morning(true,false)
+	await compare_morning(true,true)
+	var main = load("res://tests/second_bus.gd").add_game(root)
+	main.set_process(false)
+	check(main.day.minute == 85 and main.speed == 0,"test_health_replay: Testfahrt um 07:25 in Pause")
+	main.get_node("%Normal").pressed.emit()
+	main.advance_time(2.5)
+	var nav = main.get_node("Table/Navigation")
+	nav.open_detail(&"office")
+	main.get_node("%Pause").pressed.emit()
+	var snapshot: Dictionary = main.day.snapshot()
+	nav.transition.custom_step(1.0)
+	main.advance_time(10)
+	check(main.day.snapshot() == snapshot and nav.active == &"office","test_health_replay: Pause während Zoom")
+	main.get_node("%Double").pressed.emit()
+	main.advance_time(2.5)
+	check(main.day.health.phase[7] == &"E" and nav.detail.state.health.sick == 1,"test_health_replay: Fahrt außerhalb des Bilds")
+	main.advance_time(5)
+	check(nav.detail.state.local_sick.office == 2 and main.day.stats.ever_sick == 2,"test_health_replay: Büro")
+	main.get_node("%Reset").pressed.emit()
+	check(main.day.minute == 0 and main.day.stats.sick_curve.size() == 1 and main.day.stats.exposed_curve.size() == 1 and not nav.visible,"test_health_replay: Neustart")
+	main.free()
+
+func test_health_day() -> void:
+	var day := CityDay.new()
+	day.reset(42,{},{6:&"I"})
+	var expected := range(1,2501)
+	var projection := CityFrame.new()
+	var seen := {}
+	var peak := 0
+	for minute in range(1441):
+		var frame := projection.build(day,0.0)
+		var state := day.state()
+		check_population(state,expected)
+		check_transit(state)
+		var tally := {&"S":0,&"E":0,&"I":0,&"R":0,&"D":0}
+		for id in expected:
+			var code: StringName = day.health.phase[id]
+			tally[code] += 1
+			if code == &"I":
+				seen[id] = true
+			if (code == &"D") != (day.places[id] == &"inactive") or frame.status[id] != (&"S" if code == &"E" else code):
+				check(false,"test_health_day: Minute %d, ID %d, Tisch" % [minute,id])
+				return
+		var h: Dictionary = frame.health
+		var c: Dictionary = frame.counts
+		check([h.quiet,h.sick,h.recovered,h.dead] == [tally.S+tally.E,tally.I,tally.R,tally.D],"test_health_day: Zähler %d" % minute)
+		check(h.quiet+h.sick+h.recovered+h.dead == 2500 and c.home+c.out+c.away+c.inactive == 2500,"test_health_day: Summe %d" % minute)
+		check(frame.curve.size() == minute+1 and frame.curve[-1] == tally.I and day.stats.exposed_curve[minute] == tally.E,"test_health_day: Kurven %d" % minute)
+		check(day.stats.ever_sick == seen.size() and day.stats.is_active() == (tally.I+tally.E > 0),"test_health_day: Aktivität %d" % minute)
+		var riders := []
+		for car in day.cars.values():
+			riders.append_array(car.ids)
+		riders.sort()
+		var seated: Array = day.members.car.duplicate()
+		seated.sort()
+		check(riders == seated,"test_health_day: Autos %d" % minute)
+		peak = maxi(peak,h.sick)
+		day.advance_minutes(1)
+	var end := day.snapshot()
+	day.advance_minutes(1)
+	check(day.snapshot() == end,"test_health_day: Tagesende")
+	day.reset(42,{},{6:&"I"})
+	day.advance_minutes(1440)
+	check(day.snapshot() == end,"test_health_day: Zeitsprung")
+	print("M3 Tag 1441 Stände, Spitze ",peak,", jemals ",seen.size(),", Ende ",day.stats.public_counts())
 
 func test_office_counts() -> void:
 	var day := CityDay.new()

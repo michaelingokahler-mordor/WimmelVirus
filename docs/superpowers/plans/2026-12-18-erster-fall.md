@@ -187,7 +187,7 @@ check(frame.local_sick.office == 1 and frame.health.sick == 1, "test_office_coun
 | `hidden` | 2.499 | 1 | 0 | 0 | 0 | 2.500 | 0 | ja |
 | `clear` | 2.499 | 0 | 0 | 1 | 0 | 2.499 | 1 | nein |
 
-- [ ] `test_reference_counts` für die drei Startstände schreiben. Bei `counts` um 06:00 Uhr pausieren und das leere Büro öffnen. Bei `hidden` bis Minute 20 spielen. `clear` dient als Gegenprobe für das Ende des Ausbruchs.
+- [x] `test_reference_counts` für die drei Startstände schreiben. Bei `counts` um 06:00 Uhr pausieren und das leere Büro öffnen. Bei `hidden` bis Minute 20 spielen. `clear` dient als Gegenprobe für das Ende des Ausbruchs.
 
 ```gdscript
 check(frame.health == {"quiet":2284, "sick":146, "recovered":62, "dead":8}, "test_reference_counts: Stadt")
@@ -195,14 +195,14 @@ check(frame.local_sick.office == 0 and frame.curve[-1] == 146, "test_reference_c
 check(day.stats.ever_sick == 216 and day.stats.is_active(), "test_reference_counts: Bilanz")
 ```
 
-- [ ] `test_health_replay` für alle vier Kombinationen aus 1× und 2× mit und ohne Zoom anlegen. Mit dem normalen Zufallsgenerator und Startwert 42 je Minute den Stadtzustand einschließlich Phasen, Terminen, Zufallszustand und Statistik vergleichen. Den Test mit der erzwungenen Busbegegnung zusätzlich bei offenem Büro ausführen.
-- [ ] Testlauf starten. Ohne die drei Startstände und den erweiterten Vergleich fehlt der Nachweis für M3.
-- [ ] Die Teststände in `health_cases.gd` aufbauen und über denselben Startweg wie im Spiel laden. Im Test prüfen, dass der letzte Kurvenwert, der Zähler **Krank** und die Anzahl der IDs in I stets gleich sind. Für `hidden` muss die Kurve von 0 auf 1 steigen. Nur `clear` beginnt mit beendetem Ausbruch.
-- [ ] `test_morning_replay` für beide Startarten wiederverwenden. Zwischen Minute 30 und 180 alle 151 Stände vergleichen. Pro Zoomlauf alle zwölf Wechsel abschließen. Für einen zweiten Vergleich in allen vier Läufen bei Minute 75 auf **Pro Auto 1** umstellen. Nur Läufe mit denselben Verkehrseingaben miteinander vergleichen.
-- [ ] `test_full_day` um einen separaten M3-Tag ergänzen. An allen 1.441 Zeitpunkten die 2.500 IDs, Orte und Sitze prüfen. Die vier Zähler aus den Einzelzuständen unabhängig nachzählen und ihre Summe auf 2.500 prüfen. Zusätzlich mit einem großen Zeitschritt das gleiche Ende erreichen. Pause mitten im Zoom, Neustart und einen weiteren Schritt nach Tagesende testen. Nach Neustart gibt es genau den ersten Kurvenpunkt.
-- [ ] Testlauf wiederholen. `M3-Tests OK`, Exitcode 0, keine ausgelassenen Wechsel und keine Abweichung im Vergleich. Bei einem Fehler die erste betroffene Minute, ID und Ansicht ausgeben.
-- [ ] In `morning.gd` den regulären M3-Startfall beim Zurücksetzen erhalten. Messdaten unter `build/m3-morgen/` ablegen. Die vier Messläufe mit Grafik ausführen.
-- [ ] Für die Sichtprüfung `second_bus.gd` als `SceneTree` mit der echten `main.tscn` anlegen. Vor `add_child` die Testklasse aus `first_case.gd` als `main.day.health` einsetzen. Bis 07:25 Uhr vorspulen und pausiert auf dem Tisch beginnen. Die Kamera und die Zeitsteuerung bedienbar lassen. Diesen Ablauf bei beiden Fenstergrößen prüfen.
+- [x] `test_health_replay` für alle vier Kombinationen aus 1× und 2× mit und ohne Zoom anlegen. Mit dem normalen Zufallsgenerator und Startwert 42 je Minute den Stadtzustand einschließlich Phasen, Terminen, Zufallszustand und Statistik vergleichen. Den Test mit der erzwungenen Busbegegnung zusätzlich bei offenem Büro ausführen.
+- [x] Testlauf starten. Ohne die drei Startstände und den erweiterten Vergleich fehlt der Nachweis für M3.
+- [x] Die Teststände in `health_cases.gd` aufbauen und über denselben Startweg wie im Spiel laden. Im Test prüfen, dass der letzte Kurvenwert, der Zähler **Krank** und die Anzahl der IDs in I stets gleich sind. Für `hidden` muss die Kurve von 0 auf 1 steigen. Nur `clear` beginnt mit beendetem Ausbruch.
+- [x] `test_morning_replay` für beide Startarten wiederverwenden. Zwischen Minute 30 und 180 alle 151 Stände vergleichen. Pro Zoomlauf alle zwölf Wechsel abschließen. Für einen zweiten Vergleich in allen vier Läufen bei Minute 75 auf **Pro Auto 1** umstellen. Nur Läufe mit denselben Verkehrseingaben miteinander vergleichen.
+- [x] `test_full_day` um einen separaten M3-Tag ergänzen. An allen 1.441 Zeitpunkten die 2.500 IDs, Orte und Sitze prüfen. Die vier Zähler aus den Einzelzuständen unabhängig nachzählen und ihre Summe auf 2.500 prüfen. Zusätzlich mit einem großen Zeitschritt das gleiche Ende erreichen. Pause mitten im Zoom, Neustart und einen weiteren Schritt nach Tagesende testen. Nach Neustart gibt es genau den ersten Kurvenpunkt.
+- [x] Testlauf wiederholen. `M3-Tests OK`, Exitcode 0, keine ausgelassenen Wechsel und keine Abweichung im Vergleich. Bei einem Fehler die erste betroffene Minute, ID und Ansicht ausgeben.
+- [x] In `morning.gd` den regulären M3-Startfall beim Zurücksetzen erhalten. Messdaten unter `build/m3-morgen/` ablegen. Die vier Messläufe mit Grafik ausführen.
+- [x] Für die Sichtprüfung `second_bus.gd` als `SceneTree` mit der echten `main.tscn` anlegen. Vor `add_child` die Testklasse aus `first_case.gd` als `main.day.health` einsetzen. Bis 07:25 Uhr vorspulen und pausiert auf dem Tisch beginnen. Die Kamera und die Zeitsteuerung bedienbar lassen. Diesen Ablauf bei beiden Fenstergrößen prüfen.
 
 ```powershell
 & $Godot --path game --resolution 1920x1080 --script res://tests/morning.gd
@@ -210,9 +210,9 @@ check(day.stats.ever_sick == 216 and day.stats.is_active(), "test_reference_coun
 & $Godot --path game --resolution 1920x1080 --script res://tests/second_bus.gd
 ```
 
-- [ ] Im Messbericht Build, Gerät, Auflösung und Bildzeiten mit [M2](../../messungen/m2-verkehr.md) vergleichen. Die vier Zähler, die Kurve, die Platzanzeige der Linie 1 und die gelbe Tasche auf Lesbarkeit prüfen. Bilder mit Uhrzeit und Teststand kennzeichnen.
-- [ ] README und Abnahmeprotokoll auf den tatsächlich geprüften Stand bringen. Automatische Ergebnisse, Sichtprüfung und offene Beobachtungen aus dem Spieltest getrennt eintragen.
-- [ ] Als `M3.4 · Referenzstände und Wiederholbarkeit des ersten Falls prüfen` committen.
+- [x] Im Messbericht Build, Gerät, Auflösung und Bildzeiten mit [M2](../../messungen/m2-verkehr.md) vergleichen. Die vier Zähler, die Kurve, die Platzanzeige der Linie 1 und die gelbe Tasche auf Lesbarkeit prüfen. Bilder mit Uhrzeit und Teststand kennzeichnen.
+- [x] README und Abnahmeprotokoll auf den tatsächlich geprüften Stand bringen. Automatische Ergebnisse, Sichtprüfung und offene Beobachtungen aus dem Spieltest getrennt eintragen.
+- [x] Als `M3.4 · Referenzstände und Wiederholbarkeit des ersten Falls prüfen` committen.
 
 ## Spieltest vor M4
 

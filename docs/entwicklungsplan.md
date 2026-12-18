@@ -1,8 +1,8 @@
 # Wimmelvirus – Entwicklungsplan
 
-[Projektübersicht](../README.md) · [Spielkonzept](spielkonzept.md) · [Gestaltung](gestaltung.md) · [Arbeitsplan für die erste Busfahrt](superpowers/plans/2026-12-18-linie-1.md)
+[Projektübersicht](../README.md) · [Spielkonzept](spielkonzept.md) · [Gestaltung](gestaltung.md) · [Arbeitsplan M1](superpowers/plans/2026-12-18-linie-1.md) · [Arbeitsplan M2](superpowers/plans/2026-12-18-stadttag.md)
 
-**Stand 18. Dezember 2026** · Die [erste Busfahrt](../README.md#die-linie-1-ausprobieren) ist spielbar. Die technischen Prüfungen für M1 sind bestanden. Die Abnahme durch eine Testperson steht aus.
+**Stand 18. Dezember 2026** · Die [erste Busfahrt](../README.md#die-linie-1-ausprobieren) wurde angespielt und hat die technischen Prüfungen bestanden. Für die Abnahme fehlen noch die Beobachtungen aus einem Spieltest ohne Einweisung. Der Arbeitsplan für M2 liegt vor.
 
 **Erstes Ziel:** Auf dem Tisch hält die Linie 1. Du klickst auf das Wartehäuschen, siehst eine Person mit gelber Tasche einsteigen und findest sie anschließend im Bus wieder. Während du ins Büro schaust, fährt der Bus weiter. Zurück auf dem Tisch siehst du, wo er inzwischen ist.
 
@@ -41,6 +41,8 @@ Die [Gesamtansicht](bilder/diorama-tisch.png) und die [Sonderausgabe](bilder/dio
 **Abnahme:** Eine Testperson öffnet ohne Erklärung bei haltendem Bus beide Ziele, erkennt die Tasche im Bus wieder und kehrt aus dem Büro zurück. Die Fahrt endet in beiden Durchläufen zur selben Spielzeit mit derselben Belegung. Scheitert die Auswahl, ändern wir zuerst Perspektive oder Klickflächen.
 
 ## M2 – Ein Tag mit 2.500 Einwohnern
+
+[Arbeitsschritte, Dateien und Tests für M2](superpowers/plans/2026-12-18-stadttag.md) · Als Erstes bekommt jeder Einwohner einen Haushalt, einen Tagesplan und einen eindeutigen Aufenthaltsort.
 
 - [ ] **2.1** Den Testfahrplan durch eine Kleinstadt mit 2.500 eindeutigen Personen ersetzen. Haushalt, regelmäßige Ziele, Tagesplan und aktuellen Aufenthaltsort pro Person festhalten.
 - [ ] **2.2** Wege zwischen Wohnung, Arbeit, Schule, Freizeit und Zuhause über Fußwege und die Linie 1 verbinden. Volle Busse lassen Wartende für die nächste Fahrt zurück.
@@ -127,6 +129,7 @@ Beim Abschluss einer Etappe eine Zeile ergänzen. Bei einem offenen Problem die 
 | --- | --- | --- | --- |
 | Planung | 18.12.2026 · Konzeptstand `46f6686` | Spielkonzept und Bildentwürfe vorhanden | Mit 1.1 beginnen |
 | M1 · Technik | 18.12.2026 · Windows x64, `Wimmelvirus-M1.exe` | Beide Auflösungen geprüft. Bus und Haltestelle sind getrennt anwählbar. Alle 30 Zustände mit und ohne Kamerafahrt stimmen überein. Wechsel bei Pause funktioniert. Windows-Start ohne Grafik geprüft. | **Abnahme offen.** Eine Person ohne Einweisung spielen lassen. Gefundene Orte, Wiedererkennen der Tasche und Rückweg aus dem Büro dokumentieren. |
+| M1 · Spieltest | 18.12.2026 · Linie 1, Stand `e422f75` | Erste Fahrt angespielt. | Die Beobachtungen zur Bedienung ohne Einweisung stehen noch aus. |
 
 ## Nach der ersten Testversion
 

@@ -16,6 +16,8 @@ Am unteren Bildrand laufen die Weltnachrichten. Wenn in der Stadt etwas Besonder
 
 **M1 · Die erste Busfahrt** ist als 30 Sekunden langer Versuch spielbar. Auf dem Tisch sind sieben Personen unterwegs oder im Büro. Die Fahrt hat einen festen Ablauf. Der Stadtfunk meldet die Stationen. Die große Stadt, die Krankheitsverläufe, Maßnahmen und Zeitung aus dem Konzept folgen in späteren Etappen.
 
+Als Nächstes folgt [M2 · Ein Tag mit 2.500 Einwohnern](docs/superpowers/plans/2026-12-18-stadttag.md). Der Plan beschreibt, wie aus der einzelnen Busfahrt ein Arbeitstag mit Schulwegen, vollen Bussen, Mittagspause und Heimwegen wird.
+
 ### Die Linie 1 ausprobieren
 
 Öffne [game/project.godot](game/project.godot) in Godot 4.5.1 und drücke **F5**. Für den ersten Versuch genügt die Maus. Die Frage für den Spieltest lautet „Wo fährt die gelbe Tasche hin?“
@@ -48,6 +50,7 @@ Der Test meldet bei Erfolg `M1 OK`. Die eigenständige Windows-Datei liegt nach 
 | --- | --- |
 | [Entwicklungsplan](docs/entwicklungsplan.md) | Acht Etappen mit Aufgaben und Abnahmekriterien, von der ersten Busfahrt bis zur spielbaren Kleinstadt |
 | [Arbeitsplan für M1](docs/superpowers/plans/2026-12-18-linie-1.md) | Prüffälle, technische Umsetzung und offener Spieltest der Linie 1 |
+| [Arbeitsplan für M2](docs/superpowers/plans/2026-12-18-stadttag.md) | Haushalte, Tagespläne, Wege, Belegung der drei Detailansichten und Messung des Morgenverkehrs |
 | [Spielkonzept](docs/spielkonzept.md) | Simulation, Tagesablauf, Maßnahmen, Nachrichten und Rundenauswertung |
 | [Stadt und Gestaltung](docs/gestaltung.md) | Diorama-Tisch, inszenierter Zoom, Bedienung, frühere Entwürfe und weitere Szenarien |
 | [Titel und Namensrecherche](docs/namensrecherche.md) | Warum Wimmelvirus auf der Shortlist vorne liegt, frühere Spiele namens Sick City und Registerquellen |

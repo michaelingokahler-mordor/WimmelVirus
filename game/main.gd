@@ -23,7 +23,10 @@ func advance_time(delta: float) -> void:
 	fraction += delta * speed * 2.0
 	var steps := floori(fraction+0.0000001)
 	if steps > 0:
-		day.advance_minutes(steps)
+		# Place changes follow city minutes, even if a single frame spans several.
+		for i in mini(steps,CityDay.END-day.minute):
+			day.advance_minutes(1)
+			projection.sync_minute(day)
 		fraction = 0.0 if day.minute == CityDay.END else maxf(0,fraction-steps)
 	_render()
 

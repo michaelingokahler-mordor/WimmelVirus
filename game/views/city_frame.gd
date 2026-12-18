@@ -5,6 +5,7 @@ extends RefCounted
 
 var _minute := -1
 var _fixed: Dictionary
+var _slots := {}
 
 # Visible windows, outdoor tables, schoolyard, park and open market.
 const SLOTS := {
@@ -17,43 +18,59 @@ const SLOTS := {
 
 static func _add_people(target: Dictionary, site: StringName, ids: Array, slots: Array) -> void:
 	for i in ids.size():
-		target[ids[i]] = {"site":site, "pos":Vector2(slots[i][0],slots[i][1])}
+		if ids[i]:
+			target[ids[i]] = {"site":site, "pos":Vector2(slots[i][0],slots[i][1])}
 
 static func clock_text(t: int) -> String:
 	var minutes := (t+360)%1440
 	return "%02d:%02d" % [floori(minutes/60.0),minutes%60]
 
-static func sample_places(ids: Array, capacity: int) -> Array:
-	var result := ids.slice(0,capacity)
-	if ids.has(7):
-		result.erase(7)
-		if result.size() < capacity:
-			result.append(7)
-		else:
-			result[-1] = 7
+func _occupants(day: CityDay, site: StringName, capacity: int) -> Array:
+	# Keep positions while people stay. Zero denotes a vacancy, as on the bus.
+	var result: Array = _slots.get(site,[]).duplicate()
+	result.resize(capacity)
+	for i in capacity:
+		if day.places.get(result[i]) != site:
+			result[i] = 0
+	# Reserve the unobstructed final spot whenever the yellow bag is present.
+	if day.places.get(7) == site:
+		result[-1] = 7
+	var free := result.find(0)
+	for id in day.members[site]:
+		if free < 0:
+			break
+		if not result.has(id):
+			result[free] = id
+			free = result.find(0,free+1)
+	_slots[site] = result
 	return result
 
-func _read_minute(day: CityDay) -> void:
+func sync_minute(day: CityDay) -> void:
+	if _minute == day.minute:
+		return
+	if day.minute < _minute:
+		_slots.clear()
 	var m := day.members
 	var away: int = m.school.size()+m.office.size()+m.workshop.size()+m.cafe.size()+m.market.size()+m.park.size()
 	var out: int = m.walk.size()+m.bus.size()+m.stop_market.size()+m.stop_office.size()
 	var counts := {"stop":m.stop_market.size(),"office":m.office.size(),"bus":m.bus.size(),
 		"home":day.people.size()-out-away,"away":away,"out":out}
 	var still := {}
-	var office := sample_places(m.office,12)
+	var office := _occupants(day,&"office",12)
 	for i in office.size():
+		if not office[i]:
+			continue
 		var feet := Vector2(1155+52*(i%4),524+54*floori(i/4.0))
 		still[office[i]] = {"site":&"office","pos":feet}
 	for site in SLOTS:
-		_add_people(still,site,sample_places(m[site],SLOTS[site].size()),SLOTS[site])
+		_add_people(still,site,_occupants(day,site,SLOTS[site].size()),SLOTS[site])
 	_fixed = {"minute":day.minute,"time":clock_text(day.minute),"counts":counts,
 		"focus":day.places.get(7,&""),"office":office,"still":still,
 		"queues":day.queues.duplicate(true),"seats":day.seats.duplicate(),"last_full":day.last_full}
 	_minute = day.minute
 
 func build(day: CityDay, fraction: float) -> Dictionary:
-	if _minute != day.minute:
-		_read_minute(day)
+	sync_minute(day)
 	var frame := _fixed.duplicate()
 	var service := Line1.service(day.minute,fraction)
 	frame.bus_position = service.position

@@ -91,12 +91,16 @@ func _tick() -> void:
 				_walk(id,places[id],leg.target)
 		_departures.erase(minute)
 	var waiting: Array = queues[bus.stop]
-	if bus.open and not waiting.is_empty():
+	# Stagger boarding, then take everyone who fits before closing the doors.
+	while bus.open and not waiting.is_empty():
 		var seat := seats.find(0)
-		if seat >= 0:
-			var id: int = waiting.pop_front()
-			seats[seat] = id
-			_move(id,&"bus")
+		if seat < 0:
+			break
+		var id: int = waiting.pop_front()
+		seats[seat] = id
+		_move(id,&"bus")
+		if not bus.last_call:
+			break
 	if bus.departure and not waiting.is_empty() and not seats.has(0) and minute+25 < Line1.LAST:
 		last_full = minute
 	if minute >= Line1.LAST:

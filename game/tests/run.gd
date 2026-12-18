@@ -28,6 +28,7 @@ func run() -> void:
 	await test_stationary_pointer()
 	test_population()
 	test_full_bus()
+	test_stable_places()
 	test_day_rollover()
 	test_full_day()
 	await test_morning_replay()
@@ -369,6 +370,52 @@ func test_full_bus() -> void:
 	day.reset(42,{1:commuter(200)})
 	day.advance_minutes(65)
 	check(day.snapshot().members.bus.is_empty(), "test_full_bus: leerer Halt")
+	# Both reach the stop at 07:04, just before the doors close.
+	day.reset(42,{9:commuter(56),3:commuter(56)})
+	day.advance_minutes(65)
+	check(day.seats == [3,9,0,0,0] and day.queues.market.is_empty(), "test_full_bus: letzter Einstieg um 07:04")
+	day.reset(42)
+	day.advance_minutes(620)
+	check(day.members.bus.size() == 5 and day.queues.office.is_empty(), "test_full_bus: freier Platz um 16:20")
+
+func test_stable_places() -> void:
+	var day := CityDay.new()
+	var projection := CityFrame.new()
+	var roster := {}
+	for id in range(1,15):
+		var plan := [Population.leg(1,&"office"),Population.leg(49+id,&"home_0001")]
+		roster[id] = {"home":&"home_0001","role":&"work","plan":plan}
+	day.reset(42,roster)
+	day.advance_minutes(49)
+	var before := projection.build(day,0.0)
+	check(before.office.size() == 12 and before.office.has(7), "test_stable_places: volle Ansicht mit Tasche")
+	day.advance_minutes(1)
+	var after := projection.build(day,0.0)
+	check(after.office.find(2) == before.office.find(2) and after.still[2].pos == before.still[2].pos,
+			"test_stable_places: Sitznachbar wechselt beim Weggang von 1")
+	check(not after.office.has(1) and after.office.has(13) and before.office.has(1), "test_stable_places: Platz nachbesetzen")
+	day.advance_minutes(3)
+	var sparse := projection.build(day,0.0)
+	check(sparse.still[5].pos == before.still[5].pos and not sparse.still.has(0), "test_stable_places: Lücken behalten")
+	var doubled := after.duplicate(true)
+	doubled.figures.append(doubled.figures[0])
+	check(not drawn_once(doubled), "test_stable_places: doppelt gezeichnete ID übersehen")
+
+func drawn_once(frame: Dictionary) -> bool:
+	var drawn := []
+	for item in frame.figures:
+		drawn.append(item.id)
+	for line in frame.queues.values():
+		drawn.append_array(line.slice(0,9))
+	for id in frame.seats:
+		if id:
+			drawn.append(id)
+	var seen := {}
+	for id in drawn:
+		if seen.has(id) or not frame.sources.has(id):
+			return false
+		seen[id] = true
+	return seen.size() == frame.sources.size()
 
 func test_day_rollover() -> void:
 	var day := CityDay.new()
@@ -394,19 +441,28 @@ func test_full_day() -> void:
 		var state := day.state()
 		var frame := projection.build(day,0.0)
 		var sample: Dictionary = report.sample(day,frame)
+		if t == 392:
+			var jumped = load("res://main.tscn").instantiate()
+			root.add_child(jumped)
+			jumped.set_process(false)
+			jumped.advance_time(t/2.0)
+			var single: Dictionary = jumped.get_node("Table").street.state
+			check(single.still == frame.still and single.office == frame.office, "test_full_day: Plätze nach Zeitsprung")
+			jumped.free()
 		if t == 390:
 			check(frame.still.has(7) and frame.still[7].site == &"cafe", "test_full_day: Tasche im Café")
 			check(not Rect2(272,626,202,109).has_point(frame.still[7].pos), "test_full_day: Tasche hinter Haltestelle")
 		check_population(state,expected)
 		check_transit(state)
 		check(frame.counts.home+frame.counts.out+frame.counts.away == 2500, "test_full_day: Summe")
-		var seen := {}
+		check(drawn_once(frame), "test_full_day: doppelte Darstellung bei %d" % t)
 		for id in frame.visible_ids:
-			if seen.has(id) or day.places.get(id) != frame.sources[id]:
+			if day.places.get(id) != frame.sources[id]:
 				check(false,"test_full_day: falsche Darstellung %d bei %d" % [id,t])
 				return
-			seen[id] = true
-		check(seen.size() == sample.visible, "test_full_day: sichtbar")
+		check(frame.visible_ids.size() == sample.visible, "test_full_day: sichtbar")
+		if Line1.service(t).departure and day.seats.has(0):
+			check(day.queues[Line1.service(t).stop].is_empty(), "test_full_day: trotz Platz zurückgeblieben bei %d" % t)
 		if t in [90,240,390,690,1020]:
 			print(frame.time, " sichtbar ",sample.visible)
 		if t >= 60 and t < 780 and t%15 == 0 and sample.visible >= 120 and sample.visible <= 180:

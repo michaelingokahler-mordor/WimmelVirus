@@ -59,4 +59,5 @@ func _draw() -> void:
 				Vector2(527,461),Vector2(121,535),Vector2(881,535),Vector2(250,567),
 				Vector2(744,567),Vector2(378,559),Vector2(621,559),Vector2(500,582)]
 			for i in state.office.size():
-				person(state.office[i],slots[i],1.22 if i < 5 else 1.36)
+				if state.office[i]:
+					person(state.office[i],slots[i],1.22 if i < 5 else 1.36)

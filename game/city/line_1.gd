@@ -15,4 +15,4 @@ static func service(minute: int, fraction := 0.0) -> Dictionary:
 	var position := OFFICE.lerp(MARKET,progress) if inbound else MARKET.lerp(OFFICE,progress)
 	return {"stop":stop, "inbound":inbound, "position":position, "running":running,
 		"open":running and phase % 15 < 5, "arrival":(running and phase % 15 == 0) or minute == LAST,
-		"departure":running and phase % 15 == 5}
+		"last_call":running and phase % 15 == 4, "departure":running and phase % 15 == 5}

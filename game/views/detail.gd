@@ -37,9 +37,9 @@ func _draw() -> void:
 	if place == &"bus":
 		# Slide the actual town behind the cutaway as the bus leaves the square.
 		var left := clampf(state.bus_position.x - 389,16,738)
-		draw_texture_rect_region(background,frame,Rect2(left,389,780,520))
+		draw_texture_rect_region(background,frame,Rect2(left,389,780,520),Color.WHITE.lerp(Color("516ba2"),state.dark))
 	else:
-		draw_texture_rect(background,frame,false)
+		draw_texture_rect(background,frame,false,Color.WHITE.lerp(Color("516ba2"),state.dark))
 	box(Rect2(0,0,998,80),Color("fff7def5"))
 	line(0,80,998,80,INK,2)
 	lettering(TITLES[place],236,50,27,INK,800,522,HORIZONTAL_ALIGNMENT_CENTER)

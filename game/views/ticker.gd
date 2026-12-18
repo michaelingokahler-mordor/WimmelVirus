@@ -9,7 +9,7 @@ func render(state: Dictionary) -> void:
 		message = "Ein Tag in der Kleinstadt ist vorbei. Mit „Neu starten“ kannst du ihn noch einmal erleben."
 	elif t >= 900:
 		message = "Die letzte Linie 1 ist am Marktplatz angekommen. Jetzt geht es zu Fuß weiter."
-	elif state.last_full >= 0 and t - state.last_full < 12:
+	elif state.last_full >= 0 and t - state.last_full < 10:
 		message = "Linie 1 voll – Fahrgäste warten auf den nächsten Bus."
 	elif state.service.open:
 		var stop := "Büro" if state.service.inbound else "Marktplatz"

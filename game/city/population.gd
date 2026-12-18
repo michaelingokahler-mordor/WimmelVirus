@@ -43,24 +43,24 @@ static func generate(seed_value: int) -> Dictionary:
 				plan.append_array([leg(end+45,&"park"), leg(end+120,home)])
 		elif chance < 0.64:
 			goal = &"office" if rng.randf() < 0.51 else &"workshop"
-			var lunch := rng.randi_range(319,400)
-			plan = [leg(rng.randi_range(10,216),goal)]
-			if rng.randf() < 0.44:
+			var lunch := rng.randi_range(303,431)
+			plan = [leg(rng.randi_range(1,220),goal)]
+			if rng.randf() < 0.37:
 				plan.append_array([leg(lunch,&"cafe" if id%2 else &"park"), leg(lunch+45,goal)])
-			plan.append(leg(rng.randi_range(560,790),home))
+			plan.append(leg(rng.randi_range(545,847),home))
 		elif chance < 0.74:
 			role = &"shift"
 			goal = &"workshop"
-			plan = [leg(rng.randi_range(380,535),goal), leg(rng.randi_range(920,1150),home)]
+			plan = [leg(rng.randi_range(380,535),goal), leg(rng.randi_range(865,1160),home)]
 		elif chance < 0.8:
 			role = &"night"
 			goal = &"workshop"
-			plan = [leg(rng.randi_range(900,1130),goal), leg(rng.randi_range(1270,1410),home)]
+			plan = [leg(rng.randi_range(900,1130),goal), leg(rng.randi_range(1160,1410),home)]
 		else:
 			role = &"local"
 			goal = &"park" if id%2 else &"cafe"
 			var out := rng.randi_range(100,300)
-			var visit := rng.randi_range(440,730)
+			var visit := rng.randi_range(409,843)
 			plan = [leg(out,goal), leg(out+65,home), leg(visit,&"market"), leg(visit+65,home)]
 		residents[id] = {"home": home, "role": role, "goal": goal, "mode": mode, "plan": plan}
 	return residents

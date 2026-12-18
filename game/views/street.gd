@@ -8,12 +8,6 @@ var frame: Rect2
 func _draw() -> void:
 	if state.is_empty():
 		return
-	for i in state.office.size():
-		var feet := Vector2(1155+52*(i%4),524+54*floori(i/4.0))
-		person(state.office[i],feet,0.27)
-	for id in state.walkers:
-		var pos: Vector2 = state.walkers[id]
-		person(id,pos,0.36 if id == 7 else 0.245,0.55*sin(state.now*5 + id))
 	for stop in state.queues:
 		var waiting: Array = state.queues[stop]
 		for i in mini(9,waiting.size()):

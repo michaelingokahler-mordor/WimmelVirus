@@ -3,10 +3,15 @@ extends Control
 const DESIGN := Vector2(1536, 1024)
 const Shelter := preload("res://views/shelter.gd")
 var street := preload("res://views/street.gd").new()
+var light := preload("res://views/lighting.gd").new()
+var crowd := preload("res://views/crowd.gd").new()
 var hovered: StringName
 var inside := false
 
 func _ready() -> void:
+	$World.add_child(light)
+	crowd.mouse_filter = MOUSE_FILTER_IGNORE
+	$World.add_child(crowd)
 	for point in [Vector2(320,642), Vector2(965,642)]:
 		var stop := Shelter.new()
 		stop.scale = Vector2.ONE * 0.72
@@ -22,10 +27,17 @@ func _ready() -> void:
 
 func render(state: Dictionary) -> void:
 	street.state = state
+	crowd.state = state
+	light.render(state)
+	var dusk := Color.WHITE.lerp(Color("97b7e5"),state.dark)
+	for item in $World.get_children():
+		if item != light and item != $World/Town:
+			item.self_modulate = dusk
 	if $Navigation.visible:
 		$Navigation.render(state)
 	if not $Navigation.visible or $Navigation.moving:
 		street.queue_redraw()
+		crowd.queue_redraw()
 		if inside:
 			_hover(get_local_mouse_position())
 

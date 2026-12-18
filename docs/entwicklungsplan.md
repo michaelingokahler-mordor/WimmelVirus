@@ -47,7 +47,7 @@ Die [Gesamtansicht](bilder/diorama-tisch.png) und die [Sonderausgabe](bilder/dio
 - [x] **2.1** Den Testfahrplan durch eine Kleinstadt mit 2.500 eindeutigen Personen ersetzen. Haushalt, regelmäßige Ziele, Tagesplan und aktuellen Aufenthaltsort pro Person festhalten.
 - [x] **2.2** Wege zwischen Wohnung, Arbeit, Schule, Freizeit und Zuhause über Fußwege und die Linie 1 verbinden. Volle Busse lassen Wartende für die nächste Fahrt zurück.
 - [x] **2.3** Alle Orte im Hintergrund fortschreiben. In den drei vorhandenen Detailansichten die lokale Belegung aus denselben Daten anzeigen. Ein- und Aussteigen darf niemanden verdoppeln.
-- [ ] **2.4** Einen kompletten Tag protokollieren. Die sichtbaren Figuren mit den [Richtwerten je Tageszeit](spielkonzept.md#tagesablauf-und-sichtbare-figuren) vergleichen. Morgendliche Spitze, Mittagsbetrieb und Nachtruhe auch im Bild prüfen.
+- [x] **2.4** Einen kompletten Tag protokollieren. Die sichtbaren Figuren mit den [Richtwerten je Tageszeit](spielkonzept.md#tagesablauf-und-sichtbare-figuren) vergleichen. Morgendliche Spitze, Mittagsbetrieb und Nachtruhe auch im Bild prüfen.
 - [ ] **2.5** Dieselbe morgendliche Fahrt bei Normaltempo und im Zeitraffer mit häufigen Ansichtswechseln messen. Gerät, Auflösung, Bildzeiten und längste Unterbrechung festhalten. Startwert und Zeitpunkte der Wechsel für den späteren Vergleich in M8 aufheben.
 
 **Abnahme:** Zu jedem Prüfzeitpunkt sind alle 2.500 Personen genau einmal verortet. Am selben Spielzeitpunkt stimmen die Belegungen beider Durchläufe überein. Tagsüber sollen meist 120–180 Figuren erkennbar sein. Abweichungen prüfen wir am Tagesplan, ohne zusätzliche Statisten einzublenden.

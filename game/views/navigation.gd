@@ -40,6 +40,7 @@ func back_to_table() -> void:
 		return
 	world.show()
 	table.street.queue_redraw()
+	table.crowd.queue_redraw()
 	_transition(0.0)
 
 func reset_view() -> void:

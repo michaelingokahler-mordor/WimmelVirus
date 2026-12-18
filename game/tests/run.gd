@@ -28,6 +28,8 @@ func run() -> void:
 	await test_stationary_pointer()
 	test_population()
 	test_full_bus()
+	test_day_rollover()
+	test_full_day()
 	OS.remove_logger(test_log)
 	failures.append_array(test_log.errors)
 	for failure in failures:
@@ -94,7 +96,9 @@ func test_controls() -> void:
 	main.advance_time(1.5)
 	check(main.day.minute == 65 and main.day.queues.market == [7], "test_controls: 2×")
 	check("voll" in main.get_node("Ticker/Strip").headline, "test_controls: voller Bus")
-	main.advance_time(6.25)
+	main.advance_time(2.5)
+	check("voll" not in main.get_node("Ticker/Strip").headline, "test_controls: veraltete Meldung am nächsten Halt")
+	main.advance_time(3.75)
 	check(main.day.seats.has(7), "test_controls: zweiter Bus")
 	main.get_node("%Reset").pressed.emit()
 	check(main.day.minute == 0 and main.fraction == 0, "test_controls: Neustart")
@@ -364,3 +368,55 @@ func test_full_bus() -> void:
 	day.reset(42,{1:commuter(200)})
 	day.advance_minutes(65)
 	check(day.snapshot().members.bus.is_empty(), "test_full_bus: leerer Halt")
+
+func test_day_rollover() -> void:
+	var day := CityDay.new()
+	day.reset(42,{7:{"home":&"home_0001","role":&"local","plan":[Population.leg(1078,&"cafe")]}})
+	day.advance_minutes(1080)
+	check(day.minute == 1080 and day.places[7] == &"walk", "test_day_rollover: Mitternacht")
+	check(CityFrame.clock_text(day.minute) == "00:00", "test_day_rollover: Uhr")
+	day.advance_minutes(3)
+	check(day.places[7] == &"cafe", "test_day_rollover: Ankunft um 00:03")
+
+func test_full_day() -> void:
+	if not ResourceLoader.exists("res://tests/day_report.gd"):
+		check(false, "test_full_day: Tagesprotokoll fehlt")
+		return
+	var report = load("res://tests/day_report.gd").new()
+	var day := CityDay.new()
+	var projection := CityFrame.new()
+	var expected := range(1,2501)
+	day.reset(42)
+	var samples := []
+	var hits := 0
+	for t in range(1441):
+		var state := day.state()
+		var frame := projection.build(day,0.0)
+		var sample: Dictionary = report.sample(day,frame)
+		if t == 390:
+			check(frame.still.has(7) and frame.still[7].site == &"cafe", "test_full_day: Tasche im Café")
+			check(not Rect2(272,626,202,109).has_point(frame.still[7].pos), "test_full_day: Tasche hinter Haltestelle")
+		check_population(state,expected)
+		check_transit(state)
+		check(frame.counts.home+frame.counts.out+frame.counts.away == 2500, "test_full_day: Summe")
+		var seen := {}
+		for id in frame.visible_ids:
+			if seen.has(id) or day.places.get(id) != frame.sources[id]:
+				check(false,"test_full_day: falsche Darstellung %d bei %d" % [id,t])
+				return
+			seen[id] = true
+		check(seen.size() == sample.visible, "test_full_day: sichtbar")
+		if t in [90,240,390,690,1020]:
+			print(frame.time, " sichtbar ",sample.visible)
+		if t >= 60 and t < 780 and t%15 == 0 and sample.visible >= 120 and sample.visible <= 180:
+			hits += 1
+		samples.append(sample)
+		if t != 1440:
+			day.advance_minutes(1)
+	print("Tagesstichproben 120–180: %d/48" % hits)
+	var end := day.snapshot()
+	day.advance_minutes(1)
+	check(day.minute == 1440 and day.snapshot() == end, "test_full_day: Tagesende")
+	check(samples.size() == 1441 and report.save(samples) == OK, "test_full_day: Tagesprotokoll")
+	day.reset(42)
+	check(report.sample(day,projection.build(day,0.0)) == samples[0], "test_full_day: Neustart")

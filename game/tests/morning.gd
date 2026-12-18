@@ -39,6 +39,9 @@ func run() -> void:
 	quit(0 if failures.is_empty() else 1)
 
 func measure(spec: Dictionary, speed: int, tour: bool, folder: String) -> Dictionary:
+	# Only the replay may change time and camera during a measured run.
+	root.gui_disable_input = true
+	root.title = "Wimmelvirus · Automatische Messung · %d× %s" % [speed, "mit Zoom" if tour else "Übersicht"]
 	var game = load("res://main.tscn").instantiate()
 	root.add_child(game)
 	var nav = game.get_node("Table/Navigation")
@@ -55,6 +58,7 @@ func measure(spec: Dictionary, speed: int, tour: bool, folder: String) -> Dictio
 	var active := ""
 	var previous := 0
 	var worst := []
+	var unexpected_input := false
 	print("START ",label)
 	while game.day.minute < int(spec.start):
 		await RenderingServer.frame_post_draw
@@ -66,6 +70,9 @@ func measure(spec: Dictionary, speed: int, tour: bool, folder: String) -> Dictio
 		previous = now
 		var minute: int = game.day.minute
 		var spot: String = nav.active if not nav.active.is_empty() else "table"
+		if not unexpected_input and (game.speed != speed or (not tour and spot != "table")):
+			failures.append(label+" unerwartetes Tempo oder Ansicht bei Minute "+str(minute))
+			unexpected_input = true
 		var row := [rows.size()+1,minute,spot,active,gap]
 		rows.append(row)
 		gaps.append(gap)

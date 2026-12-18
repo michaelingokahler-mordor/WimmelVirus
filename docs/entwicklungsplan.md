@@ -61,7 +61,7 @@ Die [Gesamtansicht](bilder/diorama-tisch.png) und die [Sonderausgabe](bilder/dio
 
 - [x] **3.1** Die [fünf Zustände aus dem Spielkonzept](spielkonzept.md#fünf-zustände-pro-einwohner) pro Person abbilden. Für die fiktive Krankheit mit einer oder wenigen roten Figuren beginnen. Begegnungen aus dem Stadtzustand ableiten, unabhängig von Kamera und Bildrate.
 - [x] **3.2** Die vier Stadtzähler und die rote Verlaufskurve anschließen. S und E bleiben gemeinsam blau unter „Unauffällig“, I ist rot, R grün und D grau in der Bilanz. Verstorbene nehmen am Tagesablauf nicht mehr teil.
-- [ ] **3.3** Erkrankte vor Ort, aktuell Erkrankte in der ganzen Stadt und alle jemals Erkrankten getrennt zählen. Den Verlauf von E für den Rückblick aufzeichnen.
+- [x] **3.3** Erkrankte vor Ort, aktuell Erkrankte in der ganzen Stadt und alle jemals Erkrankten getrennt zählen. Den Verlauf von E für den Rückblick aufzeichnen.
 - [ ] **3.4** Einen vorgegebenen Teststand mit 2.284 unauffälligen, 146 kranken, 62 genesenen und 8 verstorbenen Personen prüfen. Zusätzlich einen Stand mit I = 0 und E > 0 abspielen.
 
 **Abnahme:** Die vier Zähler ergeben immer 2.500. Die Kurve zeigt im Teststand 146, auch wenn gerade ein leeres Büro offen ist. Bei verbleibenden Personen in E gilt der Ausbruch weiter als aktiv. Gleicher Startwert und gleiche Eingaben liefern denselben Verlauf.

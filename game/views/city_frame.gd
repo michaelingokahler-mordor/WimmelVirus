@@ -80,6 +80,8 @@ func sync_minute(day: CityDay) -> void:
 			status[id] = &"S"
 	_fixed = {"minute":day.minute,"time":clock_text(day.minute),"counts":counts,
 		"status":status,"health":day.stats.public_counts(),"curve":day.stats.sick_curve.duplicate(),
+		"local_sick":{"stop":HealthStats.sick_here(m.stop_market,status),
+			"bus":HealthStats.sick_here(m.bus,status),"office":HealthStats.sick_here(m.office,status)},
 		"previous_market":previous.duplicate(),"boarded":boarded,
 		"focus":day.places.get(7,&""),"office":office,"still":still,
 		"queues":day.queues.duplicate(true),"seats":day.seats.duplicate(),"last_full":day.last_full}

@@ -158,7 +158,7 @@ check(frame.curve.size() == day.minute + 1 and frame.curve[-1] == frame.health.s
 
 **Schnittstellen** · `HealthStats.sick_here(ids: Array, phase: Dictionary) -> int` zählt I am gewählten Ort. `frame.local_sick` enthält `stop`, `bus` und `office`. `day.stats.ever_sick` und `day.stats.exposed_curve` bleiben für den Rückblick im Stadtzustand. `day.stats.is_active() -> bool` prüft, ob mindestens eine Person in E oder I ist.
 
-- [ ] `test_office_counts` an den zweiten Bus anschließen. Mit derselben `CityFrame`-Instanz ab Minute 0 jede Minute `sync_minute(day)` aufrufen, damit die festen Plätze aus M2 erhalten bleiben. Um 07:50 Uhr die Kopfzeile mit der tatsächlichen Belegung und den Figuren aus `Activity.office(frame)` vergleichen. Um 08:00 Uhr den Farbwechsel und beide Zähler prüfen.
+- [x] `test_office_counts` an den zweiten Bus anschließen. Mit derselben `CityFrame`-Instanz ab Minute 0 jede Minute `sync_minute(day)` aufrufen, damit die festen Plätze aus M2 erhalten bleiben. Um 07:50 Uhr die Kopfzeile mit der tatsächlichen Belegung und den Figuren aus `Activity.office(frame)` vergleichen. Um 08:00 Uhr den Farbwechsel und beide Zähler prüfen.
 
 ```gdscript
 var occupants := preload("res://views/activity.gd").office(frame)
@@ -168,12 +168,12 @@ check(not drawn_ids.has(6) and drawn_ids.has(7), "test_office_counts: Bildaussch
 check(frame.local_sick.office == 1 and frame.health.sick == 1, "test_office_counts: verdeckte Person")
 ```
 
-- [ ] `test_history` über S → E → I → R und I → D schreiben. Die ersten Fälle zählen ab Minute 0. Bei R oder D bleibt die Person in der bisherigen Gesamtzahl. E allein erhöht sie noch nicht.
-- [ ] Testlauf ausführen. Ortszahlen und Rückblick fehlen.
-- [ ] `sick_here` mit `members.stop_market`, `members.bus` und `members.office` aufrufen. In der Detailansicht unter der Belegung eine eigene Zeile für die Kranken vor Ort ergänzen. Für 07:50 Uhr lautet der Bürokopf **8 von 248 im Bild** und **1 krank vor Ort**. Auch bei leerem Ort die Null anzeigen. Auf der rechten Seite bleibt die ganze Stadt maßgeblich.
-- [ ] `HealthStats.record` um die E-Reihe und die Zahl aller jemals Erkrankten ergänzen. Da R und D endgültig sind, gilt für M3 `ever_sick = I + R + D`. Die Historie mit den Minuten 0 bis 1.440 in `CityDay.snapshot()` sichern. Im laufenden Bild nur die rote Reihe ausgeben.
-- [ ] Testlauf wiederholen. Im Prüflauf enthalten die Minuten 100 bis 119 je eine Person in E. Bei Minute 120 ist E leer. Zwei Personen sind aktuell krank und insgesamt waren seit Spielbeginn zwei Personen krank. Einen alten Schnappschuss mit einem späteren vergleichen und auf unveränderte frühere Werte prüfen.
-- [ ] Als `M3.3 · Erkrankte vor Ort, in der Stadt und im Rückblick unterscheiden` committen.
+- [x] `test_history` über S → E → I → R und I → D schreiben. Die ersten Fälle zählen ab Minute 0. Bei R oder D bleibt die Person in der bisherigen Gesamtzahl. E allein erhöht sie noch nicht.
+- [x] Testlauf ausführen. Ortszahlen und Rückblick fehlen.
+- [x] `sick_here` mit `members.stop_market`, `members.bus` und `members.office` aufrufen. In der Detailansicht unter der Belegung eine eigene Zeile für die Kranken vor Ort ergänzen. Für 07:50 Uhr lautet der Bürokopf **8 von 248 im Bild** und **1 krank vor Ort**. Auch bei leerem Ort die Null anzeigen. Auf der rechten Seite bleibt die ganze Stadt maßgeblich.
+- [x] `HealthStats.record` um die E-Reihe und die Zahl aller jemals Erkrankten ergänzen. Da R und D endgültig sind, gilt für M3 `ever_sick = I + R + D`. Die Historie mit den Minuten 0 bis 1.440 in `CityDay.snapshot()` sichern. Im laufenden Bild nur die rote Reihe ausgeben.
+- [x] Testlauf wiederholen. Im Prüflauf enthalten die Minuten 100 bis 119 je eine Person in E. Bei Minute 120 ist E leer. Zwei Personen sind aktuell krank und insgesamt waren seit Spielbeginn zwei Personen krank. Einen alten Schnappschuss mit einem späteren vergleichen und auf unveränderte frühere Werte prüfen.
+- [x] Als `M3.3 · Erkrankte vor Ort, in der Stadt und im Rückblick unterscheiden` committen.
 
 ### Task 3.4 · Beweisen, dass die Zahlen stimmen
 

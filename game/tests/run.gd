@@ -35,6 +35,8 @@ func run() -> void:
 	test_day_rollover()
 	test_full_day()
 	await test_morning_replay()
+	test_office_counts()
+	test_history()
 	test_city_counters()
 	test_retire_in_transit()
 	test_encounter_groups()
@@ -702,6 +704,54 @@ func test_morning_replay() -> void:
 	check(completed == [0,12,0,12], "test_morning_replay: Ansichten %s" % [completed])
 	for game in games:
 		game.free()
+
+func test_office_counts() -> void:
+	var day := CityDay.new()
+	day.health = load("res://tests/fixtures/first_case.gd").new()
+	day.reset(42,{},{6:&"I"})
+	var view := CityFrame.new()
+	var frame := view.build(day,0)
+	if not frame.has("local_sick"):
+		check(false, "test_office_counts: Ortszähler fehlen")
+		return
+	var cases := {90:[1,0,0],91:[0,1,0],100:[0,1,0],105:[0,0,0],110:[0,0,1],120:[0,0,2]}
+	for t in range(1,121):
+		day.advance_minutes(1)
+		view.sync_minute(day)
+		if not cases.has(t):
+			continue
+		frame = view.build(day,0)
+		var local: Dictionary = frame.local_sick
+		check([local.stop,local.bus,local.office] == cases[t],"test_office_counts: Ort %d" % t)
+		check(frame.health.sick == (2 if t == 120 else 1),"test_office_counts: Stadt %d" % t)
+		if t == 110:
+			var occupants := preload("res://views/activity.gd").office(frame)
+			var ids := occupants.map(func(person): return person.id)
+			check(frame.counts.office == 248 and ids.size() == 8,"test_office_counts: Belegung um 07:50")
+			check(not ids.has(6) and ids.has(7) and frame.status[7] == &"S","test_office_counts: Bildausschnitt")
+	check(frame.status[7] == &"I" and frame.curve[-1] == 2,"test_office_counts: Farbwechsel um 08:00")
+
+func test_history() -> void:
+	var day = load("res://city/city_day.gd").new()
+	day.health = load("res://tests/fixtures/first_case.gd").new()
+	day.health.fatal = [6]
+	day.reset(42,{},{6:&"I"})
+	if not "exposed_curve" in day.stats:
+		check(false, "test_history: verborgener Verlauf fehlt")
+		return
+	check(day.stats.ever_sick == 1 and day.stats.is_active(),"test_history: Startfall")
+	day.advance_minutes(110)
+	var past: Dictionary = day.snapshot()
+	check(day.stats.ever_sick == 1 and past.exposed_curve[100] == 1,"test_history: E bereits gezählt")
+	day.advance_minutes(10)
+	check(day.stats.ever_sick == 2 and day.stats.exposed_curve.size() == 121,"test_history: Summe 08:00")
+	for minute in 121:
+		check(day.stats.exposed_curve[minute] == (1 if minute >= 100 and minute < 120 else 0),"test_history: E bei %d" % minute)
+	day.advance_minutes(180)
+	check(day.stats.dead == 1 and day.stats.recovered == 1 and not day.stats.is_active(),"test_history: Ende")
+	check(day.stats.ever_sick == 2 and past.ever_sick == 1 and past.exposed_curve.size() == 111 and past.sick_curve.size() == 111,"test_history: Rückblick verändert")
+	var frame := CityFrame.new().build(day,0)
+	check(not frame.has("exposed_curve") and not frame.health.has("exposed"),"test_history: E öffentlich")
 
 func test_city_counters() -> void:
 	var day := CityDay.new()

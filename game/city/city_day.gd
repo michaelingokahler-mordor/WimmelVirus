@@ -212,7 +212,7 @@ func _rebuild_members() -> void:
 func state() -> Dictionary:
 	return {"minute":minute,"places":places,"members":members,
 		"phase":health.phase,"due":health.due,"rng_state":health.rng.state,
-		"sick_curve":stats.sick_curve,
+		"sick_curve":stats.sick_curve,"exposed_curve":stats.exposed_curve,"ever_sick":stats.ever_sick,
 		"walks":walks,"queues":queues,"seats":seats,"next":_next,
 		"destinations":_destinations,"last_full":last_full,"cars":cars,"car_limit":car_limit}
 

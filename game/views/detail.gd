@@ -50,7 +50,9 @@ func _draw() -> void:
 	var occupancy := "%d %s" % [count,noun]
 	if place == &"office" and count > occupants.size():
 		occupancy = "%d von %d im Bild" % [occupants.size(),count]
-	lettering(occupancy,727,49,20,TEAL,700,244,HORIZONTAL_ALIGNMENT_RIGHT)
+	lettering(occupancy,727,34,19,TEAL,700,244,HORIZONTAL_ALIGNMENT_RIGHT)
+	var sick: int = state.local_sick[place]
+	lettering("%d krank vor Ort" % sick,727,58,17,Color("ad2430") if sick else INK,700,244,HORIZONTAL_ALIGNMENT_RIGHT)
 	match place:
 		&"bus":
 			bus(Vector2(499,580),0.85,true)

@@ -1,0 +1,38 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://main.gd" id="1"]
+[ext_resource type="PackedScene" path="res://views/table.tscn" id="2"]
+[ext_resource type="Script" path="res://views/sidebar.gd" id="3"]
+[ext_resource type="Script" path="res://views/ticker.gd" id="4"]
+
+[node name="Main" type="Control"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1")
+
+[node name="Table" parent="." instance=ExtResource("2")]
+layout_mode = 1
+anchor_right = 0.78
+anchor_bottom = 0.925
+
+[node name="Sidebar" type="Control" parent="."]
+layout_mode = 1
+anchor_left = 0.78
+anchor_right = 1.0
+anchor_bottom = 0.925
+
+[node name="PanelArt" type="Control" parent="Sidebar"]
+script = ExtResource("3")
+
+[node name="Ticker" type="Control" parent="."]
+layout_mode = 1
+anchor_top = 0.925
+anchor_right = 1.0
+anchor_bottom = 1.0
+clip_contents = true
+
+[node name="Strip" type="Control" parent="Ticker"]
+script = ExtResource("4")

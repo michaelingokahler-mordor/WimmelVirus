@@ -7,6 +7,8 @@ func _initialize() -> void:
 
 func run() -> void:
 	await test_layout()
+	test_trip()
+	await test_controls()
 	for failure in failures:
 		printerr("FAIL ", failure)
 	if failures.is_empty():
@@ -41,3 +43,59 @@ func test_layout() -> void:
 			occupied.append(rect)
 		check(is_equal_approx(area, bounds.get_area()), "test_layout: gaps at %s" % resolution)
 		viewport.free()
+
+func test_trip() -> void:
+	if not ResourceLoader.exists("res://city/trip.gd"):
+		check(false, "test_trip: kein Fahrplan")
+		return
+	var trip = load("res://city/trip.gd").new()
+	var initial: Dictionary = trip.snapshot()
+	var previous := 0.0
+	for t in [5, 9, 10, 15, 24, 25, 30]:
+		trip.advance(t - previous)
+		var current: Dictionary = trip.snapshot()
+		var expected := "stop" if t < 10 else ("bus" if t < 25 else ("walk" if t < 30 else "office"))
+		check(current.places.get(7) == expected, "test_trip: Tasche bei %s" % t)
+		check(current.places.size() == initial.places.size(), "test_trip: Person fehlt")
+		if t == 5:
+			check(current.places.values().count("stop") == 3, "test_trip: drei Wartende")
+		previous = t
+	var finish = trip.snapshot()
+	trip.reset()
+	check(trip.snapshot() == initial, "test_trip: Neustart")
+	trip.advance(9.0)
+	var before: Dictionary = trip.snapshot()
+	trip.advance(2.0)
+	var after: Dictionary = trip.snapshot()
+	check(before.places[7] == "stop" and after.places[7] == "bus", "test_trip: Einstieg übersprungen")
+	check(after.places.values().count("bus") == before.places.values().count("bus") + 1, "test_trip: falsche Belegung")
+	check(before.bus_position == after.bus_position, "test_trip: Bus rollt beim Einsteigen")
+	check(after.queue[4] == initial.queue[3], "test_trip: Schlange rückt über den Einstieg hinaus")
+	trip.advance(25.0)
+	check(trip.snapshot() == finish, "test_trip: Endzustand hängt von Schrittgröße ab")
+
+func test_controls() -> void:
+	var main = load("res://main.tscn").instantiate()
+	root.add_child(main)
+	main.set_process(false)
+	if not main.has_method("advance_time"):
+		check(false, "test_controls: Spieluhr fehlt")
+	else:
+		main.advance_time(5.0)
+		main.get_node("%Pause").pressed.emit()
+		var held = main.trip.snapshot()
+		main.advance_time(4.0)
+		check(main.trip.snapshot() == held, "test_controls: Pause läuft weiter")
+		check(main.get_node("Table").street.state == held, "test_controls: Anzeige passt nicht zur Uhr")
+		main.get_node("%Double").pressed.emit()
+		main.advance_time(2.5)
+		check(main.trip.snapshot().places[7] == "bus", "test_controls: 2×")
+		main.get_node("%Reset").pressed.emit()
+		check(main.trip.snapshot().elapsed == 0.0, "test_controls: Neustart")
+		main.get_node("%Double").pressed.emit()
+		main.advance_time(15.0)
+		check(main.trip.snapshot().places[7] == "office", "test_controls: Ende bei 2×")
+		check(main.get_node("%Double").disabled, "test_controls: Zeitraffer nach Fahrtende")
+		main.get_node("%Reset").pressed.emit()
+		check(not main.get_node("%Double").disabled, "test_controls: Neustart ohne Geschwindigkeitswahl")
+	main.free()

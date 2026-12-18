@@ -45,3 +45,38 @@ func poly(points: PackedVector2Array, color: Color) -> void:
 func fit_to(frame: Vector2, design: Vector2) -> void:
 	scale = frame / design
 	size = design
+
+func action(key: String, caption: String, rect: Rect2, filled := false) -> Button:
+	var button := Button.new()
+	button.name = key
+	button.text = caption
+	button.mouse_default_cursor_shape = CURSOR_POINTING_HAND
+	button.add_theme_font_override("font",face(700))
+	button.add_theme_font_size_override("font_size",17)
+	for mode in ["normal","hover","pressed","hover_pressed","focus","disabled"]:
+		var style := StyleBoxFlat.new()
+		style.set_corner_radius_all(10)
+		style.set_border_width_all(2)
+		style.border_color = TEAL
+		style.bg_color = PAPER
+		var font_color := TEAL
+		if mode == "focus":
+			style.bg_color = Color.TRANSPARENT
+			style.border_color = SUN
+		elif mode == "disabled":
+			font_color = Color("7a7667")
+			style.border_color = Color("d8d0bb")
+		elif mode == "hover" or mode == "hover_pressed":
+			style.bg_color = Color("188674")
+			font_color = Color.WHITE
+		elif filled or mode == "pressed":
+			style.bg_color = TEAL
+			font_color = Color.WHITE
+		button.add_theme_stylebox_override(mode,style)
+		button.add_theme_color_override("font_" + ("" if mode == "normal" else mode+"_") + "color",font_color)
+	button.position = rect.position
+	button.size = rect.size
+	add_child(button)
+	button.owner = owner
+	button.unique_name_in_owner = true
+	return button

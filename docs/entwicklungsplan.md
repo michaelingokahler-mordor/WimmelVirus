@@ -34,7 +34,7 @@ Die [Gesamtansicht](bilder/diorama-tisch.png) und die [Sonderausgabe](bilder/dio
 **Start hier:** [Arbeitsschritte, Dateien und Tests für M1](superpowers/plans/2026-12-18-linie-1.md). Für diesen Versuch genügen einfache Platzhalter und eine kleine, fest besetzte Testfahrt.
 
 - [x] **1.1** Eine startbare Szene mit Holzsockel, Marktplatz, zwei Halten und Büro bauen. Rechts Platz für die Stadtwerte, unten für den Ticker lassen.
-- [ ] **1.2** Den gelben Bus fahren lassen. Die Schlange rückt vor, die Person mit gelber Tasche steigt ein und am Büro wieder aus. Pause und Zeitraffer funktionieren.
+- [x] **1.2** Den gelben Bus fahren lassen. Die Schlange rückt vor, die Person mit gelber Tasche steigt ein und am Büro wieder aus. Pause und Zeitraffer funktionieren.
 - [ ] **1.3** Haltestelle, Bus und Büro als getrennte Ziele hervorheben. Per Klick ins passende Detaildiorama fahren und mit **Zurück zur Stadt** zum ganzen Tisch zurückkehren.
 - [ ] **1.4** Dieselbe Fahrt mit und ohne Ansichtswechsel vergleichen. Auch während einer Pause muss man in die Details schauen können.
 

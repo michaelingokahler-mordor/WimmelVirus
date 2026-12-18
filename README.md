@@ -23,7 +23,7 @@ Am unteren Bildrand laufen die Weltnachrichten. Wenn in der Stadt etwas Besonder
 <details>
 <summary>Bedienung und Ablauf anzeigen</summary>
 
-Klicke auf das Wartehäuschen am Marktplatz, den gelben Bus oder das Büro rechts. **Zurück zur Stadt** zeigt wieder den ganzen Tisch. **Pause** hält die Uhr an. Du kannst weiter die Ansicht wechseln. **1×** und **2×** setzen die Fahrt fort. **Neu starten** setzt den Fahrplan auf Sekunde null zurück.
+Klicke auf das Wartehäuschen am Marktplatz, den gelben Bus oder das Büro rechts. **Zurück zur Stadt** zeigt wieder den ganzen Tisch. **Pause** hält die Uhr an. Du kannst weiter die Ansicht wechseln. **1×** und **2×** setzen die Fahrt fort. **Neu starten** zeigt wieder den ganzen Tisch und setzt den Fahrplan auf Sekunde null zurück.
 
 Bei Sekunde 5 hält die Linie 1. Bei 10 sitzt die Person mit der gelben Tasche im Bus. Bei 15 fährt er ab. Die Person steigt bei 25 aus und kommt bei 30 im Büro an.
 

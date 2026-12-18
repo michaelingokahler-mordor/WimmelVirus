@@ -15,7 +15,7 @@ func _ready() -> void:
 	street.mouse_filter = MOUSE_FILTER_IGNORE
 	$World.add_child(street)
 	resized.connect(_fit)
-	mouse_entered.connect(func(): inside = true)
+	mouse_entered.connect(refresh_hover)
 	mouse_exited.connect(_leave)
 	_fit()
 
@@ -62,6 +62,11 @@ func _gui_input(event: InputEvent) -> void:
 func _leave() -> void:
 	inside = false
 	_hover(Vector2(-1,-1))
+
+func refresh_hover() -> void:
+	var pointer := get_local_mouse_position()
+	inside = Rect2(Vector2.ZERO,size).has_point(pointer)
+	_hover(pointer)
 
 func _hover(point: Vector2) -> void:
 	var place := target_at(point)

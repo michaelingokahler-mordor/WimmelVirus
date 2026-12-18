@@ -24,6 +24,8 @@ func run() -> void:
 	await test_navigation()
 	await test_view_independence()
 	await test_paused_navigation()
+	await test_restart()
+	await test_stationary_pointer()
 	OS.remove_logger(test_log)
 	failures.append_array(test_log.errors)
 	for failure in failures:
@@ -129,6 +131,9 @@ func test_targets() -> void:
 		var unit: Vector2 = table.size / Vector2(1536,1024)
 		check(table.target_at(Vector2(446,785)*unit) == &"bus", "test_targets: Fahrzeug")
 		check(table.target_at(Vector2(380,638)*unit) == &"stop", "test_targets: Dach")
+		for y in [734,735,736]:
+			var expected := &"stop" if y < 735 else &"bus"
+			check(table.target_at(Vector2(380,y)*unit) == expected, "test_targets: Kante %d" % y)
 		check(table.target_at(Vector2(760,813)*unit) == &"", "test_targets: Straße")
 		check(table.target_at(Vector2(1240,425)*unit) == &"office", "test_targets: Büro")
 		main.advance_time(19)
@@ -219,3 +224,48 @@ func test_paused_navigation() -> void:
 	main.advance_time(18.0)
 	check(main.trip.snapshot().places[7] == "office", "test_paused_navigation: Fortsetzen")
 	main.free()
+
+func test_restart() -> void:
+	var main = load("res://main.tscn").instantiate()
+	root.add_child(main)
+	main.set_process(false)
+	var initial: Dictionary = main.trip.snapshot()
+	var nav = main.get_node("Table/Navigation")
+	var world = main.get_node("Table/World")
+	var original: Transform2D = world.transform
+	for phase in ["office","opening","returning"]:
+		main.advance_time(30)
+		nav.open_detail(&"office")
+		await create_timer(0.18 if phase == "opening" else 0.6).timeout
+		if phase == "returning":
+			nav.back_to_table()
+			await create_timer(0.18).timeout
+		click_at(Vector2(1130,614))
+		check(not nav.visible and world.visible and not nav.moving, "test_restart: Übersicht fehlt " + phase)
+		await create_timer(0.55).timeout
+		check(nav.active.is_empty() and not nav.detail and world.transform.is_equal_approx(original),
+				"test_restart: alter Zoom läuft nach " + phase)
+		check(main.trip.snapshot() == initial and main.speed == 1, "test_restart: Uhr " + phase)
+	main.free()
+
+func test_stationary_pointer() -> void:
+	# SubViewport remembers the synthetic pointer even when the OS mouse is elsewhere.
+	var viewport := SubViewport.new()
+	viewport.size = Vector2i(1280,720)
+	root.add_child(viewport)
+	var main = load("res://main.tscn").instantiate()
+	viewport.add_child(main)
+	main.set_process(false)
+	main.advance_time(30)
+	var table = main.get_node("Table")
+	var nav = table.get_node("Navigation")
+	nav.open_detail(&"bus")
+	await create_timer(0.55).timeout
+	nav.back_to_table()
+	await create_timer(0.15).timeout
+	var event := InputEventMouseMotion.new()
+	event.position = Vector2(796,320)
+	viewport.push_input(event,true)
+	await create_timer(0.48).timeout
+	check(table.hovered == &"office", "test_stationary_pointer: Umriss fehlt nach Rückkehr")
+	viewport.free()

@@ -67,7 +67,7 @@ func action(key: String, caption: String, rect: Rect2, filled := false) -> Butto
 			font_color = Color("7a7667")
 			style.border_color = Color("d8d0bb")
 		elif mode == "hover" or mode == "hover_pressed":
-			style.bg_color = Color("188674")
+			style.bg_color = Color("117765")
 			font_color = Color.WHITE
 		elif filled or mode == "pressed":
 			style.bg_color = TEAL

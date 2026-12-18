@@ -21,6 +21,7 @@ func advance_time(delta: float) -> void:
 
 func _restart() -> void:
 	trip.reset()
+	$Table/Navigation.reset_view()
 	_speed_selected(1.0)
 
 func _speed_selected(value: float) -> void:

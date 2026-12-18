@@ -12,6 +12,7 @@ var moving := false
 var detail: Control
 var progress := 0.0
 var focus: Vector2
+var transition: Tween
 @onready var table = get_parent()
 @onready var world: Node2D = $"../World"
 
@@ -41,24 +42,38 @@ func back_to_table() -> void:
 	table.street.queue_redraw()
 	_transition(0.0)
 
+func reset_view() -> void:
+	if not detail:
+		return
+	if transition and transition.is_valid():
+		transition.kill()
+	_apply(0.0)
+	_show_table()
+
 func _transition(end: float) -> void:
 	moving = true
 	detail.back.disabled = true
 	focus = table.focus_point(active)
-	var tween := create_tween().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
-	tween.tween_method(_apply,progress,end,DURATION)
-	tween.tween_callback(_arrived)
+	transition = create_tween().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	transition.tween_method(_apply,progress,end,DURATION)
+	transition.tween_callback(_arrived)
 
 func _arrived() -> void:
-	moving = false
 	if progress > 0.5:
+		moving = false
 		world.hide()
 		detail.back.disabled = false
 	else:
-		active = &""
-		hide()
-		detail.queue_free()
-		detail = null
+		_show_table()
+
+func _show_table() -> void:
+	moving = false
+	active = &""
+	world.show()
+	hide()
+	detail.queue_free()
+	detail = null
+	table.refresh_hover()
 
 func _fit() -> void:
 	if detail:

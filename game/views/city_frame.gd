@@ -74,7 +74,6 @@ func build(day: CityDay, fraction: float) -> Dictionary:
 	var frame := _fixed.duplicate()
 	var service := Line1.service(day.minute,fraction)
 	frame.bus_position = service.position
-	frame.inbound = service.inbound
 	frame.door = 1.0 if service.open else 0.0
 	frame.service = service
 	frame.now = day.minute + fraction
@@ -88,8 +87,10 @@ func build(day: CityDay, fraction: float) -> Dictionary:
 	for stop in frame.queues:
 		for id in frame.queues[stop].slice(0,9):
 			sources[id] = CityDay.STOPS[stop]
-	for id in frame.seats:
-		if id:
+	for i in frame.seats.size():
+		var id: int = frame.seats[i]
+		var x: float = frame.bus_position.x - Line1.SCALE*Line1.seat_x(i)
+		if id and x >= Line1.LEFT and x < Line1.RIGHT:
 			sources[id] = &"bus"
 	var occupied := {}
 	if day.walks.has(7):

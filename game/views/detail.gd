@@ -36,8 +36,13 @@ func _draw() -> void:
 	var frame := Rect2(Vector2.ZERO,DESIGN)
 	if place == &"bus":
 		# Slide the actual town behind the cutaway as the bus leaves the square.
-		var left := clampf(state.bus_position.x - 389,16,738)
-		draw_texture_rect_region(background,frame,Rect2(left,389,780,520),Color.WHITE.lerp(Color("516ba2"),state.dark))
+		# Loop the street behind the seats without a camera jump at the edge.
+		var left := fposmod(state.bus_position.x-389.0,Line1.LOOP)
+		draw_rect(frame,INK)
+		for offset in [0.0,Line1.LOOP]:
+			var source := Rect2(68,389,1400,520)
+			var target := Rect2((68+offset-left)*DESIGN.x/780.0,0,1400*DESIGN.x/780.0,DESIGN.y)
+			draw_texture_rect_region(background,target,source,Color.WHITE.lerp(Color("516ba2"),state.dark))
 	else:
 		draw_texture_rect(background,frame,false,Color.WHITE.lerp(Color("516ba2"),state.dark))
 	box(Rect2(0,0,998,80),Color("fff7def5"))

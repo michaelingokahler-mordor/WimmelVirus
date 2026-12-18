@@ -18,8 +18,15 @@ func _ready() -> void:
 		stop.position = point
 		stop.mouse_filter = MOUSE_FILTER_IGNORE
 		$World.add_child(stop)
+	var road := Control.new()
+	road.position.x = Line1.LEFT
+	road.size = Vector2(Line1.RIGHT-Line1.LEFT,DESIGN.y)
+	road.clip_contents = true
+	road.mouse_filter = MOUSE_FILTER_IGNORE
+	$World.add_child(road)
+	street.position.x = -Line1.LEFT
 	street.mouse_filter = MOUSE_FILTER_IGNORE
-	$World.add_child(street)
+	road.add_child(street)
 	resized.connect(_fit)
 	mouse_entered.connect(refresh_hover)
 	mouse_exited.connect(_leave)
@@ -30,6 +37,7 @@ func render(state: Dictionary) -> void:
 	crowd.state = state
 	light.render(state)
 	var dusk := Color.WHITE.lerp(Color("97b7e5"),state.dark)
+	street.self_modulate = dusk
 	for item in $World.get_children():
 		if item != light and item != $World/Town:
 			item.self_modulate = dusk
@@ -55,6 +63,8 @@ func target_at(point: Vector2) -> StringName:
 	if $Navigation.visible or street.state.is_empty():
 		return &""
 	var local := point * DESIGN / size
+	if local.x < Line1.LEFT or local.x >= Line1.RIGHT:
+		return &""
 	for place in [&"bus",&"stop",&"office"]:
 		if _bounds(place).has_point(local):
 			return place

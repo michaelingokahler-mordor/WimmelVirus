@@ -19,6 +19,7 @@ func _initialize() -> void:
 func run() -> void:
 	await test_layout()
 	test_trip()
+	test_left_loop()
 	await test_controls()
 	test_targets()
 	await test_navigation()
@@ -82,6 +83,27 @@ func test_trip() -> void:
 	var before := day.snapshot()
 	day.advance_minutes(2)
 	check(before.queues.market.has(7) and day.seats.count(7) == 1, "test_trip: Einstieg übersprungen")
+
+func test_left_loop() -> void:
+	var previous: float = Line1.MARKET.x
+	var wraps := 0
+	for tick in range(600,901):
+		var service := Line1.service(floori(tick/10.0),(tick%10)/10.0)
+		var x: float = service.position.x
+		if x > previous:
+			if previous >= -100 or x <= 1636:
+				check(false,"test_left_loop: Bus fährt rechts oder wendet im Bild")
+				return
+			wraps += 1
+		previous = x
+	check(wraps == 1, "test_left_loop: links hinaus und rechts hinein")
+	check(Line1.service(75).position == Line1.OFFICE and Line1.service(90).position == Line1.MARKET,
+			"test_left_loop: Fahrplan")
+	var day := CityDay.new()
+	day.reset(42)
+	day.advance_minutes(70)
+	var frame := CityFrame.new().build(day,0.0)
+	check(day.members.bus.size() == 5 and not frame.visible_ids.has(1), "test_left_loop: Fahrt außerhalb des Tischs")
 
 func test_controls() -> void:
 	var main = load("res://main.tscn").instantiate()
@@ -151,7 +173,7 @@ func test_navigation() -> void:
 		main.free()
 		return
 	await process_frame
-	main.advance_time(35.0)
+	main.advance_time(33.5) # 07:07, before the bus leaves the board.
 	var table = main.get_node("Table")
 	var unit: Vector2 = table.size / Vector2(1536,1024)
 	var point: Vector2 = table.street.state.bus_position - Vector2(0,59)
@@ -175,7 +197,7 @@ func test_view_independence() -> void:
 		root.add_child(game)
 		game.set_process(false)
 	var nav = touring.get_node("Table/Navigation")
-	var visits := {53:&"stop",69:&"bus",81:&"office"}
+	var visits := {53:&"stop",67:&"bus",81:&"office"}
 	for t in range(1,111):
 		plain.advance_time(0.5)
 		touring.advance_time(0.5)
@@ -407,9 +429,10 @@ func drawn_once(frame: Dictionary) -> bool:
 		drawn.append(item.id)
 	for line in frame.queues.values():
 		drawn.append_array(line.slice(0,9))
-	for id in frame.seats:
-		if id:
-			drawn.append(id)
+	for i in frame.seats.size():
+		var x: float = frame.bus_position.x - Line1.SCALE*Line1.seat_x(i)
+		if frame.seats[i] and x >= Line1.LEFT and x < Line1.RIGHT:
+			drawn.append(frame.seats[i])
 	var seen := {}
 	for id in drawn:
 		if seen.has(id) or not frame.sources.has(id):

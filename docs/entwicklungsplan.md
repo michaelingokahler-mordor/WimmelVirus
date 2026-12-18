@@ -49,6 +49,9 @@ Die [Gesamtansicht](bilder/diorama-tisch.png) und die [Sonderausgabe](bilder/dio
 - [x] **2.3** Alle Orte im Hintergrund fortschreiben. In den drei vorhandenen Detailansichten die lokale Belegung aus denselben Daten anzeigen. Ein- und Aussteigen darf niemanden verdoppeln.
 - [x] **2.4** Einen kompletten Tag protokollieren. Die sichtbaren Figuren mit den [Richtwerten je Tageszeit](spielkonzept.md#tagesablauf-und-sichtbare-figuren) vergleichen. Morgendliche Spitze, Mittagsbetrieb und Nachtruhe auch im Bild prüfen.
 - [x] **2.5** Dieselbe morgendliche Fahrt bei Normaltempo und im Zeitraffer mit häufigen Ansichtswechseln messen. Gerät, Auflösung, Bildzeiten und längste Unterbrechung festhalten. Startwert und Zeitpunkte der Wechsel für den späteren Vergleich in M8 aufheben.
+- [x] **2.6** Linie 1 als Schleife nach links führen. Am Marktplatz aus dem Bild fahren und von rechts am Büro ankommen. Türen, Beschriftung, Klickfläche und Fahrgäste beim Übergang prüfen.
+- [ ] **2.7** Die obere Straße für Autos nutzen. Die Wege zwischen Wohnviertel, Tiefgarage und Arbeitsplätzen mit den Tagesplänen verknüpfen. Fahrgemeinschaften bilden und die Besetzung für künftige Fahrten auf eine Person begrenzen können.
+- [ ] **2.8** Leben in die drei Zoomansichten bringen. Wartende rücken zur Tür vor, Fahrgäste reagieren auf die Fahrt und im Büro wechseln sich Schreibtischarbeit, Gespräche und kurze Wege ab. Pause und Zeitraffer gelten auch hier.
 
 **Abnahme:** Zu jedem Prüfzeitpunkt sind alle 2.500 Personen genau einmal verortet. Am selben Spielzeitpunkt stimmen die Belegungen beider Durchläufe überein. Tagsüber sollen meist 120–180 Figuren erkennbar sein. Abweichungen prüfen wir am Tagesplan, ohne zusätzliche Statisten einzublenden.
 
@@ -78,6 +81,7 @@ Die [Gesamtansicht](bilder/diorama-tisch.png) und die [Sonderausgabe](bilder/dio
 - [ ] **5.3** Das Impfzentrum mit Warteschlange und Abzeichen einführen. Beim Beenden der Kampagne bleiben vergebene Abzeichen erhalten. Das Merkmal ändert die Gruppenzählung nicht.
 - [ ] **5.4** Beim Lockdown öffentliche Treffpunkte leeren und den Verkehr hörbar reduzieren. Beim Lockern noch aktive Einzelmaßnahmen berücksichtigen.
 - [ ] **5.5** Alle sechs Maßnahmen einzeln und kombiniert durchspielen. Kosten, Laufzeit und Folgen für Budget, Zufriedenheit und Wirtschaft in einer gemeinsamen Abstimmungstabelle dokumentieren.
+- [ ] **5.6** Die Belegungsgrenze für Autos an die späteren Verkehrseinschränkungen anschließen. Bei Aktivierung nur neue Fahrten begrenzen. Laufende Fahrgemeinschaften erreichen gemeinsam ihr Ziel. Nach einer Lockerung die noch geltenden Regeln beachten.
 
 **Abnahme:** Eine Testperson erkennt Homeoffice und Lockdown am Stadtbild. Nach dem Aufheben des Lockdowns bleiben separat aktivierte Masken sichtbar. Bei leerem Budget kann man eine laufende Einschränkung weiterhin aufheben.
 
@@ -97,6 +101,7 @@ Die [Gesamtansicht](bilder/diorama-tisch.png) und die [Sonderausgabe](bilder/dio
 - [ ] **7.3** Schule, Krankenhaus und Supermarkt ergänzen. Hofpause, Wartezimmer und Kassenschlange müssen sich mit Tageszeit und Belegung ändern. Damit stehen acht Orte zur Verfügung.
 - [ ] **7.4** Für jeden Ort eine leere und eine belebte Szene prüfen. Park und Fabrik nur ergänzen, wenn sie eine eigene Beobachtung ermöglichen, etwa die Entenmeldung oder den Schichtwechsel.
 - [ ] **7.5** Platzhalter durch zusammenpassende Kulissen, Figuren und Animationen ersetzen. Licht, Fenster, Stadtgeräusche, Brunnen, Bus und Papierrascheln auf Tageszeit und Maßnahmen abstimmen. Lautstärke regelbar machen.
+- [ ] **7.6** Die drei ersten Zoomszenen weiter ausbauen. An der Haltestelle soll jemand zum Bus eilen, im Bus soll man Fahrgäste bis zum Ausstieg verfolgen können. Im Büro sollen Besprechungen, Mittagspause und Feierabend die Arbeitsplätze sichtbar leeren. Bei längerem Zuschauen auf Wiederholungen und sich kreuzende Figuren achten.
 
 **Abnahme:** Mindestens acht Orte lassen sich vom Tisch aus öffnen und wieder verlassen. Ohne Beschriftung erkennt man den jeweils gewählten Ort wieder. Figuren am hinteren Rand, Farben, Symbole und Schaltflächen bleiben auch bei kleinerem Fenster lesbar.
 

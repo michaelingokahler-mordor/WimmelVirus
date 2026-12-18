@@ -2,7 +2,7 @@ extends "res://views/figures.gd"
 ## The same side elevation is used in the street and on the cutaway model.
 
 func bus(state: Dictionary, origin: Vector2, factor: float, cutaway := false) -> void:
-	var zoom := Vector2(-factor if state.inbound else factor, factor)
+	var zoom := Vector2(-factor,factor)
 	draw_set_transform(origin,0,zoom)
 	box(Rect2(-531,-37,1086,51),Color("120e115d"),25)
 	box(Rect2(-415,-407,450,54),Color("eff0dc"),14,INK,7)
@@ -14,7 +14,7 @@ func bus(state: Dictionary, origin: Vector2, factor: float, cutaway := false) ->
 	box(Rect2(-512,-315,736,176),Color("9dd7de"),9)
 	box(Rect2(-512,-237,736,98),Color("4e8d9f"))
 	for i in state.seats.size():
-		var x: int = -441 + 143*i
+		var x := Line1.seat_x(i)
 		if cutaway:
 			line(x-64,-315,x-64,-259,Color("936217"),6)
 			draw_arc(Vector2(x-64,-256),11,0,TAU,24,SUN,6,true)
@@ -55,11 +55,11 @@ func bus(state: Dictionary, origin: Vector2, factor: float, cutaway := false) ->
 		disc(x,-73,40,Color("ccdee4"))
 		disc(x,-73,27,Color("79909c"))
 		for i in 5:
-			var p := Vector2(x,-73) + Vector2.from_angle(i*TAU/5 + state.bus_position.x/20.0)*17
+			var p := Vector2(x,-73) + Vector2.from_angle(i*TAU/5 - state.bus_position.x/20.0)*17
 			disc(p.x,p.y,5,INK)
 	disc(-118,-86,46,INK)
-	# Keep the destination numbers readable in both directions.
+	# Draw the numbers in screen space so that the glyphs face the viewer.
 	draw_set_transform(origin,0,Vector2.ONE*factor)
-	lettering("1",-504 if state.inbound else 400,-285,65,SUN,900,104,HORIZONTAL_ALIGNMENT_CENTER)
-	lettering("1",72 if state.inbound else -164,-61,72,SUN,900,92,HORIZONTAL_ALIGNMENT_CENTER)
+	lettering("1",-504,-285,65,SUN,900,104,HORIZONTAL_ALIGNMENT_CENTER)
+	lettering("1",72,-61,72,SUN,900,92,HORIZONTAL_ALIGNMENT_CENTER)
 	draw_set_transform(Vector2.ZERO, 0, Vector2.ONE)

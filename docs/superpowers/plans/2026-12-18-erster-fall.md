@@ -95,8 +95,8 @@ check(health.phase[7] == &"I", "test_health_phases: Wechsel fehlt")
 
 **Schnittstellen** · `Encounters.groups(day: CityDay) -> Array` liefert Gruppen aus echten Personen-IDs. `Outbreak.meet(minute: int, groups: Array) -> void` verarbeitet sie. `CityDay.reset(seed_value: int, roster: Dictionary = {}, initial: Dictionary = {}) -> void` reicht den Startstand an `day.health` weiter. Ohne Startfälle bleiben die M2-Vergleichsläufe möglich.
 
-- [ ] `test_encounter_groups` mit zwei Wohnungen, zwei Autos, einer Warteschlange und einem Bus schreiben. Nur ID 6 ist anfangs rot. Einen leeren Sitz, eine getrennt wartende Person, E und R als mögliche Kontakte prüfen. Ein Ortswechsel in derselben Minute darf niemanden doppelt erfassen. Weder leere Plätze noch E oder R dürfen einen Fall auslösen.
-- [ ] `test_second_bus` für den Morgen aus der Tabelle schreiben. Vor `reset` eine Instanz aus `first_case.gd` als `day.health` einsetzen. `reset` setzt die vorhandene Instanz zurück. Die Testklasse entscheidet in `accepts(minute: int, id: int) -> bool` nur bei Minute 100 für ID 7 positiv. Im Gegenlauf in einer Kopie des Tagesplans nur ID 6 erst bei Minute 101 von zu Hause losschicken. Dann muss ID 7 in S bleiben.
+- [x] `test_encounter_groups` mit zwei Wohnungen, zwei Autos, einer Warteschlange und einem Bus schreiben. Nur ID 6 ist anfangs rot. Einen leeren Sitz, eine getrennt wartende Person, E und R als mögliche Kontakte prüfen. Ein Ortswechsel in derselben Minute darf niemanden doppelt erfassen. Weder leere Plätze noch E oder R dürfen einen Fall auslösen.
+- [x] `test_second_bus` für den Morgen aus der Tabelle schreiben. Vor `reset` eine Instanz aus `first_case.gd` als `day.health` einsetzen. `reset` setzt die vorhandene Instanz zurück. Die Testklasse entscheidet in `accepts(minute: int, id: int) -> bool` nur bei Minute 100 für ID 7 positiv. Im Gegenlauf in einer Kopie des Tagesplans nur ID 6 erst bei Minute 101 von zu Hause losschicken. Dann muss ID 7 in S bleiben.
 
 ```gdscript
 day.reset(42, {}, {6: &"I"})
@@ -108,13 +108,13 @@ check(day.seats.has(6) and day.seats.has(7), "test_second_bus: gemeinsame Fahrt 
 check(day.health.phase[7] == &"E", "test_second_bus: Begegnung im Hintergrund fehlt")
 ```
 
-- [ ] Testlauf ausführen. Die fehlende Begegnung im Bus und die Trennung der beiden Autos müssen prüfbar sein.
-- [ ] In `encounters.gd` jeden Haushalt, jeden Halt und jede Garage getrennt behandeln. Für den Bus belegte `seats` ohne Platzhalter `0` nehmen. Pro Auto nur `car.ids` verwenden. `members.car` fasst alle Wagen zusammen und dient der Zählung. Der Sammelort `walk` bildet keine gemeinsame Gruppe.
-- [ ] Für Schule, Büro und Werkstatt beim Neustart je Ziel die IDs aufsteigend in feste Achtergruppen aufteilen. Davon nur Anwesende berücksichtigen. In Café, Park und Markt jeweils die aktuell Anwesenden nach ID in Gruppen bis acht teilen. Das ist die erste Vereinfachung für große Räume. Keine Sitz- oder Warteliste der Stadt beim Sortieren verändern.
-- [ ] In `Outbreak.meet` nur für Personen in S mit mindestens einer Person in I in derselben Gruppe eine Zufallsentscheidung treffen. Je ID und Minute höchstens einmal entscheiden, in aufsteigender ID-Reihenfolge. Neue E erst nach der Auswertung übernehmen. Die normale Variante von `accepts` verwendet den eigenen Zufallsgenerator. Den Prüffall ausschließlich in der Testklasse festlegen.
-- [ ] In `CityDay.advance_minutes` jede volle Minute einzeln verarbeiten. Zuerst fällige Zustandswechsel, anschließend den vorhandenen Verkehrsablauf `_tick()`, danach die Begegnungen. `state()` um Phasen, Termine und Zufallszustand ergänzen. `snapshot()` muss auch davon unabhängige Kopien liefern. Die spielbare Hauptszene erhält ihren Startfall erst mit 3.2.
-- [ ] Testlauf wiederholen. Für den Gegenlauf, vertauschte Reihenfolge der Gruppen, den Sprung von Minute 89 auf 110 und 21 Einzelschritte die erwarteten Zustände vergleichen. Ohne Startfall bleiben alle 2.500 in S.
-- [ ] Als `M3.1b · Begegnungen aus Halten, Fahrten und Aufenthalten ableiten` committen.
+- [x] Testlauf ausführen. Die fehlende Begegnung im Bus und die Trennung der beiden Autos müssen prüfbar sein.
+- [x] In `encounters.gd` jeden Haushalt, jeden Halt und jede Garage getrennt behandeln. Für den Bus belegte `seats` ohne Platzhalter `0` nehmen. Pro Auto nur `car.ids` verwenden. `members.car` fasst alle Wagen zusammen und dient der Zählung. Der Sammelort `walk` bildet keine gemeinsame Gruppe.
+- [x] Für Schule, Büro und Werkstatt beim Neustart je Ziel die IDs aufsteigend in feste Achtergruppen aufteilen. Davon nur Anwesende berücksichtigen. In Café, Park und Markt jeweils die aktuell Anwesenden nach ID in Gruppen bis acht teilen. Das ist die erste Vereinfachung für große Räume. Keine Sitz- oder Warteliste der Stadt beim Sortieren verändern.
+- [x] In `Outbreak.meet` nur für Personen in S mit mindestens einer Person in I in derselben Gruppe eine Zufallsentscheidung treffen. Je ID und Minute höchstens einmal entscheiden, in aufsteigender ID-Reihenfolge. Neue E erst nach der Auswertung übernehmen. Die normale Variante von `accepts` verwendet den eigenen Zufallsgenerator. Den Prüffall ausschließlich in der Testklasse festlegen.
+- [x] In `CityDay.advance_minutes` jede volle Minute einzeln verarbeiten. Zuerst fällige Zustandswechsel, anschließend den vorhandenen Verkehrsablauf `_tick()`, danach die Begegnungen. `state()` um Phasen, Termine und Zufallszustand ergänzen. `snapshot()` muss auch davon unabhängige Kopien liefern. Die spielbare Hauptszene erhält ihren Startfall erst mit 3.2.
+- [x] Testlauf wiederholen. Für den Gegenlauf, vertauschte Reihenfolge der Gruppen, den Sprung von Minute 89 auf 110 und 21 Einzelschritte die erwarteten Zustände vergleichen. Ohne Startfall bleiben alle 2.500 in S.
+- [x] Als `M3.1b · Begegnungen aus Halten, Fahrten und Aufenthalten ableiten` committen.
 
 ### Task 3.2a · Wer nicht mehr am Stadttag teilnimmt
 

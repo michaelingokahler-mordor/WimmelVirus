@@ -35,6 +35,8 @@ func run() -> void:
 	test_day_rollover()
 	test_full_day()
 	await test_morning_replay()
+	test_encounter_groups()
+	test_second_bus()
 	test_health_phases()
 	OS.remove_logger(test_log)
 	failures.append_array(test_log.errors)
@@ -679,6 +681,86 @@ func test_morning_replay() -> void:
 	check(completed == [0,12,0,12], "test_morning_replay: Ansichten %s" % [completed])
 	for game in games:
 		game.free()
+
+func test_encounter_groups() -> void:
+	if not ResourceLoader.exists("res://city/encounters.gd"):
+		check(false, "test_encounter_groups: getrennte Fahrten fehlen")
+		return
+	var sites = load("res://city/encounters.gd")
+	var day = CityDay.new()
+	var roster := {}
+	for id in range(1,21):
+		roster[id] = commuter(46)
+		if id > 17:
+			roster[id].home = &"home_0002"
+	day.reset(42,roster)
+	for id in range(1,5):
+		day._move(id,&"car")
+	day.cars = {1:{"ids":[1,2]},3:{"ids":[3,4]}}
+	for id in [5,6]:
+		day._move(id,&"bus")
+	day.seats = [5,0,6,0,0]
+	for id in [7,8]:
+		day._move(id,&"stop_market")
+		day.queues.market.append(id)
+	var groups: Array = sites.groups(day)
+	for group in [[1,2],[3,4],[5,6],[7,8],[9,10,11,12,13,14,15,16,17],[18,19,20]]:
+		check(groups.has(group),"test_encounter_groups: Gruppe %s" % [group])
+	for id in range(1,18):
+		day._move(id,&"office")
+	day.cars.clear()
+	day.seats.fill(0)
+	day.queues.market.clear()
+	day._move(1,&"walk")
+	groups = sites.groups(day)
+	check(groups.has([2,3,4,5,6,7,8]) and groups.has([9,10,11,12,13,14,15,16]), "test_encounter_groups: wechselnde Bürogruppe")
+	var h = load("res://tests/fixtures/first_case.gd").new()
+	h.reset(42,range(1,9),{6:&"I",1:&"E",2:&"R"})
+	h.meet(100,[[1,7],[2,7],[6,4],[5,8]])
+	check(h.phase[7] == &"S","test_encounter_groups: E oder R hat angesteckt")
+	h.meet(100,[[6,7,2],[6,7,1]])
+	check(h.phase[7] == &"E" and h.phase[2] == &"R" and h.phase[1] == &"E","test_encounter_groups: S erwartet")
+	var original = load("res://city/outbreak.gd").new()
+	var reversed = load("res://city/outbreak.gd").new()
+	for health in [original,reversed]:
+		health.reset(42,range(1,9),{6:&"I",4:&"I"})
+	original.meet(1,[[6,1,3],[4,2,3]])
+	reversed.meet(1,[[4,2],[6,3,1]])
+	check(original.phase == reversed.phase and original.rng.state == reversed.rng.state,"test_encounter_groups: Reihenfolge oder doppelter Wurf")
+
+func test_second_bus() -> void:
+	var day = load("res://city/city_day.gd").new()
+	if not "health" in day:
+		check(false, "test_second_bus: keine Begegnungen im Hintergrund")
+		return
+	day.health = load("res://tests/fixtures/first_case.gd").new()
+	day.reset(42,{},{6:&"I"})
+	day.advance_minutes(89)
+	var before: Dictionary = day.snapshot()
+	day.advance_minutes(11)
+	var frame := CityFrame.new().build(day,0.0)
+	var row := DayReport.sample(day,frame)
+	check(row.bus == 5 and row.drawn_bus_riders == 0,"test_second_bus: Fahrt am Tischrand")
+	check(day.seats.has(6) and day.seats.has(7),"test_second_bus: gemeinsame Fahrt fehlt")
+	check(day.health.phase[7] == &"E" and before.phase[7] == &"S","test_second_bus: Begegnung im Hintergrund fehlt")
+	day.advance_minutes(10)
+	var end: Dictionary = day.snapshot()
+	day.reset(42,{},{6:&"I"})
+	day.advance_minutes(89)
+	day.advance_minutes(21)
+	check(day.snapshot() == end,"test_second_bus: Sprung bis 07:50")
+	day.reset(42,{},{6:&"I"})
+	for minute in 110:
+		day.advance_minutes(1)
+	check(day.snapshot() == end,"test_second_bus: Einzelschritte")
+	var roster := Population.generate(42)
+	roster[6].plan[0].at = 101
+	day.reset(42,roster,{6:&"I"})
+	day.advance_minutes(110)
+	check(day.health.phase[7] == &"S","test_second_bus: Ansteckung ohne gemeinsame Fahrt")
+	day.reset(42)
+	day.advance_minutes(110)
+	check(day.health.phase.values().count(&"S") == 2500,"test_second_bus: Vergleich ohne ersten Fall")
 
 func test_health_phases() -> void:
 	if not ResourceLoader.exists("res://city/outbreak.gd"):

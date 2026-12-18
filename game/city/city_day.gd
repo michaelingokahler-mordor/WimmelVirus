@@ -19,15 +19,19 @@ var cars := {}
 var car_limit := CAR_SEATS
 var last_full := -1
 var routes := Routes.new()
+var health := Outbreak.new()
+var cohorts := {}
 var _departures := {}
 var _arrivals := {}
 var _next := {}
 var _destinations := {}
 
-func reset(seed_value: int, roster: Dictionary = {}) -> void:
+func reset(seed_value: int, roster: Dictionary = {}, initial: Dictionary = {}) -> void:
 	minute = 0
 	last_full = -1
 	people = Population.generate(seed_value) if roster.is_empty() else roster.duplicate(true)
+	health.reset(seed_value,people.keys(),initial)
+	cohorts = Encounters.prepare(people)
 	places = {}
 	walks = {}
 	queues = {&"market":[],&"office":[]}
@@ -57,7 +61,10 @@ func _schedule(id: int) -> void:
 func advance_minutes(count: int) -> void:
 	for tick in range(minute+1,mini(minute+count,END)+1):
 		minute = tick
+		health.advance_due(tick)
 		_tick()
+		if not health.due.is_empty():
+			health.meet(tick,Encounters.groups(self))
 
 func _move(id: int, target: StringName) -> void:
 	# Keep the occupancy index in sync, including homes whose last resident left.
@@ -169,6 +176,7 @@ func _rebuild_members() -> void:
 ## Live indices, read-only to consumers. Use snapshot for comparisons over time.
 func state() -> Dictionary:
 	return {"minute":minute,"places":places,"members":members,
+		"phase":health.phase,"due":health.due,"rng_state":health.rng.state,
 		"walks":walks,"queues":queues,"seats":seats,"next":_next,
 		"destinations":_destinations,"last_full":last_full,"cars":cars,"car_limit":car_limit}
 

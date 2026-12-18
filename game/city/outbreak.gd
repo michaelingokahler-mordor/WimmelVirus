@@ -4,6 +4,7 @@ extends RefCounted
 const BLUE_MINUTES := 20
 const RED_MINUTES := 180
 const FATAL_CHANCE := 0.04
+const ENCOUNTER_CHANCE := 0.012
 
 var phase := {}
 var due := {}
@@ -42,3 +43,25 @@ func advance_due(minute: int) -> Array:
 		else:
 			_set_phase(id,&"R",minute)
 	return removed
+
+func accepts(_minute: int, _id: int) -> bool:
+	return rng.randf() < ENCOUNTER_CHANCE
+
+func meet(minute: int, groups: Array) -> void:
+	# Resolve one draw per eligible ID in a stable order, independent of the view.
+	var candidates := {}
+	for group in groups:
+		var has_case := false
+		for id in group:
+			if phase[id] == &"I":
+				has_case = true
+				break
+		if has_case:
+			for id in group:
+				if phase[id] == &"S":
+					candidates[id] = true
+	var ids := candidates.keys()
+	ids.sort()
+	for id in ids:
+		if accepts(minute,id):
+			_set_phase(id,&"E",minute)

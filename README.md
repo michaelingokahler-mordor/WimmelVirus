@@ -14,13 +14,42 @@ Am unteren Bildrand laufen die Weltnachrichten. Wenn in der Stadt etwas Besonder
 
 ## Stand des Projekts
 
-**Wimmelvirus** ist der gewählte Arbeitstitel. Das Projekt befindet sich in der Konzeptphase. Die Bilder zeigen Entwürfe. Eine spielbare Version gibt es noch nicht.
+**M1 · Die erste Busfahrt** ist als 30 Sekunden langer Versuch spielbar. Auf dem Tisch sind sieben Personen unterwegs oder im Büro. Die Fahrt hat einen festen Ablauf. Der Stadtfunk meldet die Stationen. Die große Stadt, die Krankheitsverläufe, Maßnahmen und Zeitung aus dem Konzept folgen in späteren Etappen.
+
+### Die Linie 1 ausprobieren
+
+Öffne [game/project.godot](game/project.godot) in Godot 4.5.1 und drücke **F5**. Für den ersten Versuch genügt die Maus. Die Frage für den Spieltest lautet „Wo fährt die gelbe Tasche hin?“
+
+<details>
+<summary>Bedienung und Ablauf anzeigen</summary>
+
+Klicke auf das Wartehäuschen am Marktplatz, den gelben Bus oder das Büro rechts. **Zurück zur Stadt** zeigt wieder den ganzen Tisch. **Pause** hält die Uhr an. Du kannst weiter die Ansicht wechseln. **1×** und **2×** setzen die Fahrt fort. **Neu starten** setzt den Fahrplan auf Sekunde null zurück.
+
+Bei Sekunde 5 hält die Linie 1. Bei 10 sitzt die Person mit der gelben Tasche im Bus. Bei 15 fährt er ab. Die Person steigt bei 25 aus und kommt bei 30 im Büro an.
+
+</details>
+
+### Test und Windows-Export
+
+Im Stammordner des Repos mit der Godot-Konsole als `godot` im Suchpfad ausführen. Für den Export braucht Godot die passenden Windows-Vorlagen. Bei einer .NET-Installation mit Standardvorlagen lassen sich diese im Exportdialog als eigene Vorlagen auswählen. Das Spiel verwendet GDScript.
+
+```powershell
+godot --headless --path game --import
+godot --headless --path game --script res://tests/run.gd
+New-Item -ItemType Directory -Force -Path build
+godot --headless --path game --export-release "Windows Desktop" "../build/Wimmelvirus-M1.exe"
+```
+
+Der Test meldet bei Erfolg `M1 OK`. Die eigenständige Windows-Datei liegt nach dem Export in `build/`. Die Hintergründe für Stadt, Marktplatz und Büro sind KI-generierte Entwürfe. Godot zeichnet die Figuren, die Haltestellen und den Bus zur Laufzeit.
+
+## Projektunterlagen
 
 | Dokument | Inhalt |
 | --- | --- |
 | [Entwicklungsplan](docs/entwicklungsplan.md) | Acht Etappen mit Aufgaben und Abnahmekriterien, von der ersten Busfahrt bis zur spielbaren Kleinstadt |
+| [Arbeitsplan für M1](docs/superpowers/plans/2026-12-18-linie-1.md) | Prüffälle, technische Umsetzung und offener Spieltest der Linie 1 |
 | [Spielkonzept](docs/spielkonzept.md) | Simulation, Tagesablauf, Maßnahmen, Nachrichten und Rundenauswertung |
 | [Stadt und Gestaltung](docs/gestaltung.md) | Diorama-Tisch, inszenierter Zoom, Bedienung, frühere Entwürfe und weitere Szenarien |
 | [Titel und Namensrecherche](docs/namensrecherche.md) | Warum Wimmelvirus auf der Shortlist vorne liegt, frühere Spiele namens Sick City und Registerquellen |
 
-Im ersten Spieltest wollen wir herausfinden, wie viele Figuren auf dem Tisch gut zu erkennen sind und wie viel Zeit zum Beobachten, Entscheiden und Zeitunglesen bleibt.
+Im ersten Spieltest beobachten wir, welche Orte eine Testperson ohne Erklärung findet und ob sie die gelbe Tasche in der Stadt wiedererkennt.

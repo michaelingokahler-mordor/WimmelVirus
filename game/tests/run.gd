@@ -1,8 +1,19 @@
 extends SceneTree
 
+# Godot may continue running after a script error. Report those as test failures.
+class TestLog extends Logger:
+	var errors: Array[String] = []
+
+	func _log_error(_function: String, file: String, number: int, code: String, rationale: String,
+			_editor: bool, kind: int, _traces: Array[ScriptBacktrace]) -> void:
+		if kind != ERROR_TYPE_WARNING:
+			errors.append("%s:%d %s" % [file,number,rationale if rationale else code])
+
 var failures: Array[String] = []
+var test_log := TestLog.new()
 
 func _initialize() -> void:
+	OS.add_logger(test_log)
 	run.call_deferred()
 
 func run() -> void:
@@ -11,6 +22,10 @@ func run() -> void:
 	await test_controls()
 	test_targets()
 	await test_navigation()
+	await test_view_independence()
+	await test_paused_navigation()
+	OS.remove_logger(test_log)
+	failures.append_array(test_log.errors)
 	for failure in failures:
 		printerr("FAIL ", failure)
 	if failures.is_empty():
@@ -154,4 +169,53 @@ func test_navigation() -> void:
 	nav.back_to_table()
 	await create_timer(0.7).timeout
 	check(nav.active == &"" and not nav.moving and nav.get_child_count() == 0, "test_navigation: zurück")
+	main.free()
+
+func test_view_independence() -> void:
+	var plain = load("res://main.tscn").instantiate()
+	var touring = load("res://main.tscn").instantiate()
+	for game in [plain,touring]:
+		root.add_child(game)
+		game.set_process(false)
+	var nav = touring.get_node("Table/Navigation")
+	var visits := {5:&"stop",12:&"bus",18:&"office"}
+	for second in range(1,31):
+		plain.advance_time(1.0)
+		touring.advance_time(1.0)
+		if visits.has(second):
+			nav.open_detail(visits[second])
+			await create_timer(0.6).timeout
+			check(nav.active == visits[second] and not nav.moving, "test_view_independence: Ort %d" % second)
+		var reference: Dictionary = plain.trip.snapshot()
+		if nav.detail:
+			check(nav.detail.state == reference, "test_view_independence: Anzeige %d" % second)
+		if second in [11,16,30]:
+			nav.back_to_table()
+			await create_timer(0.6).timeout
+			check(nav.active == &"" and not nav.moving, "test_view_independence: Rückkehr %d" % second)
+		check(touring.trip.snapshot() == reference, "test_view_independence: Abweichung bei %d" % second)
+	plain.free()
+	touring.free()
+
+func test_paused_navigation() -> void:
+	var main = load("res://main.tscn").instantiate()
+	root.add_child(main)
+	main.set_process(false)
+	main.advance_time(12)
+	var nav = main.get_node("Table/Navigation")
+	var before: Dictionary = main.trip.snapshot()
+	click_at(Vector2(1056,556))
+	main.set_process(true)
+	nav.open_detail(&"bus")
+	await create_timer(0.6).timeout
+	check(nav.active == &"bus" and not nav.moving, "test_paused_navigation: Hinfahrt hängt")
+	check(main.trip.snapshot() == before, "test_paused_navigation: Zeit im Bus verstrichen")
+	click_at(Vector2(107,38))
+	await create_timer(0.6).timeout
+	main.set_process(false)
+	check(nav.active == &"" and not nav.moving, "test_paused_navigation: Rückweg hängt")
+	check(main.trip.snapshot() == before, "test_paused_navigation: Fahrt bei Pause verändert")
+	click_at(Vector2(1140,556))
+	main.advance_time(18.0)
+	check(main.trip.snapshot().places[7] == "office", "test_paused_navigation: Fortsetzen")
 	main.free()

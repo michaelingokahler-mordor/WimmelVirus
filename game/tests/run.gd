@@ -9,6 +9,8 @@ func run() -> void:
 	await test_layout()
 	test_trip()
 	await test_controls()
+	test_targets()
+	await test_navigation()
 	for failure in failures:
 		printerr("FAIL ", failure)
 	if failures.is_empty():
@@ -98,4 +100,58 @@ func test_controls() -> void:
 		check(main.get_node("%Double").disabled, "test_controls: Zeitraffer nach Fahrtende")
 		main.get_node("%Reset").pressed.emit()
 		check(not main.get_node("%Double").disabled, "test_controls: Neustart ohne Geschwindigkeitswahl")
+	main.free()
+
+func test_targets() -> void:
+	var main = load("res://main.tscn").instantiate()
+	root.add_child(main)
+	main.set_process(false)
+	var table = main.get_node("Table")
+	if not table.has_method("target_at"):
+		check(false, "test_targets: Klickflächen fehlen")
+	else:
+		main.advance_time(5)
+		var unit: Vector2 = table.size / Vector2(1536,1024)
+		check(table.target_at(Vector2(446,785)*unit) == &"bus", "test_targets: Fahrzeug")
+		check(table.target_at(Vector2(380,638)*unit) == &"stop", "test_targets: Dach")
+		check(table.target_at(Vector2(760,813)*unit) == &"", "test_targets: Straße")
+		check(table.target_at(Vector2(1240,425)*unit) == &"office", "test_targets: Büro")
+		main.advance_time(19)
+		check(table.target_at(Vector2(446,785)*unit) == &"", "test_targets: Bus schon weiter")
+		check(table.target_at(Vector2(1125,785)*unit) == &"bus", "test_targets: Bus am Büro")
+	main.free()
+
+func click_at(point: Vector2) -> void:
+	for down in [true,false]:
+		var event := InputEventMouseButton.new()
+		event.button_index = MOUSE_BUTTON_LEFT
+		event.position = point
+		event.pressed = down
+		root.push_input(event,true)
+
+func test_navigation() -> void:
+	var main = load("res://main.tscn").instantiate()
+	root.add_child(main)
+	main.set_process(false)
+	var nav = main.get_node_or_null("Table/Navigation")
+	if nav == null:
+		check(false, "test_navigation: Navigation fehlt")
+		main.free()
+		return
+	await process_frame
+	main.advance_time(2.0)
+	var table = main.get_node("Table")
+	var unit: Vector2 = table.size / Vector2(1536,1024)
+	var point: Vector2 = main.trip.snapshot().bus_position - Vector2(0,59)
+	click_at(point*unit)
+	click_at(point*unit)
+	nav.open_detail(&"office")
+	await create_timer(0.7).timeout
+	check(nav.active == &"bus" and not nav.moving, "test_navigation: Doppelklick")
+	check(nav.get_child_count() == 1, "test_navigation: gestapelte Ansichten")
+	click_at(Vector2(1240,425)*unit)
+	check(nav.active == &"bus", "test_navigation: Klick trifft die Stadt im Hintergrund")
+	nav.back_to_table()
+	await create_timer(0.7).timeout
+	check(nav.active == &"" and not nav.moving and nav.get_child_count() == 0, "test_navigation: zurück")
 	main.free()

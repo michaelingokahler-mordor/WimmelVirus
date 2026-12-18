@@ -3,6 +3,8 @@ extends Control
 const DESIGN := Vector2(1536, 1024)
 const Shelter := preload("res://views/shelter.gd")
 var street := preload("res://views/street.gd").new()
+var hovered: StringName
+var inside := false
 
 func _ready() -> void:
 	for point in [Vector2(304,622), Vector2(998,618)]:
@@ -13,11 +15,60 @@ func _ready() -> void:
 	street.mouse_filter = MOUSE_FILTER_IGNORE
 	$World.add_child(street)
 	resized.connect(_fit)
+	mouse_entered.connect(func(): inside = true)
+	mouse_exited.connect(_leave)
 	_fit()
 
 func render(state: Dictionary) -> void:
 	street.state = state
-	street.queue_redraw()
+	if $Navigation.visible:
+		$Navigation.render(state)
+	if not $Navigation.visible or $Navigation.moving:
+		street.queue_redraw()
+		if inside:
+			_hover(get_local_mouse_position())
 
 func _fit() -> void:
 	$World.scale = size / DESIGN
+
+func _bounds(place: StringName) -> Rect2:
+	match place:
+		&"stop": return Rect2(237,597,276,138)
+		&"office": return Rect2(1064,285,354,311)
+		&"bus": return Rect2(street.state.bus_position - Vector2(146,109), Vector2(292,113))
+	return Rect2()
+
+func target_at(point: Vector2) -> StringName:
+	if $Navigation.visible or street.state.is_empty():
+		return &""
+	var local := point * DESIGN / size
+	for place in [&"bus",&"stop",&"office"]:
+		if _bounds(place).has_point(local):
+			return place
+	return &""
+
+func focus_point(place: StringName) -> Vector2:
+	return _bounds(place).get_center() / DESIGN
+
+func _gui_input(event: InputEvent) -> void:
+	if event is InputEventMouseMotion:
+		_hover(event.position)
+	elif event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
+		var target := target_at(event.position)
+		if target != &"":
+			_leave()
+			$Navigation.open_detail(target)
+
+func _leave() -> void:
+	inside = false
+	_hover(Vector2(-1,-1))
+
+func _hover(point: Vector2) -> void:
+	var place := target_at(point)
+	if hovered == place:
+		return
+	hovered = place
+	mouse_default_cursor_shape = CURSOR_ARROW if place == &"" else CURSOR_POINTING_HAND
+	street.highlight = place
+	street.frame = _bounds(place)
+	street.queue_redraw()

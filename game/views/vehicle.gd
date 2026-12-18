@@ -3,7 +3,7 @@ extends "res://views/figures.gd"
 
 const SEATS := [1,2,3,7,4]
 
-func bus(state: Dictionary, origin: Vector2, factor: float) -> void:
+func bus(state: Dictionary, origin: Vector2, factor: float, cutaway := false) -> void:
 	var zoom := Vector2(factor, factor)
 	draw_set_transform(origin,0,zoom)
 	box(Rect2(-531,-37,1086,51),Color("120e115d"),25)
@@ -17,8 +17,12 @@ func bus(state: Dictionary, origin: Vector2, factor: float) -> void:
 	box(Rect2(-512,-237,736,98),Color("4e8d9f"))
 	for i in SEATS.size():
 		var x := -441 + 143*i
-		line(x-64,-315,x-64,-140,INK,9)
-		line(x-40,-303,x-58,-284,Color("ffffffae"),9)
+		if cutaway:
+			line(x-64,-315,x-64,-259,Color("936217"),6)
+			draw_arc(Vector2(x-64,-256),11,0,TAU,24,SUN,6,true)
+		else:
+			line(x-64,-315,x-64,-140,INK,9)
+			line(x-40,-303,x-58,-284,Color("ffffffae"),9)
 		box(Rect2(x-54,-249,108,124),Color("054256"),16)
 		box(Rect2(x-46,-237,92,96),Color("49b1a3"),10)
 		if state.places[SEATS[i]] == "bus":

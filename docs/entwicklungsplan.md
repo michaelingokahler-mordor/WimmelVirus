@@ -35,7 +35,7 @@ Die [Gesamtansicht](bilder/diorama-tisch.png) und die [Sonderausgabe](bilder/dio
 
 - [x] **1.1** Eine startbare Szene mit Holzsockel, Marktplatz, zwei Halten und Büro bauen. Rechts Platz für die Stadtwerte, unten für den Ticker lassen.
 - [x] **1.2** Den gelben Bus fahren lassen. Die Schlange rückt vor, die Person mit gelber Tasche steigt ein und am Büro wieder aus. Pause und Zeitraffer funktionieren.
-- [ ] **1.3** Haltestelle, Bus und Büro als getrennte Ziele hervorheben. Per Klick ins passende Detaildiorama fahren und mit **Zurück zur Stadt** zum ganzen Tisch zurückkehren.
+- [x] **1.3** Haltestelle, Bus und Büro als getrennte Ziele hervorheben. Per Klick ins passende Detaildiorama fahren und mit **Zurück zur Stadt** zum ganzen Tisch zurückkehren.
 - [ ] **1.4** Dieselbe Fahrt mit und ohne Ansichtswechsel vergleichen. Auch während einer Pause muss man in die Details schauen können.
 
 **Abnahme:** Eine Testperson öffnet ohne Erklärung bei haltendem Bus beide Ziele, erkennt die Tasche im Bus wieder und kehrt aus dem Büro zurück. Die Fahrt endet in beiden Durchläufen zur selben Spielzeit mit derselben Belegung. Scheitert die Auswahl, ändern wir zuerst Perspektive oder Klickflächen.

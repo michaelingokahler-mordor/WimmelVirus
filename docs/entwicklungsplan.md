@@ -2,7 +2,7 @@
 
 [Projektübersicht](../README.md) · [Spielkonzept](spielkonzept.md) · [Gestaltung](gestaltung.md) · [Arbeitsplan M1](superpowers/plans/2026-12-18-linie-1.md) · [Arbeitsplan M2](superpowers/plans/2026-12-18-stadttag.md)
 
-**Stand 18. Dezember 2026** · Die [erste Busfahrt](../README.md#die-linie-1-ausprobieren) wurde angespielt und hat die technischen Prüfungen bestanden. Für die Abnahme fehlen noch die Beobachtungen aus einem Spieltest ohne Einweisung. Der Arbeitsplan für M2 liegt vor.
+**Stand 18. Dezember 2026** · Der [Stadttag mit 2.500 Einwohnern](../README.md#die-linie-1-ausprobieren) ist spielbar. Die [technischen Prüfungen für M2](messungen/m2-morgen.md) sind bestanden. Die erste Busfahrt wurde angespielt. Beobachtungen zur Bedienung ohne Einweisung stehen noch aus.
 
 **Erstes Ziel:** Auf dem Tisch hält die Linie 1. Du klickst auf das Wartehäuschen, siehst eine Person mit gelber Tasche einsteigen und findest sie anschließend im Bus wieder. Während du ins Büro schaust, fährt der Bus weiter. Zurück auf dem Tisch siehst du, wo er inzwischen ist.
 
@@ -48,7 +48,7 @@ Die [Gesamtansicht](bilder/diorama-tisch.png) und die [Sonderausgabe](bilder/dio
 - [x] **2.2** Wege zwischen Wohnung, Arbeit, Schule, Freizeit und Zuhause über Fußwege und die Linie 1 verbinden. Volle Busse lassen Wartende für die nächste Fahrt zurück.
 - [x] **2.3** Alle Orte im Hintergrund fortschreiben. In den drei vorhandenen Detailansichten die lokale Belegung aus denselben Daten anzeigen. Ein- und Aussteigen darf niemanden verdoppeln.
 - [x] **2.4** Einen kompletten Tag protokollieren. Die sichtbaren Figuren mit den [Richtwerten je Tageszeit](spielkonzept.md#tagesablauf-und-sichtbare-figuren) vergleichen. Morgendliche Spitze, Mittagsbetrieb und Nachtruhe auch im Bild prüfen.
-- [ ] **2.5** Dieselbe morgendliche Fahrt bei Normaltempo und im Zeitraffer mit häufigen Ansichtswechseln messen. Gerät, Auflösung, Bildzeiten und längste Unterbrechung festhalten. Startwert und Zeitpunkte der Wechsel für den späteren Vergleich in M8 aufheben.
+- [x] **2.5** Dieselbe morgendliche Fahrt bei Normaltempo und im Zeitraffer mit häufigen Ansichtswechseln messen. Gerät, Auflösung, Bildzeiten und längste Unterbrechung festhalten. Startwert und Zeitpunkte der Wechsel für den späteren Vergleich in M8 aufheben.
 
 **Abnahme:** Zu jedem Prüfzeitpunkt sind alle 2.500 Personen genau einmal verortet. Am selben Spielzeitpunkt stimmen die Belegungen beider Durchläufe überein. Tagsüber sollen meist 120–180 Figuren erkennbar sein. Abweichungen prüfen wir am Tagesplan, ohne zusätzliche Statisten einzublenden.
 
@@ -130,6 +130,7 @@ Beim Abschluss einer Etappe eine Zeile ergänzen. Bei einem offenen Problem die 
 | Planung | 18.12.2026 · Konzeptstand `46f6686` | Spielkonzept und Bildentwürfe vorhanden | Mit 1.1 beginnen |
 | M1 · Technik | 18.12.2026 · Windows x64, `Wimmelvirus-M1.exe` | Beide Auflösungen geprüft. Bus und Haltestelle sind getrennt anwählbar. Alle 30 Zustände mit und ohne Kamerafahrt stimmen überein. Wechsel bei Pause funktioniert. Windows-Start ohne Grafik geprüft. | **Abnahme offen.** Eine Person ohne Einweisung spielen lassen. Gefundene Orte, Wiedererkennen der Tasche und Rückweg aus dem Büro dokumentieren. |
 | M1 · Spieltest | 18.12.2026 · Linie 1, Stand `e422f75` | Erste Fahrt angespielt. | Die Beobachtungen zur Bedienung ohne Einweisung stehen noch aus. |
+| M2 · Stadttag | 18.12.2026 · `a747974` | 1.441 Minutenstände mit je 2.500 eindeutigen IDs. Fünf Bildpaare bei 720p und 1080p geprüft. 32 von 48 Tagesproben im Zielbereich. In vier Läufen alle 151 Stadtminuten identisch. | [Messwerte und Sichtprüfung](messungen/m2-morgen.md) für M8 aufbewahren. An Kreuzungen können Figuren einander verdecken. Wiedererkennen der Tasche mit einer Testperson prüfen. |
 
 ## Nach der ersten Testversion
 

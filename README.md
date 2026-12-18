@@ -14,22 +14,32 @@ Am unteren Bildrand laufen die Weltnachrichten. Wenn in der Stadt etwas Besonder
 
 ## Stand des Projekts
 
-**M1 · Die erste Busfahrt** ist als 30 Sekunden langer Versuch spielbar. Auf dem Tisch sind sieben Personen unterwegs oder im Büro. Die Fahrt hat einen festen Ablauf. Der Stadtfunk meldet die Stationen. Die große Stadt, die Krankheitsverläufe, Maßnahmen und Zeitung aus dem Konzept folgen in späteren Etappen.
+**M2 · Ein Tag mit 2.500 Einwohnern** ist spielbar. Die Linie 1 fährt zwischen Marktplatz und Büro. Vor der Schule wird es morgens eng, mittags füllt sich der Park, nachts sind fast nur noch die Schichtarbeiter unterwegs. Du kannst im Bus sitzen bleiben oder zwischendurch ins Büro schauen. Alle Einwohner gehen weiter ihrem Tagesplan nach.
 
-Als Nächstes folgt [M2 · Ein Tag mit 2.500 Einwohnern](docs/superpowers/plans/2026-12-18-stadttag.md). Der Plan beschreibt, wie aus der einzelnen Busfahrt ein Arbeitstag mit Schulwegen, vollen Bussen, Mittagspause und Heimwegen wird.
+Die Krankheitsverläufe, Maßnahmen und Zeitung aus dem Konzept folgen in späteren Etappen. Der aktuelle Stadtfunk berichtet über die Linie 1.
 
 ### Die Linie 1 ausprobieren
 
-Öffne [game/project.godot](game/project.godot) in Godot 4.5.1 und drücke **F5**. Für den ersten Versuch genügt die Maus. Die Frage für den Spieltest lautet „Wo fährt die gelbe Tasche hin?“
+Öffne [game/project.godot](game/project.godot) in Godot 4.5.1 und drücke **F5**. Der Tag beginnt um 06:00 Uhr. Er dauert bei **1×** zwölf Minuten und bei **2×** sechs Minuten. Am nächsten Morgen hält die Uhr an. **Pause** lässt dich weiter zwischen den Ansichten wechseln. **Neu starten** lädt dieselbe Stadt wieder um 06:00 Uhr.
+
+Klicke auf das Wartehäuschen am Marktplatz, den gelben Bus oder das Büro rechts. **Zurück zur Stadt** zeigt wieder den ganzen Tisch. Rechts siehst du die Zahlen für die gesamte Stadt. Die Ortsansicht nennt die jeweilige Belegung. Von einem großen Büro sieht man nur einen Ausschnitt.
 
 <details>
-<summary>Bedienung und Ablauf anzeigen</summary>
+<summary>Wo steckt die gelbe Tasche?</summary>
 
-Klicke auf das Wartehäuschen am Marktplatz, den gelben Bus oder das Büro rechts. **Zurück zur Stadt** zeigt wieder den ganzen Tisch. **Pause** hält die Uhr an. Du kannst weiter die Ansicht wechseln. **1×** und **2×** setzen die Fahrt fort. **Neu starten** zeigt wieder den ganzen Tisch und setzt den Fahrplan auf Sekunde null zurück.
-
-Bei Sekunde 5 hält die Linie 1. Bei 10 sitzt die Person mit der gelben Tasche im Bus. Bei 15 fährt er ab. Die Person steigt bei 25 aus und kommt bei 30 im Büro an.
+| Uhrzeit | Was du beobachten kannst |
+| --- | --- |
+| 06:59 | Sechs Personen stehen am Markt. Fünf passen in den Bus. |
+| 07:05 | Die erste Gruppe fährt ab. Die Person mit der Tasche wartet noch. |
+| 07:30 | Sie bekommt einen Platz im nächsten Bus. |
+| 07:45 | Sie steigt am zweiten Halt aus und geht zum Büro. |
+| 07:50 | Sie ist im Büro angekommen. |
+| 12:30 | Sie macht Mittagspause am Café. |
+| 23:00 | Sie ist wieder zu Hause. |
 
 </details>
+
+Die 30-sekündige [erste Busfahrt aus M1](https://github.com/michaelingokahler-mordor/WimmelVirus/tree/e422f75108fcbc0793c09876171c2dd872a05628) bleibt über den früheren Projektstand erreichbar.
 
 ### Test und Windows-Export
 
@@ -38,11 +48,14 @@ Im Stammordner des Repos mit der Godot-Konsole als `godot` im Suchpfad ausführe
 ```powershell
 godot --headless --path game --import
 godot --headless --path game --script res://tests/run.gd
+godot --path game --resolution 1920x1080 --script res://tests/morning.gd
 New-Item -ItemType Directory -Force -Path build
-godot --headless --path game --export-release "Windows Desktop" "../build/Wimmelvirus-M1.exe"
+godot --headless --path game --export-release "Windows Desktop" "../build/Wimmelvirus-M2.exe"
 ```
 
-Der Test meldet bei Erfolg `M1 OK`. Die eigenständige Windows-Datei liegt nach dem Export in `build/`. Die Hintergründe für Stadt, Marktplatz und Büro sind KI-generierte Entwürfe. Godot zeichnet die Figuren, die Haltestellen und den Bus zur Laufzeit.
+Der zweite Befehl erzeugt `build/m2-tag.csv` und meldet bei Erfolg `M2-Tests OK`. Der dritte startet den [Morgenvergleich](docs/messungen/m2-morgen.md) im Spielfenster. Er dauert rund vier Minuten und schreibt die Messungen nach `build/`. Die eigenständige Windows-Datei liegt nach dem Export ebenfalls dort.
+
+Die Hintergründe für Stadt, Marktplatz und Büro sind KI-generierte Entwürfe. Godot zeichnet die Figuren, die Haltestellen, das Licht und den Bus zur Laufzeit.
 
 ## Projektunterlagen
 
@@ -55,4 +68,4 @@ Der Test meldet bei Erfolg `M1 OK`. Die eigenständige Windows-Datei liegt nach 
 | [Stadt und Gestaltung](docs/gestaltung.md) | Diorama-Tisch, inszenierter Zoom, Bedienung, frühere Entwürfe und weitere Szenarien |
 | [Titel und Namensrecherche](docs/namensrecherche.md) | Warum Wimmelvirus auf der Shortlist vorne liegt, frühere Spiele namens Sick City und Registerquellen |
 
-Im ersten Spieltest beobachten wir, welche Orte eine Testperson ohne Erklärung findet und ob sie die gelbe Tasche in der Stadt wiedererkennt.
+Für den Spieltest ohne Einweisung beobachten wir, ob sich Bus und Wartehäuschen getrennt auswählen lassen und an welchen Orten die Testperson die gelbe Tasche wiedererkennt.

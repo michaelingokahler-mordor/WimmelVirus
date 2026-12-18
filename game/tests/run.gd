@@ -30,6 +30,7 @@ func run() -> void:
 	test_full_bus()
 	test_day_rollover()
 	test_full_day()
+	await test_morning_replay()
 	OS.remove_logger(test_log)
 	failures.append_array(test_log.errors)
 	for failure in failures:
@@ -420,3 +421,51 @@ func test_full_day() -> void:
 	check(samples.size() == 1441 and report.save(samples) == OK, "test_full_day: Tagesprotokoll")
 	day.reset(42)
 	check(report.sample(day,projection.build(day,0.0)) == samples[0], "test_full_day: Neustart")
+
+func test_morning_replay() -> void:
+	var path := "res://tests/fixtures/morning.json"
+	if not FileAccess.file_exists(path):
+		check(false, "test_morning_replay: Vergleichslauf fehlt")
+		return
+	var spec: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(path))
+	var games := []
+	var completed := [0,0,0,0]
+	var states := []
+	for i in 4:
+		var main = load("res://main.tscn").instantiate()
+		root.add_child(main)
+		main.set_process(false)
+		main.day.reset(int(spec.seed))
+		main.get_node("%Double" if i >= 2 else "%Normal").pressed.emit()
+		main.advance_time(spec.start/(2*main.speed))
+		games.append(main)
+	var action_index := 0
+	for minute in range(int(spec.start),int(spec.end)+1):
+		for i in games.size():
+			var game = games[i]
+			if minute > spec.start:
+				game.advance_time(0.25)
+				if i < 2:
+					game.advance_time(0.25)
+			check(game.day.minute == minute, "test_morning_replay: Zeit")
+			if i % 2 == 1 and action_index < spec.switches.size() and spec.switches[action_index][0] == minute:
+				var nav = game.get_node("Table/Navigation")
+				var place := StringName(spec.switches[action_index][1])
+				if place == &"":
+					nav.back_to_table()
+				else:
+					nav.open_detail(place)
+				if nav.moving:
+					nav.transition.custom_step(1.0)
+					if not nav.moving and nav.active == place:
+						completed[i] += 1
+			if i > 0:
+				check(game.day.state() == games[0].day.state(), "test_morning_replay: Abweichung bei %s, Lauf %d" % [minute,i])
+		states.append(minute)
+		if action_index < spec.switches.size() and spec.switches[action_index][0] == minute:
+			action_index += 1
+			await process_frame
+	check(states.size() == 151, "test_morning_replay: Minuten 30 bis 180")
+	check(completed == [0,12,0,12], "test_morning_replay: Ansichten %s" % [completed])
+	for game in games:
+		game.free()

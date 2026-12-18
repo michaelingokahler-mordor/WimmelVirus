@@ -26,12 +26,13 @@ func run() -> void:
 	await test_paused_navigation()
 	await test_restart()
 	await test_stationary_pointer()
+	test_population()
 	OS.remove_logger(test_log)
 	failures.append_array(test_log.errors)
 	for failure in failures:
 		printerr("FAIL ", failure)
 	if failures.is_empty():
-		print("M1 OK")
+		print("M2-Tests OK")
 	quit(0 if failures.is_empty() else 1)
 
 func check(ok: bool, message: String) -> void:
@@ -269,3 +270,42 @@ func test_stationary_pointer() -> void:
 	await create_timer(0.48).timeout
 	check(table.hovered == &"office", "test_stationary_pointer: Umriss fehlt nach Rückkehr")
 	viewport.free()
+
+func check_population(s: Dictionary, expected_ids: Array) -> void:
+	var all_ids := []
+	for place in s.members:
+		for id in s.members[place]:
+			all_ids.append(id)
+			if s.places.get(id) != place:
+				check(false,"Belegung widerspricht Ort von %s" % id)
+				return
+	all_ids.sort()
+	check(all_ids == expected_ids and s.places.size() == expected_ids.size(), "Fehlende oder doppelte Bewohner bei %s" % s.minute)
+
+func test_population() -> void:
+	if not ResourceLoader.exists("res://city/city_day.gd"):
+		check(false, "test_population: Stadtbestand fehlt")
+		return
+	var day = load("res://city/city_day.gd").new()
+	var other = load("res://city/city_day.gd").new()
+	day.reset(42)
+	other.reset(42)
+	var s: Dictionary = day.snapshot()
+	check(s.people.size() == 2500, "test_population: Einwohnerzahl")
+	check_population(s, range(1,2501))
+	check(s == other.snapshot(), "test_population: Startwert")
+	for id in s.people:
+		var resident: Dictionary = s.people[id]
+		check(s.places[id] == resident.home and not resident.plan.is_empty(), "test_population: Haushalt oder Plan fehlt")
+		var last := -1
+		for leg in resident.plan:
+			check(leg.at > last and leg.at < 1440, "test_population: Reihenfolge")
+			last = leg.at
+	check(s.people[7].mode == &"bus" and s.people[7].goal == &"office", "test_population: Pendler mit Tasche")
+	day.reset(43)
+	check(s.people != day.snapshot().people, "test_population: Startwert wirkungslos")
+	check(s == other.snapshot(), "test_population: alter Stand verändert")
+	day.reset(42)
+	check(s == day.snapshot(), "test_population: Neustart")
+	s.people[7].plan.clear()
+	check(not day.snapshot().people[7].plan.is_empty(), "test_population: veränderliche Referenz")

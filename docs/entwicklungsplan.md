@@ -44,7 +44,7 @@ Die [Gesamtansicht](bilder/diorama-tisch.png) und die [Sonderausgabe](bilder/dio
 
 [Arbeitsschritte, Dateien und Tests für M2](superpowers/plans/2026-12-18-stadttag.md) · Als Erstes bekommt jeder Einwohner einen Haushalt, einen Tagesplan und einen eindeutigen Aufenthaltsort.
 
-- [ ] **2.1** Den Testfahrplan durch eine Kleinstadt mit 2.500 eindeutigen Personen ersetzen. Haushalt, regelmäßige Ziele, Tagesplan und aktuellen Aufenthaltsort pro Person festhalten.
+- [x] **2.1** Den Testfahrplan durch eine Kleinstadt mit 2.500 eindeutigen Personen ersetzen. Haushalt, regelmäßige Ziele, Tagesplan und aktuellen Aufenthaltsort pro Person festhalten.
 - [ ] **2.2** Wege zwischen Wohnung, Arbeit, Schule, Freizeit und Zuhause über Fußwege und die Linie 1 verbinden. Volle Busse lassen Wartende für die nächste Fahrt zurück.
 - [ ] **2.3** Alle Orte im Hintergrund fortschreiben. In den drei vorhandenen Detailansichten die lokale Belegung aus denselben Daten anzeigen. Ein- und Aussteigen darf niemanden verdoppeln.
 - [ ] **2.4** Einen kompletten Tag protokollieren. Die sichtbaren Figuren mit den [Richtwerten je Tageszeit](spielkonzept.md#tagesablauf-und-sichtbare-figuren) vergleichen. Morgendliche Spitze, Mittagsbetrieb und Nachtruhe auch im Bild prüfen.

@@ -35,6 +35,7 @@ func run() -> void:
 	test_day_rollover()
 	test_full_day()
 	await test_morning_replay()
+	test_retire_in_transit()
 	test_encounter_groups()
 	test_second_bus()
 	test_health_phases()
@@ -681,6 +682,62 @@ func test_morning_replay() -> void:
 	check(completed == [0,12,0,12], "test_morning_replay: Ansichten %s" % [completed])
 	for game in games:
 		game.free()
+
+func test_retire_in_transit() -> void:
+	var day := CityDay.new()
+	day.health = load("res://tests/fixtures/first_case.gd").new()
+	day.reset(42,{},{7:&"D"})
+	var first := CityFrame.new().build(day,0.0)
+	check(first.focus == &"inactive" and first.counts.home == 2499,"test_retire_in_transit: D zu Hause gezählt")
+	if not first.counts.has("inactive"):
+		return
+	var projection := CityFrame.new()
+	for m in range(1441):
+		var counts: Dictionary = projection.build(day,0.0).counts
+		check(counts.home + counts.away + counts.out + counts.inactive == 2500 and counts.inactive == 1,"test_retire_in_transit: Bevölkerung %s" % m)
+		day.advance_minutes(1)
+	var cases := {46:&"home_0001",54:&"walk",60:&"stop_market",75:&"bus",111:&"office",135:&"stop_office"}
+	for t in cases:
+		day.reset(42,{7:commuter(46,111)},{7:&"I"})
+		day.health.set("fatal",[7])
+		day.health.due[7] = t
+		day.advance_minutes(t-1)
+		check(day.places[7] == cases[t],"test_retire_in_transit: Ausgangsort %d" % t)
+		var view := CityFrame.new()
+		view.sync_minute(day)
+		day.advance_minutes(1)
+		var frame := view.build(day,0.0)
+		check(frame.focus == &"inactive" and frame.counts.inactive == 1 and not frame.visible_ids.has(7),"test_retire_in_transit: sichtbar %d" % t)
+		check_transit(day.state())
+		day.advance_minutes(CityDay.END)
+		check_population(day.state(),[7])
+		check(day.members.inactive == [7] and day.walks.is_empty(),"test_retire_in_transit: später aufgebrochen %d" % t)
+	for test in [[8,1,3],[15,1,3],[15,2,3],[23,1,3],[15,1,1]]:
+		var t: int = test[0]
+		var victim: int = test[1]
+		var roster := {}
+		for id in range(1,test[2]+1):
+			var leg := Population.leg(2,&"office")
+			leg.garage = &"garage_west"
+			roster[id] = {"home":&"home_0002","role":&"work","plan":[leg]}
+		day.reset(42,roster,{victim:&"I"})
+		day.health.set("fatal",[victim])
+		day.health.due[victim] = t
+		day.advance_minutes(t-1)
+		check(day.places[victim] == (&"garage_west" if t == 8 else &"car"),"test_retire_in_transit: Start %s" % [test])
+		day.advance_minutes(1)
+		var remaining := roster.keys()
+		remaining.erase(victim)
+		if t == 15 and not remaining.is_empty():
+			var car: Dictionary = day.cars.get(remaining[0],{})
+			check(car.get("ids") == remaining and car.start == 9 and car.eastbound,"test_retire_in_transit: Fahrerwechsel")
+		elif t == 15:
+			check(day.cars.is_empty(),"test_retire_in_transit: Geisterauto")
+		day.advance_minutes(23-t)
+		check(day.cars.is_empty() and day.members.walk == remaining,"test_retire_in_transit: Zielgarage um 06:23")
+		day.advance_minutes(CityDay.END)
+		check(day.members.office == remaining and day.members.inactive == [victim],"test_retire_in_transit: Mitfahrer verloren")
+		check_population(day.state(),roster.keys())
 
 func test_encounter_groups() -> void:
 	if not ResourceLoader.exists("res://city/encounters.gd"):

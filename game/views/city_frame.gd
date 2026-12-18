@@ -56,7 +56,7 @@ func sync_minute(day: CityDay) -> void:
 	out += m.car.size()+m.garage_west.size()+m.garage_east.size()
 	var counts := {"stop":m.stop_market.size(),"office":m.office.size(),"bus":m.bus.size(),
 		"cars":day.cars.size(),"riders":m.car.size(),"west":m.garage_west.size(),"east":m.garage_east.size(),
-		"home":day.people.size()-out-away,"away":away,"out":out}
+		"inactive":m.inactive.size(),"home":day.people.size()-out-away-m.inactive.size(),"away":away,"out":out}
 	var still := {}
 	var office := _occupants(day,&"office",12)
 	for i in office.size():

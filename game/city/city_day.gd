@@ -47,6 +47,9 @@ func reset(seed_value: int, roster: Dictionary = {}, initial: Dictionary = {}) -
 		_next[id] = 0
 		_schedule(id)
 	_rebuild_members()
+	for id in initial:
+		if health.phase.get(id) == &"D":
+			_retire(id)
 
 func _schedule(id: int) -> void:
 	var index: int = _next[id]
@@ -61,7 +64,8 @@ func _schedule(id: int) -> void:
 func advance_minutes(count: int) -> void:
 	for tick in range(minute+1,mini(minute+count,END)+1):
 		minute = tick
-		health.advance_due(tick)
+		for id in health.advance_due(tick):
+			_retire(id)
 		_tick()
 		if not health.due.is_empty():
 			health.meet(tick,Encounters.groups(self))
@@ -71,6 +75,33 @@ func _move(id: int, target: StringName) -> void:
 	members[places[id]].erase(id)
 	places[id] = target
 	members[target].append(id)
+
+func _retire(id: int) -> void:
+	# Resolve removals before any arrivals or departures due this minute.
+	if walks.has(id):
+		_arrivals[walks[id].finish].erase(id)
+		walks.erase(id)
+	for departures in _departures.values():
+		departures.erase(id)
+	_destinations.erase(id)
+	_next.erase(id)
+	for queue in queues.values():
+		queue.erase(id)
+	var seat := seats.find(id)
+	if seat >= 0:
+		seats[seat] = 0
+	if places[id] == &"car":
+		for driver in cars.keys():
+			var car: Dictionary = cars[driver]
+			if not car.ids.has(id):
+				continue
+			car.ids.erase(id)
+			if id == driver:
+				cars.erase(driver)
+				if not car.ids.is_empty():
+					cars[car.ids[0]] = car
+			break
+	_move(id,&"inactive")
 
 func _tick() -> void:
 	var bus := Line1.service(minute)
@@ -164,7 +195,7 @@ func _walk(id: int, origin: StringName, target: StringName, duration := 0) -> vo
 	_arrivals[finish].append(id)
 
 func _rebuild_members() -> void:
-	members = {}
+	members = {&"inactive":[]}
 	for site in SITES:
 		members[site] = []
 	for id in places:

@@ -122,13 +122,13 @@ check(day.health.phase[7] == &"E", "test_second_bus: Begegnung im Hintergrund fe
 
 **Schnittstellen** · `CityDay._retire(id: int) -> void` behandelt D beim Laden und unmittelbar vor `_tick()`. `places[id]` erhält `&"inactive"`. Die ID bleibt über `members.inactive` genau einmal auffindbar. `frame.counts.inactive` gibt die Größe dieser Gruppe an.
 
-- [ ] `test_retire_in_transit` mit einem Wechsel nach D zu Hause, auf einem Fußweg, in beiden Warteschlangen, auf einem Bussitz, in einer Garage und im Auto anlegen. Im Test die Fälligkeit über `day.health.due[id]` gezielt auf die Ankunfts- oder Abfahrtsminute legen. Fahrer, Mitfahrer und letzte Person eines Wagens getrennt testen.
-- [ ] Testlauf starten. Die betroffene Person würde noch aufbrechen oder mitfahren.
-- [ ] `_retire` bei jedem anfänglichen D nach dem Aufbau der Ortslisten und bei jeder von `advance_due` gemeldeten ID aufrufen. Gehweg, offene Ankünfte und Abfahrten, nächstes Ziel, Wartelisteneintrag und Sitzplatz bereinigen. Den Platz im Bus mit `0` freigeben. Die inaktive Gruppe von allen Begegnungen ausschließen. `members.inactive` bei jedem Neustart auch dann anlegen, wenn die Gruppe leer ist.
-- [ ] In einem besetzten Auto die ID entfernen. Fällt der Fahrer aus, den ersten verbleibenden Mitfahrer als neuen Schlüssel in `cars` einsetzen. Startminute, Richtung, Ziel der übrigen und Ankunft nach `CityDay.DRIVE_TIME` bleiben erhalten. Einen leeren Wagen entfernen.
-- [ ] In `CityFrame.sync_minute` D aus der bisherigen Restrechnung für `home` abziehen. Bei ID 7 den Status `inactive` bis zur Anzeige weitergeben. Freie Plätze und alte Animationen überprüfen.
-- [ ] Testlauf bis zum Tagesende wiederholen. `check_population` und `check_transit` bestehen weiter. In jeder Minute gilt `home + out + away + inactive == 2500` für die volle Stadt. Keine inaktive ID steht in `visible_ids` oder kehrt später auf einen Weg zurück.
-- [ ] Als `M3.2a · Ausgeschiedene Personen aus dem laufenden Verkehr nehmen` committen.
+- [x] `test_retire_in_transit` mit einem Wechsel nach D zu Hause, auf einem Fußweg, in beiden Warteschlangen, auf einem Bussitz, in einer Garage und im Auto anlegen. Im Test die Fälligkeit über `day.health.due[id]` gezielt auf die Ankunfts- oder Abfahrtsminute legen. Fahrer, Mitfahrer und letzte Person eines Wagens getrennt testen.
+- [x] Testlauf starten. Die betroffene Person würde noch aufbrechen oder mitfahren.
+- [x] `_retire` bei jedem anfänglichen D nach dem Aufbau der Ortslisten und bei jeder von `advance_due` gemeldeten ID aufrufen. Gehweg, offene Ankünfte und Abfahrten, nächstes Ziel, Wartelisteneintrag und Sitzplatz bereinigen. Den Platz im Bus mit `0` freigeben. Die inaktive Gruppe von allen Begegnungen ausschließen. `members.inactive` bei jedem Neustart auch dann anlegen, wenn die Gruppe leer ist.
+- [x] In einem besetzten Auto die ID entfernen. Fällt der Fahrer aus, den ersten verbleibenden Mitfahrer als neuen Schlüssel in `cars` einsetzen. Startminute, Richtung, Ziel der übrigen und Ankunft nach `CityDay.DRIVE_TIME` bleiben erhalten. Einen leeren Wagen entfernen.
+- [x] In `CityFrame.sync_minute` D aus der bisherigen Restrechnung für `home` abziehen. Bei ID 7 den Status `inactive` bis zur Anzeige weitergeben. Freie Plätze und alte Animationen überprüfen.
+- [x] Testlauf bis zum Tagesende wiederholen. `check_population` und `check_transit` bestehen weiter. In jeder Minute gilt `home + out + away + inactive == 2500` für die volle Stadt. Keine inaktive ID steht in `visible_ids` oder kehrt später auf einen Weg zurück.
+- [x] Als `M3.2a · Ausgeschiedene Personen aus dem laufenden Verkehr nehmen` committen.
 
 ### Task 3.2b · Farben, vier Stadtzähler und rote Kurve
 

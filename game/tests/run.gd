@@ -35,6 +35,7 @@ func run() -> void:
 	test_day_rollover()
 	test_full_day()
 	await test_morning_replay()
+	test_city_counters()
 	test_retire_in_transit()
 	test_encounter_groups()
 	test_second_bus()
@@ -51,12 +52,17 @@ func check(ok: bool, message: String) -> void:
 	if not ok:
 		failures.append(message)
 
+func traffic_scene():
+	var main = load("res://main.tscn").instantiate()
+	main.initial_health = {}
+	return main
+
 func test_layout() -> void:
 	for resolution in [Vector2i(1280, 720), Vector2i(1920, 1080)]:
 		var viewport := SubViewport.new()
 		viewport.size = resolution
 		root.add_child(viewport)
-		var main = load("res://main.tscn").instantiate()
+		var main = traffic_scene()
 		viewport.add_child(main)
 		await process_frame
 		var bounds := Rect2(Vector2.ZERO, resolution)
@@ -74,6 +80,20 @@ func test_layout() -> void:
 			area += rect.get_area()
 			occupied.append(rect)
 		check(is_equal_approx(area, bounds.get_area()), "test_layout: gaps at %s" % resolution)
+		var panel = main.get_node("Sidebar/PanelArt")
+		if not panel.has_method("chart_points"):
+			check(false, "test_layout: Krankheitsverlauf fehlt")
+		else:
+			var plot: Rect2 = panel.PLOT
+			check(Rect2(0,0,282,290).encloses(plot), "test_layout: Diagramm außerhalb der Statistik")
+			for label in panel.LABELS:
+				var width: float = panel.face(600).get_string_size(label,HORIZONTAL_ALIGNMENT_LEFT,-1,16).x
+				check(width < 154, "test_layout: zu lang " + label)
+			for series in [[0],[0,0,0],[2500],[0,2500,0]]:
+				var points: PackedVector2Array = panel.chart_points(PackedInt32Array(series))
+				check(points.size() == series.size(),"test_layout: Kurvenpunkte")
+				for point in points:
+					check(plot.grow(0.01).has_point(point), "test_layout: Punkt außerhalb " + str(point))
 		viewport.free()
 
 func test_trip() -> void:
@@ -115,7 +135,7 @@ func test_left_loop() -> void:
 	check(row.get("vehicles",-1) == day.cars.size() and row.get("drawn_vehicles",-1) == frame.cars.size(), "test_left_loop: getrennte Autozahlen")
 
 func test_controls() -> void:
-	var main = load("res://main.tscn").instantiate()
+	var main = traffic_scene()
 	root.add_child(main)
 	main.set_process(false)
 	main.advance_time(29.625)
@@ -143,7 +163,7 @@ func test_controls() -> void:
 	main.free()
 
 func test_targets() -> void:
-	var main = load("res://main.tscn").instantiate()
+	var main = traffic_scene()
 	root.add_child(main)
 	main.set_process(false)
 	var table = main.get_node("Table")
@@ -173,7 +193,7 @@ func click_at(point: Vector2) -> void:
 		root.push_input(event,true)
 
 func test_navigation() -> void:
-	var main = load("res://main.tscn").instantiate()
+	var main = traffic_scene()
 	root.add_child(main)
 	main.set_process(false)
 	var nav = main.get_node_or_null("Table/Navigation")
@@ -200,8 +220,8 @@ func test_navigation() -> void:
 	main.free()
 
 func test_view_independence() -> void:
-	var plain = load("res://main.tscn").instantiate()
-	var touring = load("res://main.tscn").instantiate()
+	var plain = traffic_scene()
+	var touring = traffic_scene()
 	for game in [plain,touring]:
 		root.add_child(game)
 		game.set_process(false)
@@ -230,7 +250,7 @@ func test_view_independence() -> void:
 	touring.free()
 
 func test_paused_navigation() -> void:
-	var main = load("res://main.tscn").instantiate()
+	var main = traffic_scene()
 	root.add_child(main)
 	main.set_process(false)
 	main.advance_time(48.125)
@@ -253,7 +273,7 @@ func test_paused_navigation() -> void:
 	main.free()
 
 func test_restart() -> void:
-	var main = load("res://main.tscn").instantiate()
+	var main = traffic_scene()
 	root.add_child(main)
 	main.set_process(false)
 	var initial: Dictionary = main.day.snapshot()
@@ -280,7 +300,7 @@ func test_stationary_pointer() -> void:
 	var viewport := SubViewport.new()
 	viewport.size = Vector2i(1280,720)
 	root.add_child(viewport)
-	var main = load("res://main.tscn").instantiate()
+	var main = traffic_scene()
 	viewport.add_child(main)
 	main.set_process(false)
 	main.advance_time(720)
@@ -410,7 +430,7 @@ func test_full_bus() -> void:
 	check(day.members.bus.size() == 5 and day.queues.office.is_empty(), "test_full_bus: freier Platz um 16:20")
 
 func test_cars() -> void:
-	var main = load("res://main.tscn").instantiate()
+	var main = traffic_scene()
 	root.add_child(main)
 	main.set_process(false)
 	var day = main.day
@@ -507,7 +527,7 @@ func test_detail_motion() -> void:
 		check(false, "test_detail_motion: Alltagsszenen fehlen")
 		return
 	var motion = load("res://views/activity.gd")
-	var main = load("res://main.tscn").instantiate()
+	var main = traffic_scene()
 	root.add_child(main)
 	main.set_process(false)
 	main.advance_time(30.025)
@@ -582,7 +602,7 @@ func test_full_day() -> void:
 		var frame := projection.build(day,0.0)
 		var sample: Dictionary = report.sample(day,frame)
 		if t == 392:
-			var jumped = load("res://main.tscn").instantiate()
+			var jumped = traffic_scene()
 			root.add_child(jumped)
 			jumped.set_process(false)
 			jumped.advance_time(t/2.0)
@@ -645,7 +665,7 @@ func test_morning_replay() -> void:
 	var completed := [0,0,0,0]
 	var states := []
 	for i in 4:
-		var main = load("res://main.tscn").instantiate()
+		var main = traffic_scene()
 		root.add_child(main)
 		main.set_process(false)
 		main.day.reset(int(spec.seed))
@@ -682,6 +702,43 @@ func test_morning_replay() -> void:
 	check(completed == [0,12,0,12], "test_morning_replay: Ansichten %s" % [completed])
 	for game in games:
 		game.free()
+
+func test_city_counters() -> void:
+	var day := CityDay.new()
+	var roster := {}
+	for id in range(1,6):
+		roster[id] = commuter(46)
+	day.health = load("res://tests/fixtures/first_case.gd").new()
+	day.reset(42,roster,{2:&"E",3:&"I",4:&"R",5:&"D"})
+	var view := CityFrame.new()
+	var start := view.build(day,0.0)
+	if not start.has("health"):
+		check(false, "test_city_counters: Stadtzahlen und Kurve fehlen")
+		return
+	check(start.health == {"quiet":2,"sick":1,"recovered":1,"dead":1},"test_city_counters: fünf IDs")
+	check(start.status[1] == start.status[2] and start.status[1] != start.status[3],"test_city_counters: Farben")
+	day.advance_minutes(1)
+	check(view.build(day,0.5).health == start.health,"test_city_counters: unveränderte Minute")
+	day.advance_minutes(19)
+	var current := view.build(day,0.8)
+	check(current.curve.size() == 21 and current.curve[19] == 1 and current.curve[20] == 2,"test_city_counters: Sprung")
+	check(current.health.sick == 2 and start.curve.size() == 1 and start.status[1] == start.status[2],"test_city_counters: alter Stand")
+	var main = load("res://main.tscn").instantiate()
+	main.day.health = load("res://tests/fixtures/first_case.gd").new()
+	root.add_child(main)
+	main.set_process(false)
+	var panel = main.get_node("Sidebar/PanelArt")
+	var street = main.get_node("Table").street
+	check(panel.state.health.sick == 1 and street.person_color(6) == panel.RED,"test_city_counters: erster Fall")
+	main.advance_time(49.5)
+	var before: Dictionary = panel.state.health
+	main.advance_time(0.5)
+	check(panel.state.health == before and panel.state.status[6] != panel.state.status[7],"test_city_counters: E verraten")
+	main.advance_time(10)
+	check(street.person_color(7) == panel.RED and panel.state.curve[-1] == 2,"test_city_counters: rote Tasche")
+	main.get_node("%Reset").pressed.emit()
+	check(panel.state.curve.size() == 1 and panel.state.health.sick == 1 and street.person_color(7) == panel.BLUE,"test_city_counters: Neustart")
+	main.free()
 
 func test_retire_in_transit() -> void:
 	var day := CityDay.new()

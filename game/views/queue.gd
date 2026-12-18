@@ -1,7 +1,6 @@
 extends "res://views/vehicle.gd"
 ## The first people in line are nearest to the entry door.
 
-var state: Dictionary
 
 func _draw() -> void:
 	for commuter in Activity.queue(state):
@@ -14,4 +13,4 @@ func _draw() -> void:
 			person(state.boarded[i],feet,lerpf(1.31,0.81,phase),sin(phase*TAU))
 	var center: float = 435 + 4.5 * (state.bus_position.x - Line1.MARKET.x)
 	if center > -300 and center < 1300:
-		bus(state,Vector2(center,600),0.48,false,true)
+		bus(Vector2(center,600),0.48,false,true)

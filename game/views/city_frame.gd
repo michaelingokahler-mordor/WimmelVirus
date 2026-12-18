@@ -73,7 +73,13 @@ func sync_minute(day: CityDay) -> void:
 		for id in day.seats:
 			if id and not _fixed.seats.has(id):
 				boarded.append(id)
+	# Only the public colours travel to the renderer. An E looks exactly like S.
+	var status := day.health.phase.duplicate()
+	for id in day.health.due:
+		if status[id] == &"E":
+			status[id] = &"S"
 	_fixed = {"minute":day.minute,"time":clock_text(day.minute),"counts":counts,
+		"status":status,"health":day.stats.public_counts(),"curve":day.stats.sick_curve.duplicate(),
 		"previous_market":previous.duplicate(),"boarded":boarded,
 		"focus":day.places.get(7,&""),"office":office,"still":still,
 		"queues":day.queues.duplicate(true),"seats":day.seats.duplicate(),"last_full":day.last_full}

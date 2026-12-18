@@ -2,6 +2,16 @@ extends "res://views/paint.gd"
 ## Origin at the feet. At scale 1 a standing figure is 100 units tall.
 
 const Activity := preload("res://views/activity.gd")
+const GREEN := Color("12945b")
+const GREY := Color("707780")
+var state: Dictionary
+
+func person_color(id: int) -> Color:
+	match state.status[id]:
+		&"I": return RED
+		&"R": return GREEN
+		&"D": return GREY
+	return BLUE
 
 func actor(a: Dictionary, seated := false) -> void:
 	person(a.id,a.pos,a.size,a.stride,seated,a.pose,a.beat,a.facing)
@@ -9,7 +19,8 @@ func actor(a: Dictionary, seated := false) -> void:
 func person(id: int, feet: Vector2, factor: float, stride := 0.0, seated := false,
 		pose: StringName = &"", beat := 0.0, facing := 1) -> void:
 	draw_set_transform(feet, 0, Vector2(factor*facing, factor))
-	var navy := Color("102969")
+	var coat := person_color(id)
+	var navy := coat.darkened(0.58)
 	var y := 15.0 if seated else -absf(stride) * 2.5
 	if not seated:
 		box(Rect2(-20,-3,48,8), Color("3c282059"), 4)
@@ -57,14 +68,14 @@ func person(id: int, feet: Vector2, factor: float, stride := 0.0, seated := fals
 	for idx in [0,2,4]:
 		joints[idx].x += lean
 	for width in [13,8]:
-		var color := navy if width == 13 else BLUE
+		var color := navy if width == 13 else coat
 		for i in range(0,joints.size(),2):
 			draw_line(joints[i], joints[i+1], color, width, true)
 			draw_circle(joints[i+1], width/2.0, color, true, -1, true)
 	var head_y := -85+y+0.9*beat
 	disc(lean,head_y,17,navy)
-	disc(lean,head_y,14,BLUE)
-	disc(lean-4,head_y-5,5,Color("79baff"))
+	disc(lean,head_y,14,coat)
+	disc(lean-4,head_y-5,5,coat.lightened(0.55))
 	if id != 7:
 		match pose:
 			&"cup":

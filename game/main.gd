@@ -1,13 +1,14 @@
 extends Control
 
 const SEED := 42
+var initial_health := {6:&"I"}
 var day := CityDay.new()
 var projection := CityFrame.new()
 var fraction := 0.0
 var speed := 1.0
 
 func _ready() -> void:
-	day.reset(SEED)
+	day.reset(SEED,{},initial_health)
 	resized.connect(_fit)
 	$Sidebar/PanelArt.speed_selected.connect(_speed_selected)
 	$Sidebar/PanelArt.restart.connect(_restart)
@@ -32,7 +33,7 @@ func advance_time(delta: float) -> void:
 	_render()
 
 func _restart() -> void:
-	day.reset(SEED)
+	day.reset(SEED,{},initial_health)
 	projection = CityFrame.new()
 	fraction = 0.0
 	$Table/Navigation.reset_view()

@@ -1,7 +1,7 @@
 extends "res://views/figures.gd"
 ## The same side elevation is used in the street and on the cutaway model.
 
-func bus(state: Dictionary, origin: Vector2, factor: float, cutaway := false, at_stop := false) -> void:
+func bus(origin: Vector2, factor: float, cutaway := false, at_stop := false) -> void:
 	var zoom := Vector2(-factor,factor)
 	draw_set_transform(origin,0,zoom)
 	box(Rect2(-531,-37,1086,51),Color("120e115d"),25)

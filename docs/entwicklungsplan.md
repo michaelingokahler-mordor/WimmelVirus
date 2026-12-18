@@ -60,7 +60,7 @@ Die [Gesamtansicht](bilder/diorama-tisch.png) und die [Sonderausgabe](bilder/dio
 [Arbeitsschritte, Dateien und Tests für M3](superpowers/plans/2026-12-18-erster-fall.md) · Auf der zweiten Fahrt der Linie 1 prüfen wir, ob eine Begegnung im Bus auch dann zählt, wenn gerade das Büro zu sehen ist.
 
 - [x] **3.1** Die [fünf Zustände aus dem Spielkonzept](spielkonzept.md#fünf-zustände-pro-einwohner) pro Person abbilden. Für die fiktive Krankheit mit einer oder wenigen roten Figuren beginnen. Begegnungen aus dem Stadtzustand ableiten, unabhängig von Kamera und Bildrate.
-- [ ] **3.2** Die vier Stadtzähler und die rote Verlaufskurve anschließen. S und E bleiben gemeinsam blau unter „Unauffällig“, I ist rot, R grün und D grau in der Bilanz. Verstorbene nehmen am Tagesablauf nicht mehr teil.
+- [x] **3.2** Die vier Stadtzähler und die rote Verlaufskurve anschließen. S und E bleiben gemeinsam blau unter „Unauffällig“, I ist rot, R grün und D grau in der Bilanz. Verstorbene nehmen am Tagesablauf nicht mehr teil.
 - [ ] **3.3** Erkrankte vor Ort, aktuell Erkrankte in der ganzen Stadt und alle jemals Erkrankten getrennt zählen. Den Verlauf von E für den Rückblick aufzeichnen.
 - [ ] **3.4** Einen vorgegebenen Teststand mit 2.284 unauffälligen, 146 kranken, 62 genesenen und 8 verstorbenen Personen prüfen. Zusätzlich einen Stand mit I = 0 und E > 0 abspielen.
 

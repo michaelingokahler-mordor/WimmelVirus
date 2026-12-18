@@ -136,7 +136,7 @@ check(day.health.phase[7] == &"E", "test_second_bus: Begegnung im Hintergrund fe
 
 **Schnittstellen** · `day.stats` ist eine Instanz von `HealthStats`. `record(minute: int, phase: Dictionary) -> void` zählt S, E, I, R und D. `public_counts() -> Dictionary` liefert `quiet`, `sick`, `recovered` und `dead`. `CityFrame` gibt diese als `frame.health`, die rote Reihe als `frame.curve` und die sichtbare Klasse je ID als `frame.status` weiter.
 
-- [ ] `test_city_counters` mit den IDs 1 bis 5 in der Reihenfolge S, E, I, R, D schreiben. Zusätzlich eine Minute ohne Änderung, einen Wechsel S → E, einen Wechsel E → I und einen Sprung über mehrere Minuten prüfen.
+- [x] `test_city_counters` mit den IDs 1 bis 5 in der Reihenfolge S, E, I, R, D schreiben. Zusätzlich eine Minute ohne Änderung, einen Wechsel S → E, einen Wechsel E → I und einen Sprung über mehrere Minuten prüfen.
 
 ```gdscript
 check(frame.health == {"quiet":2, "sick":1, "recovered":1, "dead":1}, "test_city_counters: fünf IDs")
@@ -144,13 +144,13 @@ check(frame.status[1] == frame.status[2], "test_city_counters: S und E untersche
 check(frame.curve.size() == day.minute + 1 and frame.curve[-1] == frame.health.sick, "test_city_counters: Kurvenende")
 ```
 
-- [ ] Testlauf ausführen. Bisher fehlen Stadtzahlen, Farbklassen und Verlauf.
-- [ ] In `HealthStats` für **Unauffällig** S und E zusammenzählen. Für **Krank**, **Genesen** und **Verstorben** jeweils I, R und D übernehmen. Den Startstand bei Minute 0 und anschließend jede abgeschlossene Stadtminute genau einmal erfassen. Für die Kurve je Minute die Anzahl in I übernehmen. Bei Neustart eine frische Statistik anlegen. Die Kurve bleibt bei Pause, Kamerawechsel und reinem Neuzeichnen unverändert.
-- [ ] In `main.gd` für Start und Neustart denselben Startstand `{6: &"I"}` verwenden. Die 18 M2-Tests über einen leeren Startstand weiterlaufen lassen. Dazu vor `add_child` die einstellbare Eigenschaft `main.initial_health` für reine M2-Szenen auf `{}` setzen. Tag, Projektion und gespeicherte Ansicht bei Neustart gemeinsam zurücksetzen.
-- [ ] In `CityFrame.sync_minute` pro Minute die Werte bereitstellen. In `figures.gd` eine gemeinsame Farbauswahl für Figuren und Miniaturen anlegen. S und E bleiben blau, I wird rot, R grün. D erscheint grau in der Statistik. Kopf und Körper in Warteschlange, Bus, Auto, Büro und Straßenansicht prüfen. Die Tasche bleibt gelb. Bei D für ID 7 zeigt die Leiste „Verstorben“ und keine Figur mehr.
-- [ ] Die rechte Leiste auf 282 × 666 Entwurfspunkten einteilen. Titel und Uhr oben kompakter setzen. Bis Höhe 290 Einwohnerzahl, **Unauffällig**, **Krank**, **Genesen**, **Verstorben** und die rote Kurve unterbringen. Den letzten Wert der Kurve auch als Zahl zeigen. Zwischen 290 und 449 bleiben Tagesorte, Tasche und Verkehr. Ab 450 die bisherigen Schalter und Klickflächen beibehalten.
-- [ ] Testlauf wiederholen. `test_layout` bei 1.280 × 720 und 1.920 × 1.080 um die Grenzen der neuen Text- und Kurvenflächen ergänzen. Kurven mit einem Punkt, nur Nullen und 2.500 Kranken prüfen. Bei gleicher Uhrzeit müssen Tisch und Detail dieselben Farben je ID zeigen.
-- [ ] Als `M3.2b · Ersten Fall auf dem Tisch und in der Stadtkurve zeigen` committen.
+- [x] Testlauf ausführen. Bisher fehlen Stadtzahlen, Farbklassen und Verlauf.
+- [x] In `HealthStats` für **Unauffällig** S und E zusammenzählen. Für **Krank**, **Genesen** und **Verstorben** jeweils I, R und D übernehmen. Den Startstand bei Minute 0 und anschließend jede abgeschlossene Stadtminute genau einmal erfassen. Für die Kurve je Minute die Anzahl in I übernehmen. Bei Neustart eine frische Statistik anlegen. Die Kurve bleibt bei Pause, Kamerawechsel und reinem Neuzeichnen unverändert.
+- [x] In `main.gd` für Start und Neustart denselben Startstand `{6: &"I"}` verwenden. Die 18 M2-Tests über einen leeren Startstand weiterlaufen lassen. Dazu vor `add_child` die einstellbare Eigenschaft `main.initial_health` für reine M2-Szenen auf `{}` setzen. Tag, Projektion und gespeicherte Ansicht bei Neustart gemeinsam zurücksetzen.
+- [x] In `CityFrame.sync_minute` pro Minute die Werte bereitstellen. In `figures.gd` eine gemeinsame Farbauswahl für Figuren und Miniaturen anlegen. S und E bleiben blau, I wird rot, R grün. D erscheint grau in der Statistik. Kopf und Körper in Warteschlange, Bus, Auto, Büro und Straßenansicht prüfen. Die Tasche bleibt gelb. Bei D für ID 7 zeigt die Leiste „Verstorben“ und keine Figur mehr.
+- [x] Die rechte Leiste auf 282 × 666 Entwurfspunkten einteilen. Titel und Uhr oben kompakter setzen. Bis Höhe 290 Einwohnerzahl, **Unauffällig**, **Krank**, **Genesen**, **Verstorben** und die rote Kurve unterbringen. Den letzten Wert der Kurve auch als Zahl zeigen. Zwischen 290 und 449 bleiben Tagesorte, Tasche und Verkehr. Ab 450 die bisherigen Schalter und Klickflächen beibehalten.
+- [x] Testlauf wiederholen. `test_layout` bei 1.280 × 720 und 1.920 × 1.080 um die Grenzen der neuen Text- und Kurvenflächen ergänzen. Kurven mit einem Punkt, nur Nullen und 2.500 Kranken prüfen. Bei gleicher Uhrzeit müssen Tisch und Detail dieselben Farben je ID zeigen.
+- [x] Als `M3.2b · Ersten Fall auf dem Tisch und in der Stadtkurve zeigen` committen.
 
 ### Task 3.3 · Im Bild, vor Ort und in der ganzen Stadt
 

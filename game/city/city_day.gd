@@ -20,6 +20,7 @@ var car_limit := CAR_SEATS
 var last_full := -1
 var routes := Routes.new()
 var health := Outbreak.new()
+var stats := HealthStats.new()
 var cohorts := {}
 var _departures := {}
 var _arrivals := {}
@@ -50,6 +51,8 @@ func reset(seed_value: int, roster: Dictionary = {}, initial: Dictionary = {}) -
 	for id in initial:
 		if health.phase.get(id) == &"D":
 			_retire(id)
+	stats = HealthStats.new()
+	stats.record(0,health.phase)
 
 func _schedule(id: int) -> void:
 	var index: int = _next[id]
@@ -69,6 +72,7 @@ func advance_minutes(count: int) -> void:
 		_tick()
 		if not health.due.is_empty():
 			health.meet(tick,Encounters.groups(self))
+		stats.record(tick,health.phase)
 
 func _move(id: int, target: StringName) -> void:
 	# Keep the occupancy index in sync, including homes whose last resident left.
@@ -208,6 +212,7 @@ func _rebuild_members() -> void:
 func state() -> Dictionary:
 	return {"minute":minute,"places":places,"members":members,
 		"phase":health.phase,"due":health.due,"rng_state":health.rng.state,
+		"sick_curve":stats.sick_curve,
 		"walks":walks,"queues":queues,"seats":seats,"next":_next,
 		"destinations":_destinations,"last_full":last_full,"cars":cars,"car_limit":car_limit}
 

@@ -1,6 +1,5 @@
 extends "res://views/vehicle.gd"
 
-var state: Dictionary
 var highlight: StringName
 var frame: Rect2
 
@@ -12,7 +11,7 @@ func _draw() -> void:
 		for i in mini(9,waiting.size()):
 			var x := (353 if stop == &"market" else 1032) + 25*i
 			person(waiting[i],Vector2(x,730),0.34)
-	bus(state,state.bus_position,Line1.SCALE)
+	bus(state.bus_position,Line1.SCALE)
 	if not highlight.is_empty():
 		var bounds := frame
 		if highlight == &"bus":

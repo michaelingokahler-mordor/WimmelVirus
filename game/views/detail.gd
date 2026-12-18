@@ -7,7 +7,6 @@ const TITLES := {&"stop":"Haltestelle Marktplatz", &"office":"Büro", &"bus":"Li
 const Shelter := preload("res://views/shelter.gd")
 @export var background: Texture2D
 var place: StringName
-var state: Dictionary
 var back: Button
 var waiting_line: Control
 var occupants := []
@@ -54,7 +53,7 @@ func _draw() -> void:
 	lettering(occupancy,727,49,20,TEAL,700,244,HORIZONTAL_ALIGNMENT_RIGHT)
 	match place:
 		&"bus":
-			bus(state, Vector2(499,580),0.85,true)
+			bus(Vector2(499,580),0.85,true)
 		&"office":
 			_office()
 

@@ -1,11 +1,10 @@
-extends "res://views/paint.gd"
+extends "res://views/figures.gd"
 ## Miniatures on the upper street, behind pedestrians on the near pavement.
 const PAINT := ["ef6244","0bafac","ffd154","9a70cd","f2f4e3","69b94d","ec9051"]
 const ASPHALT := Color("655866")
 const STONE := Color("e3b585")
 const ARCH := Color("55434a")
 const CURB := Color("875448")
-var state: Dictionary
 
 func _draw() -> void:
 	if state.is_empty():
@@ -81,9 +80,10 @@ func _auto(car: Dictionary) -> void:
 	for i in car.ids.size():
 		var seat: int = 12-15*i
 		disc(seat,roof+10,5,INK)
-		disc(seat,roof+10,3.8,BLUE)
-		disc(seat+1,roof+9,1.3,Color("90d5ff"))
-		line(seat,roof+14,seat,-14,BLUE,5)
+		var rider := person_color(car.ids[i])
+		disc(seat,roof+10,3.8,rider)
+		disc(seat+1,roof+9,1.3,rider.lightened(0.6))
+		line(seat,roof+14,seat,-14,rider,5)
 	for x in [-11,4]:
 		line(x,roof+4,x,-15,INK,1.8)
 	box(Rect2(-38,-18,77,14),coat,5,INK,2)

@@ -4,8 +4,12 @@ signal speed_selected(value: float)
 signal capacity_selected(seats: int)
 signal restart
 
+const PLOT := Rect2(29,243,224,35)
+const LABELS := ["Unauffällig","Krank","Genesen","Verstorben"]
+const TONES := [BLUE,RED,GREEN,GREY]
+const RIGHT := HORIZONTAL_ALIGNMENT_RIGHT
+const CENTER := HORIZONTAL_ALIGNMENT_CENTER
 
-var state: Dictionary
 var controls := {}
 var limits := {}
 var speed := 1.0
@@ -47,43 +51,70 @@ func render(snapshot: Dictionary, rate: float) -> void:
 		controls[value].set_pressed_no_signal(not complete and value == speed)
 	queue_redraw()
 
+func chart_points(series: PackedInt32Array) -> PackedVector2Array:
+	var points := PackedVector2Array()
+	var peak := 4
+	for count in series:
+		peak = maxi(peak,count)
+	var step := PLOT.size.x / maxi(1,series.size()-1)
+	for i in series.size():
+		points.append(Vector2(PLOT.position.x+i*step,PLOT.end.y-PLOT.size.y*series[i]/peak))
+	return points
+
+func _health() -> void:
+	var h: Dictionary = state.health
+	var counts := [h.quiet,h.sick,h.recovered,h.dead]
+	lettering("STADT",19,107,14,TEAL,800)
+	lettering("2.500 Einwohner",86,107,16,INK,700,177,RIGHT)
+	line(19,113,263,113,Color("d9cea9"))
+	for i in counts.size():
+		var y := 133+22*i
+		disc(26,y-6,5.5,TONES[i])
+		lettering(LABELS[i],41,y,16,INK,600)
+		lettering(str(counts[i]),194,y,18,INK,800,68,RIGHT)
+	box(Rect2(18,209,246,79),Color("fffefa"),10,Color("e2d6af"),1)
+	lettering("Krank in der Stadt",28,230,15,INK,700)
+	lettering(str(h.sick),186,231,17,Color("bc252e"),800,68,RIGHT)
+	for y in [PLOT.position.y,PLOT.get_center().y,PLOT.end.y]:
+		line(PLOT.position.x,y,PLOT.end.x,y,Color("e6e1d3"),1)
+	var points := chart_points(state.curve)
+	if points.size() > 1:
+		draw_polyline(points,RED,2.4,true)
+	draw_circle(points[-1],4,RED,true,-1,true)
+
 func _draw() -> void:
-	draw_rect(Rect2(0,0,282,666), PAPER)
+	draw_rect(Rect2(0,0,282,666),PAPER)
 	line(1,0,1,666,Color("726342"),2)
-	draw_string_outline(face(900),Vector2(17,52),"Wimmelvirus",HORIZONTAL_ALIGNMENT_LEFT,250,36,6,Color.WHITE)
-	lettering("Wimmelvirus",17,52,36,INK,900)
-	disc(59,25,5,TEAL)
-	line(18,72,264,72,Color("d9cea9"))
+	draw_string_outline(face(900),Vector2(18,35),"Wimmelvirus",HORIZONTAL_ALIGNMENT_LEFT,246,30,5,Color.WHITE)
+	lettering("Wimmelvirus",18,35,30,INK,900)
 	if state.is_empty():
 		return
 	var t: int = state.minute
-	var complete := t == CityDay.END
-	box(Rect2(18,88,246,79),INK,13)
+	box(Rect2(18,46,246,40),INK,10)
 	if t >= 840 and t < 1420:
-		disc(53,127,17,PAPER)
-		disc(61,121,16,INK)
+		disc(40,66,11,PAPER)
+		disc(45,62,10,INK)
 	else:
 		for i in 8:
 			var dir := Vector2.from_angle(PI*i/4)
-			draw_line(Vector2(53,127)+dir*17,Vector2(53,127)+dir*22,SUN,3.0,true)
-		disc(53,127,13,SUN)
-	var label := "Tagesende" if complete else ("Pause" if speed == 0 else "Tag 1")
-	lettering(label,92,114,15,Color("98ded1"))
-	lettering(state.time,90,151,35,PAPER,800)
-	lettering("EINWOHNER",19,194,14,TEAL,800)
-	lettering("2.500",148,196,23,INK,800,114,HORIZONTAL_ALIGNMENT_RIGHT)
-	line(19,205,263,205,Color("d9cea9"))
-	var labels := {"home":"Zu Hause","out":"Unterwegs","away":"Am Ziel"}
-	var y := 228
-	for key in labels:
-		lettering(labels[key],19,y,18,INK,600)
-		lettering(str(state.counts[key]),165,y,20,INK,800,97,HORIZONTAL_ALIGNMENT_RIGHT)
-		y += 27
-	box(Rect2(18,295,246,67),Color("fffefa"),12,Color("ded2ab"),2)
-	person(7,Vector2(49,353),0.48)
-	lettering("Gelbe Tasche",85,322,17,INK,800)
-	var where := {"stop_market":"Am Markt","stop_office":"Am Bürohalt","bus":"Im Bus","walk":"Zu Fuß","office":"Im Büro","cafe":"Im Café"}
-	lettering(where.get(state.focus,"Zu Hause"),85,346,17,TEAL)
+			draw_line(Vector2(40,66)+dir*10,Vector2(40,66)+dir*14,SUN,2.0,true)
+		disc(40,66,7,SUN)
+	var label := "Tagesende" if t == CityDay.END else ("Pause" if speed == 0 else "Tag 1")
+	lettering(label,63,72,16,Color("98ded1"))
+	lettering(state.time,156,75,25,PAPER,800,96,RIGHT)
+	_health()
+	var titles := ["Zu Hause","Unterwegs","Am Ziel"]
+	var locations := [state.counts.home,state.counts.out,state.counts.away]
+	for i in titles.size():
+		var x := 15+i*84
+		lettering(titles[i],x,307,14,TEAL,700,84,CENTER)
+		lettering(str(locations[i]),x,327,18,INK,800,84,CENTER)
+	box(Rect2(18,336,246,34),Color("fffefa"),8,Color("ded2ab"),1)
+	if state.focus != &"inactive":
+		person(7,Vector2(34,367),0.28)
+	lettering("Gelbe Tasche",48,358,15,INK,700)
+	var where := {"stop_market":"Am Markt","stop_office":"Am Bürohalt","bus":"Im Bus","walk":"Zu Fuß","office":"Im Büro","cafe":"Im Café","inactive":"Verstorben"}
+	lettering(where.get(state.focus,"Zu Hause"),150,358,15,TEAL,700,106,RIGHT)
 	box(Rect2(18,374,34,27),SUN,8)
 	lettering("1",18,395,19,INK,900,34,HORIZONTAL_ALIGNMENT_CENTER)
 	lettering("Linie 1",63,394,17,INK,800)

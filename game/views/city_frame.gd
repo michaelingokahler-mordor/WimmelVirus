@@ -66,7 +66,15 @@ func sync_minute(day: CityDay) -> void:
 		still[office[i]] = {"site":&"office","pos":feet}
 	for site in SLOTS:
 		_add_people(still,site,_occupants(day,site,SLOTS[site].size()),SLOTS[site])
+	var previous: Array = day.queues.market
+	var boarded := []
+	if _minute >= 0 and _minute == day.minute-1:
+		previous = _fixed.queues.market
+		for id in day.seats:
+			if id and not _fixed.seats.has(id):
+				boarded.append(id)
 	_fixed = {"minute":day.minute,"time":clock_text(day.minute),"counts":counts,
+		"previous_market":previous.duplicate(),"boarded":boarded,
 		"focus":day.places.get(7,&""),"office":office,"still":still,
 		"queues":day.queues.duplicate(true),"seats":day.seats.duplicate(),"last_full":day.last_full}
 	_minute = day.minute
@@ -76,7 +84,7 @@ func build(day: CityDay, fraction: float) -> Dictionary:
 	var frame := _fixed.duplicate()
 	var service := Line1.service(day.minute,fraction)
 	frame.bus_position = service.position
-	frame.door = 1.0 if service.open else 0.0
+	frame.door = smoothstep(0.0,0.35,day.minute%15+fraction) if service.open else 0.0
 	frame.service = service
 	frame.now = day.minute + fraction
 	frame.dark = smoothstep(770,910,frame.now) * (1.0-smoothstep(1370,1440,frame.now))

@@ -66,10 +66,12 @@ func _garage(x: float, busy: bool) -> void:
 
 func _auto(car: Dictionary) -> void:
 	var driver: int = car.ids[0]
-	var coat := Color(PAINT[driver%PAINT.size()])
+	var daylight := smoothstep(0.0,98.0,minf(car.x-134,1402-car.x))
+	var size_factor := lerpf(0.70,1.0,daylight)
+	var coat := Color(PAINT[driver%PAINT.size()]).darkened(0.36*(1.0-daylight))
 	var pos := Vector2(car.x,284 if car.eastbound else 262)
 	var dir := 1.0 if car.eastbound else -1.0
-	draw_set_transform(pos,0.0,Vector2(dir,1))
+	draw_set_transform(pos,0.0,Vector2(dir,1)*size_factor)
 	box(Rect2(-37,-6,77,8),Color("24143189"),4)
 	var roof := -34.0 if driver%2 == 0 else -31.0
 	poly([Vector2(-36,-15),Vector2(-26,roof),Vector2(16,roof),Vector2(30,-17)],INK)

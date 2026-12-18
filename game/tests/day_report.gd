@@ -6,6 +6,12 @@ static func sample(day: CityDay, frame: Dictionary) -> Dictionary:
 		"home":frame.counts.home,"out":frame.counts.out,"away":frame.counts.away}
 	for site in CityDay.SITES:
 		row[site] = day.members[site].size()
+	row.vehicles = day.cars.size()
+	row.drawn_vehicles = frame.cars.size()
+	row.drawn_bus_riders = 0
+	for id in frame.seats:
+		if id and frame.sources.get(id) == &"bus":
+			row.drawn_bus_riders += 1
 	row.visible = frame.visible_ids.size()
 	row.ids = " ".join(frame.visible_ids)
 	return row

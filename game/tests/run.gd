@@ -31,6 +31,7 @@ func run() -> void:
 	test_full_bus()
 	test_cars()
 	test_stable_places()
+	test_detail_motion()
 	test_day_rollover()
 	test_full_day()
 	await test_morning_replay()
@@ -105,6 +106,9 @@ func test_left_loop() -> void:
 	day.advance_minutes(70)
 	var frame := CityFrame.new().build(day,0.0)
 	check(day.members.bus.size() == 5 and not frame.visible_ids.has(1), "test_left_loop: Fahrt außerhalb des Tischs")
+	var row := DayReport.sample(day,frame)
+	check(row.bus == 5 and row.get("drawn_bus_riders",-1) == 0, "test_left_loop: tatsächliche und sichtbare Fahrgäste vermischt")
+	check(row.get("vehicles",-1) == day.cars.size() and row.get("drawn_vehicles",-1) == frame.cars.size(), "test_left_loop: getrennte Autozahlen")
 
 func test_controls() -> void:
 	var main = load("res://main.tscn").instantiate()
@@ -493,6 +497,60 @@ func drawn_once(frame: Dictionary) -> bool:
 			return false
 		seen[id] = true
 	return seen.size() == frame.sources.size()
+
+func test_detail_motion() -> void:
+	if not ResourceLoader.exists("res://views/activity.gd"):
+		check(false, "test_detail_motion: Alltagsszenen fehlen")
+		return
+	var motion = load("res://views/activity.gd")
+	var main = load("res://main.tscn").instantiate()
+	root.add_child(main)
+	main.set_process(false)
+	main.advance_time(30.025)
+	var frame: Dictionary = main.get_node("Table").street.state
+	var start: Array = motion.queue(frame)
+	var boarding: Dictionary = motion.passenger(frame,0)
+	check(boarding.pos.x <= 206, "test_detail_motion: Einstieg vom Türrahmen verdeckt")
+	check(frame.boarded.has(1) and not frame.queues.market.has(1), "test_detail_motion: Einstieg")
+	main.advance_time(0.42)
+	frame = main.get_node("Table").street.state
+	var later: Array = motion.queue(frame)
+	check(start[0].id == later[0].id and start[0].pos.x > later[0].pos.x, "test_detail_motion: Wartende rücken vor")
+	check(motion.passenger(frame,0).pos != boarding.pos and frame.seats[0] == 1, "test_detail_motion: Weg zum Sitz")
+	main.advance_time(24.555)
+	var nav = main.get_node("Table/Navigation")
+	nav.open_detail(&"office")
+	nav.transition.custom_step(1.0)
+	var held: Dictionary = main.day.snapshot()
+	var scenes := {}
+	var sizes := {}
+	var previous := {}
+	var walking := false
+	for tick in 96:
+		var current: Dictionary = main.get_node("Table").street.state
+		var actors: Array = motion.office(current)
+		check(nav.detail.occupants == actors, "test_detail_motion: Bürobild zeigt andere Personen")
+		var ids := []
+		for actor in actors:
+			check(not ids.has(actor.id) and current.office.has(actor.id) and actor.id != 0, "test_detail_motion: Büro-ID")
+			ids.append(actor.id)
+			scenes[actor.pose] = true
+			if previous.has(actor.id) and previous[actor.id].distance_to(actor.pos) > 1:
+				walking = true
+			previous[actor.id] = actor.pos
+		sizes[actors.size()] = true
+		check(ids.has(7), "test_detail_motion: Tasche im Büro")
+		if tick == 0:
+			main.get_node("%Pause").pressed.emit()
+			main.advance_time(1.0)
+			check(motion.office(main.get_node("Table").street.state) == actors and main.day.snapshot() == held, "test_detail_motion: Pause")
+			main.get_node("%Normal").pressed.emit()
+		main.advance_time(0.125)
+	check(sizes.size() > 1 and walking and scenes.has(&"typing") and scenes.has(&"talk"), "test_detail_motion: Büroalltag")
+	main.advance_time(720)
+	check(motion.office(main.get_node("Table").street.state).is_empty(), "test_detail_motion: leeres Büro")
+	check(nav.detail.occupants.is_empty(), "test_detail_motion: leere Detailansicht")
+	main.free()
 
 func test_day_rollover() -> void:
 	var day := CityDay.new()

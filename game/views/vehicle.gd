@@ -1,7 +1,7 @@
 extends "res://views/figures.gd"
 ## The same side elevation is used in the street and on the cutaway model.
 
-func bus(state: Dictionary, origin: Vector2, factor: float, cutaway := false) -> void:
+func bus(state: Dictionary, origin: Vector2, factor: float, cutaway := false, at_stop := false) -> void:
 	var zoom := Vector2(-factor,factor)
 	draw_set_transform(origin,0,zoom)
 	box(Rect2(-531,-37,1086,51),Color("120e115d"),25)
@@ -23,9 +23,18 @@ func bus(state: Dictionary, origin: Vector2, factor: float, cutaway := false) ->
 			line(x-40,-303,x-58,-284,Color("ffffffae"),9)
 		box(Rect2(x-54,-249,108,124),Color("054256"),16)
 		box(Rect2(x-46,-237,92,96),Color("49b1a3"),10)
-		if state.seats[i] != 0:
-			person(state.seats[i],origin+zoom*Vector2(x,-127),factor*1.95,0,true)
-			draw_set_transform(origin,0,zoom)
+	for i in state.seats.size():
+		var id: int = state.seats[i]
+		if not id or (at_stop and state.boarded.has(id) and state.now-state.minute < 0.8):
+			continue
+		if cutaway:
+			var rider := Activity.passenger(state,i)
+			rider.pos = origin+zoom*rider.pos
+			rider.size *= factor
+			actor(rider,rider.pose != &"walk")
+		else:
+			person(id,origin+zoom*Vector2(Line1.seat_x(i),-127),factor*1.95,0,true)
+		draw_set_transform(origin,0,zoom)
 	box(Rect2(-532,-147,1063,73),SUN,20)
 	box(Rect2(-529,-143,1058,12),Color("ffea89"),5)
 	box(Rect2(-527,-105,1052,27),Color("e98711"),7)
@@ -45,6 +54,12 @@ func bus(state: Dictionary, origin: Vector2, factor: float, cutaway := false) ->
 	box(Rect2(236,-332,143,272),INK,9)
 	for y in [-125,-105,-85]:
 		line(248,y,367,y,Color("b4b8ac"),9)
+	var t: float = state.now-state.minute
+	if at_stop and t >= 0.45 and t < 0.8 and not state.boarded.is_empty():
+		var climb := smoothstep(0.45,0.8,t)
+		var feet := origin+zoom*Vector2(307,-85-46*climb)
+		person(state.boarded[0],feet,1.55*factor,sin(climb*TAU))
+		draw_set_transform(origin,0,zoom)
 	var panel: float = 59.0 - state.door * 53.0
 	for x in [245.0,370.0-panel]:
 		box(Rect2(x,-315,panel,235),Color("448596"),4)

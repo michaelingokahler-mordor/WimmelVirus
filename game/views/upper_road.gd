@@ -64,15 +64,15 @@ func _garage(x: float, busy: bool) -> void:
 	draw_set_transform(Vector2.ZERO,0,Vector2.ONE)
 
 func _auto(car: Dictionary) -> void:
-	var driver: int = car.ids[0]
+	var style: int = car.style
 	var daylight := smoothstep(0.0,98.0,minf(car.x-134,1402-car.x))
 	var size_factor := lerpf(0.70,1.0,daylight)
-	var coat := Color(PAINT[driver%PAINT.size()]).darkened(0.36*(1.0-daylight))
+	var coat := Color(PAINT[style%PAINT.size()]).darkened(0.36*(1.0-daylight))
 	var pos := Vector2(car.x,284 if car.eastbound else 262)
 	var dir := 1.0 if car.eastbound else -1.0
 	draw_set_transform(pos,0.0,Vector2(dir,1)*size_factor)
 	box(Rect2(-37,-6,77,8),Color("24143189"),4)
-	var roof := -34.0 if driver%2 == 0 else -31.0
+	var roof := -34.0 if style%2 == 0 else -31.0
 	poly([Vector2(-36,-15),Vector2(-26,roof),Vector2(16,roof),Vector2(30,-17)],INK)
 	poly([Vector2(-33,-16),Vector2(-25,roof+2),Vector2(15,roof+2),Vector2(27,-16)],coat)
 	poly([Vector2(-30,-16),Vector2(-24,roof+5),Vector2(13,roof+5),Vector2(24,-16)],Color("c4eeeb"))

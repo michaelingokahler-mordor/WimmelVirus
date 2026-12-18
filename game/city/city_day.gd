@@ -182,7 +182,8 @@ func _drive() -> void:
 		if waiting.is_empty() or (minute + (0 if eastbound else 1)) % car_limit != 0:
 			continue
 		var ids := waiting.slice(0,car_limit)
-		cars[ids[0]] = {"start":minute,"eastbound":eastbound,"ids":ids}
+		# Keep the original vehicle's paint and shape if somebody takes the wheel.
+		cars[ids[0]] = {"start":minute,"eastbound":eastbound,"ids":ids,"style":ids[0]}
 		for id in ids:
 			_move(id,&"car")
 

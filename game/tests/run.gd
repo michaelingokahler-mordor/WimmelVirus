@@ -790,6 +790,7 @@ func test_health_day() -> void:
 	var projection := CityFrame.new()
 	var seen := {}
 	var peak := 0
+	var bag_red_in_office := false
 	for minute in range(1441):
 		var frame := projection.build(day,0.0)
 		var state := day.state()
@@ -806,6 +807,8 @@ func test_health_day() -> void:
 				return
 		var h: Dictionary = frame.health
 		var c: Dictionary = frame.counts
+		if frame.focus == &"office" and frame.status[7] == &"I":
+			bag_red_in_office = true
 		check([h.quiet,h.sick,h.recovered,h.dead] == [tally.S+tally.E,tally.I,tally.R,tally.D],"test_health_day: Zähler %d" % minute)
 		check(h.quiet+h.sick+h.recovered+h.dead == 2500 and c.home+c.out+c.away+c.inactive == 2500,"test_health_day: Summe %d" % minute)
 		check(frame.curve.size() == minute+1 and frame.curve[-1] == tally.I and day.stats.exposed_curve[minute] == tally.E,"test_health_day: Kurven %d" % minute)
@@ -819,6 +822,8 @@ func test_health_day() -> void:
 		check(riders == seated,"test_health_day: Autos %d" % minute)
 		peak = maxi(peak,h.sick)
 		day.advance_minutes(1)
+	check(peak > 1 and seen.size() > 1,"test_health_day: kein Folgefall beim normalen Start")
+	check(bag_red_in_office,"test_health_day: ID 7 wird im normalen Büroablauf nie rot")
 	var end := day.snapshot()
 	day.advance_minutes(1)
 	check(day.snapshot() == end,"test_health_day: Tagesende")
@@ -954,12 +959,16 @@ func test_retire_in_transit() -> void:
 		day.health.due[victim] = t
 		day.advance_minutes(t-1)
 		check(day.places[victim] == (&"garage_west" if t == 8 else &"car"),"test_retire_in_transit: Start %s" % [test])
+		var before := CityFrame.new().build(day,0.0)
 		day.advance_minutes(1)
 		var remaining := roster.keys()
 		remaining.erase(victim)
 		if t == 15 and not remaining.is_empty():
 			var car: Dictionary = day.cars.get(remaining[0],{})
 			check(car.get("ids") == remaining and car.start == 9 and car.eastbound,"test_retire_in_transit: Fahrerwechsel")
+			var after := CityFrame.new().build(day,0.0)
+			check(before.cars[0].ids == [1,2,3] and after.cars[0].ids == remaining,"test_retire_in_transit: alter Bildstand verändert")
+			check(before.cars[0].get("style",-1) == after.cars[0].get("style",-2),"test_retire_in_transit: Fahrzeug wechselt sein Aussehen")
 		elif t == 15:
 			check(day.cars.is_empty(),"test_retire_in_transit: Geisterauto")
 		day.advance_minutes(23-t)
@@ -990,6 +999,11 @@ func test_encounter_groups() -> void:
 		day._move(id,&"stop_market")
 		day.queues.market.append(id)
 	var groups: Array = sites.groups(day)
+	var grouped := []
+	for group in groups:
+		grouped.append_array(group)
+	grouped.sort()
+	check(grouped == range(1,21),"test_encounter_groups: fehlende oder doppelte Zuordnung")
 	for group in [[1,2],[3,4],[5,6],[7,8],[9,10,11,12,13,14,15,16,17],[18,19,20]]:
 		check(groups.has(group),"test_encounter_groups: Gruppe %s" % [group])
 	for id in range(1,18):

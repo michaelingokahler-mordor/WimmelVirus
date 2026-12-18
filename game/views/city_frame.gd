@@ -103,7 +103,7 @@ func build(day: CityDay, fraction: float) -> Dictionary:
 		var car: Dictionary = day.cars[driver]
 		var travel: float = (frame.now-car.start)/CityDay.DRIVE_TIME
 		var x := lerpf(134.0,1402.0,travel if car.eastbound else 1.0-travel)
-		frame.cars.append({"ids":car.ids,"x":x,"eastbound":car.eastbound})
+		frame.cars.append({"ids":car.ids.duplicate(),"style":car.style,"x":x,"eastbound":car.eastbound})
 		for id in car.ids:
 			sources[id] = &"car"
 	var silhouettes := []

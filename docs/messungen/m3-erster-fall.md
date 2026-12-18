@@ -42,6 +42,8 @@ Alle 24 Kamerafahrten erreichten ihr Ziel. 14 von 12.937 Bildabständen dauerten
 
 ## Sichtprüfung und offener Spieltest
 
+Nach der Zeitmessung haben wir zusätzlich einen Fahrerwechsel auf der oberen Straße geprüft. Beim Wechsel von drei auf zwei Insassen behält der Wagen seine Lackierung und Dachform. Die frühere Aufnahme der Sitzbelegung bleibt erhalten. Der Tagestest prüft außerdem, dass mit Startwert 42 auch im regulären Spiel weitere Fälle auftreten und die Figur mit Tasche im Büro rot wird. Im geprüften Standardlauf geschah das um 10:18 Uhr.
+
 Die Bilder stammen aus dem deutschsprachigen Spiel mit 1.280 × 720 und 1.920 × 1.080. Für die feste Fahrt wurden Haltestelle, Tisch, Bus und Büro aufgenommen. Weitere Aufnahmen zeigen mittags, abends und am Tagesende den regulären Stadtverlauf. Die Ortszahl und die Stadtzahl bleiben in den Detailansichten gleichzeitig lesbar. Die gelbe Tasche behält beim Wechsel zu Rot ihre Farbe.
 
 Noch offen ist die [Beobachtung ohne Einweisung](../superpowers/plans/2026-12-18-erster-fall.md#spieltest-vor-m4). Eine Testperson soll die Tasche wiederfinden, beide Krankenzahlen erklären und schildern, warum die Figur erst im Büro rot wird. Das dient als Ausgangspunkt für den Rückblick in M4.

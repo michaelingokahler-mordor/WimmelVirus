@@ -130,7 +130,7 @@ Beim Abschluss einer Etappe eine Zeile ergänzen. Bei einem offenen Problem die 
 | Planung | 18.12.2026 · Konzeptstand `46f6686` | Spielkonzept und Bildentwürfe vorhanden | Mit 1.1 beginnen |
 | M1 · Technik | 18.12.2026 · Windows x64, `Wimmelvirus-M1.exe` | Beide Auflösungen geprüft. Bus und Haltestelle sind getrennt anwählbar. Alle 30 Zustände mit und ohne Kamerafahrt stimmen überein. Wechsel bei Pause funktioniert. Windows-Start ohne Grafik geprüft. | **Abnahme offen.** Eine Person ohne Einweisung spielen lassen. Gefundene Orte, Wiedererkennen der Tasche und Rückweg aus dem Büro dokumentieren. |
 | M1 · Spieltest | 18.12.2026 · Linie 1, Stand `e422f75` | Erste Fahrt angespielt. | Die Beobachtungen zur Bedienung ohne Einweisung stehen noch aus. |
-| M2 · Stadttag | 18.12.2026 · `a747974` | 1.441 Minutenstände mit je 2.500 eindeutigen IDs. Fünf Bildpaare bei 720p und 1080p geprüft. 32 von 48 Tagesproben im Zielbereich. In vier Läufen alle 151 Stadtminuten identisch. | [Messwerte und Sichtprüfung](messungen/m2-morgen.md) für M8 aufbewahren. An Kreuzungen können Figuren einander verdecken. Wiedererkennen der Tasche mit einer Testperson prüfen. |
+| M2 · Stadttag | 18.12.2026 · `97b6210` | 15 Tests bestanden. 1.441 Minutenstände mit je 2.500 eindeutigen IDs. Fünf Bildpaare bei 720p und 1080p geprüft. 32 von 48 Tagesproben im Zielbereich. In vier Läufen alle 151 Stadtminuten identisch. | [Messwerte und Sichtprüfung](messungen/m2-morgen.md) für M8 aufbewahren. An Kreuzungen können Figuren einander verdecken. Wiedererkennen der Tasche mit einer Testperson prüfen. |
 
 ## Nach der ersten Testversion
 

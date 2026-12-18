@@ -66,59 +66,43 @@ func test_layout() -> void:
 		viewport.free()
 
 func test_trip() -> void:
-	if not ResourceLoader.exists("res://city/trip.gd"):
-		check(false, "test_trip: kein Fahrplan")
-		return
-	var trip = load("res://city/trip.gd").new()
-	var initial: Dictionary = trip.snapshot()
-	var previous := 0.0
-	for t in [5, 9, 10, 15, 24, 25, 30]:
-		trip.advance(t - previous)
-		var current: Dictionary = trip.snapshot()
-		var expected := "stop" if t < 10 else ("bus" if t < 25 else ("walk" if t < 30 else "office"))
-		check(current.places.get(7) == expected, "test_trip: Tasche bei %s" % t)
-		check(current.places.size() == initial.places.size(), "test_trip: Person fehlt")
-		if t == 5:
-			check(current.places.values().count("stop") == 3, "test_trip: drei Wartende")
-		previous = t
-	var finish = trip.snapshot()
-	trip.reset()
-	check(trip.snapshot() == initial, "test_trip: Neustart")
-	trip.advance(9.0)
-	var before: Dictionary = trip.snapshot()
-	trip.advance(2.0)
-	var after: Dictionary = trip.snapshot()
-	check(before.places[7] == "stop" and after.places[7] == "bus", "test_trip: Einstieg übersprungen")
-	check(after.places.values().count("bus") == before.places.values().count("bus") + 1, "test_trip: falsche Belegung")
-	check(before.bus_position == after.bus_position, "test_trip: Bus rollt beim Einsteigen")
-	check(after.queue[4] == initial.queue[3], "test_trip: Schlange rückt über den Einstieg hinaus")
-	trip.advance(25.0)
-	check(trip.snapshot() == finish, "test_trip: Endzustand hängt von Schrittgröße ab")
+	var day := CityDay.new()
+	day.reset(42)
+	var expected := {59:&"stop_market",65:&"stop_market",89:&"stop_market",90:&"bus",
+		105:&"walk",110:&"office",390:&"cafe",870:day.people[7].home}
+	for t in expected:
+		day.advance_minutes(t - day.minute)
+		check(day.places[7] == expected[t], "test_trip: Tasche bei %s" % t)
+	day.reset(42)
+	day.advance_minutes(89)
+	var before := day.snapshot()
+	day.advance_minutes(2)
+	check(before.queues.market.has(7) and day.seats.count(7) == 1, "test_trip: Einstieg übersprungen")
 
 func test_controls() -> void:
 	var main = load("res://main.tscn").instantiate()
 	root.add_child(main)
 	main.set_process(false)
-	if not main.has_method("advance_time"):
-		check(false, "test_controls: Spieluhr fehlt")
-	else:
-		main.advance_time(5.0)
-		main.get_node("%Pause").pressed.emit()
-		var held = main.trip.snapshot()
-		main.advance_time(4.0)
-		check(main.trip.snapshot() == held, "test_controls: Pause läuft weiter")
-		check(main.get_node("Table").street.state == held, "test_controls: Anzeige passt nicht zur Uhr")
-		main.get_node("%Double").pressed.emit()
-		main.advance_time(2.5)
-		check(main.trip.snapshot().places[7] == "bus", "test_controls: 2×")
-		main.get_node("%Reset").pressed.emit()
-		check(main.trip.snapshot().elapsed == 0.0, "test_controls: Neustart")
-		main.get_node("%Double").pressed.emit()
-		main.advance_time(15.0)
-		check(main.trip.snapshot().places[7] == "office", "test_controls: Ende bei 2×")
-		check(main.get_node("%Double").disabled, "test_controls: Zeitraffer nach Fahrtende")
-		main.get_node("%Reset").pressed.emit()
-		check(not main.get_node("%Double").disabled, "test_controls: Neustart ohne Geschwindigkeitswahl")
+	main.advance_time(29.625)
+	main.get_node("%Pause").pressed.emit()
+	var held = main.day.snapshot()
+	var image = main.get_node("Table").street.state
+	main.advance_time(4.0)
+	check(main.day.snapshot() == held and image == main.get_node("Table").street.state, "test_controls: Pause läuft")
+	check(held.minute == 59 and is_equal_approx(main.fraction,0.25), "test_controls: Zeitrest")
+	main.get_node("%Double").pressed.emit()
+	main.advance_time(1.5)
+	check(main.day.minute == 65 and main.day.queues.market == [7], "test_controls: 2×")
+	check("voll" in main.get_node("Ticker/Strip").headline, "test_controls: voller Bus")
+	main.advance_time(6.25)
+	check(main.day.seats.has(7), "test_controls: zweiter Bus")
+	main.get_node("%Reset").pressed.emit()
+	check(main.day.minute == 0 and main.fraction == 0, "test_controls: Neustart")
+	main.get_node("%Double").pressed.emit()
+	main.advance_time(360)
+	check(main.day.minute == 1440 and main.get_node("%Double").disabled, "test_controls: Tagesende")
+	main.get_node("%Reset").pressed.emit()
+	check(not main.get_node("%Double").disabled, "test_controls: Neustart ohne Geschwindigkeitswahl")
 	main.free()
 
 func test_targets() -> void:
@@ -129,16 +113,16 @@ func test_targets() -> void:
 	if not table.has_method("target_at"):
 		check(false, "test_targets: Klickflächen fehlen")
 	else:
-		main.advance_time(5)
+		main.advance_time(30)
 		var unit: Vector2 = table.size / Vector2(1536,1024)
 		check(table.target_at(Vector2(446,785)*unit) == &"bus", "test_targets: Fahrzeug")
-		check(table.target_at(Vector2(380,638)*unit) == &"stop", "test_targets: Dach")
+		check(table.target_at(Vector2(380,655)*unit) == &"stop", "test_targets: Dach")
 		for y in [734,735,736]:
 			var expected := &"stop" if y < 735 else &"bus"
 			check(table.target_at(Vector2(380,y)*unit) == expected, "test_targets: Kante %d" % y)
 		check(table.target_at(Vector2(760,813)*unit) == &"", "test_targets: Straße")
-		check(table.target_at(Vector2(1240,425)*unit) == &"office", "test_targets: Büro")
-		main.advance_time(19)
+		check(table.target_at(Vector2(1240,520)*unit) == &"office", "test_targets: Büro")
+		main.advance_time(7.5)
 		check(table.target_at(Vector2(446,785)*unit) == &"", "test_targets: Bus schon weiter")
 		check(table.target_at(Vector2(1125,785)*unit) == &"bus", "test_targets: Bus am Büro")
 	main.free()
@@ -161,17 +145,17 @@ func test_navigation() -> void:
 		main.free()
 		return
 	await process_frame
-	main.advance_time(2.0)
+	main.advance_time(35.0)
 	var table = main.get_node("Table")
 	var unit: Vector2 = table.size / Vector2(1536,1024)
-	var point: Vector2 = main.trip.snapshot().bus_position - Vector2(0,59)
+	var point: Vector2 = table.street.state.bus_position - Vector2(0,59)
 	click_at(point*unit)
 	click_at(point*unit)
 	nav.open_detail(&"office")
 	await create_timer(0.7).timeout
 	check(nav.active == &"bus" and not nav.moving, "test_navigation: Doppelklick")
 	check(nav.get_child_count() == 1, "test_navigation: gestapelte Ansichten")
-	click_at(Vector2(1240,425)*unit)
+	click_at(Vector2(1240,520)*unit)
 	check(nav.active == &"bus", "test_navigation: Klick trifft die Stadt im Hintergrund")
 	nav.back_to_table()
 	await create_timer(0.7).timeout
@@ -185,22 +169,26 @@ func test_view_independence() -> void:
 		root.add_child(game)
 		game.set_process(false)
 	var nav = touring.get_node("Table/Navigation")
-	var visits := {5:&"stop",12:&"bus",18:&"office"}
-	for second in range(1,31):
-		plain.advance_time(1.0)
-		touring.advance_time(1.0)
-		if visits.has(second):
-			nav.open_detail(visits[second])
+	var visits := {53:&"stop",69:&"bus",81:&"office"}
+	for t in range(1,111):
+		plain.advance_time(0.5)
+		touring.advance_time(0.5)
+		if visits.has(t):
+			nav.open_detail(visits[t])
 			await create_timer(0.6).timeout
-			check(nav.active == visits[second] and not nav.moving, "test_view_independence: Ort %d" % second)
-		var reference: Dictionary = plain.trip.snapshot()
+			check(nav.active == visits[t] and not nav.moving, "test_view_independence: Ort %d" % t)
+		var reference: Dictionary = plain.day.state()
+		var frame: Dictionary = touring.get_node("Table").street.state
+		check(frame.counts.office == reference.members.office.size(), "test_view_independence: Büro")
+		check(frame.seats == reference.seats and frame.counts.stop == reference.queues.market.size(), "test_view_independence: Fahrt")
+		check(frame.counts.home + frame.counts.out + frame.counts.away == 2500, "test_view_independence: Summe")
 		if nav.detail:
-			check(nav.detail.state == reference, "test_view_independence: Anzeige %d" % second)
-		if second in [11,16,30]:
+			check(nav.detail.state == frame, "test_view_independence: Anzeige %d" % t)
+		if t in [65,77,110]:
 			nav.back_to_table()
 			await create_timer(0.6).timeout
-			check(nav.active == &"" and not nav.moving, "test_view_independence: Rückkehr %d" % second)
-		check(touring.trip.snapshot() == reference, "test_view_independence: Abweichung bei %d" % second)
+			check(nav.active == &"" and not nav.moving, "test_view_independence: Rückkehr %d" % t)
+		check(touring.day.state() == reference, "test_view_independence: Abweichung bei %d" % t)
 	plain.free()
 	touring.free()
 
@@ -208,35 +196,35 @@ func test_paused_navigation() -> void:
 	var main = load("res://main.tscn").instantiate()
 	root.add_child(main)
 	main.set_process(false)
-	main.advance_time(12)
+	main.advance_time(48.125)
 	var nav = main.get_node("Table/Navigation")
-	var before: Dictionary = main.trip.snapshot()
+	var before: Dictionary = main.day.snapshot()
 	click_at(Vector2(1056,556))
 	main.set_process(true)
 	nav.open_detail(&"bus")
 	await create_timer(0.6).timeout
 	check(nav.active == &"bus" and not nav.moving, "test_paused_navigation: Hinfahrt hängt")
-	check(main.trip.snapshot() == before, "test_paused_navigation: Zeit im Bus verstrichen")
+	check(main.day.snapshot() == before, "test_paused_navigation: Zeit im Bus verstrichen")
 	click_at(Vector2(107,38))
 	await create_timer(0.6).timeout
 	main.set_process(false)
 	check(nav.active == &"" and not nav.moving, "test_paused_navigation: Rückweg hängt")
-	check(main.trip.snapshot() == before, "test_paused_navigation: Fahrt bei Pause verändert")
+	check(main.day.snapshot() == before, "test_paused_navigation: Fahrt bei Pause verändert")
 	click_at(Vector2(1140,556))
-	main.advance_time(18.0)
-	check(main.trip.snapshot().places[7] == "office", "test_paused_navigation: Fortsetzen")
+	main.advance_time(7.0)
+	check(main.day.snapshot().places[7] == "office", "test_paused_navigation: Fortsetzen")
 	main.free()
 
 func test_restart() -> void:
 	var main = load("res://main.tscn").instantiate()
 	root.add_child(main)
 	main.set_process(false)
-	var initial: Dictionary = main.trip.snapshot()
+	var initial: Dictionary = main.day.snapshot()
 	var nav = main.get_node("Table/Navigation")
 	var world = main.get_node("Table/World")
 	var original: Transform2D = world.transform
 	for phase in ["office","opening","returning"]:
-		main.advance_time(30)
+		main.advance_time(720)
 		nav.open_detail(&"office")
 		await create_timer(0.18 if phase == "opening" else 0.6).timeout
 		if phase == "returning":
@@ -247,7 +235,7 @@ func test_restart() -> void:
 		await create_timer(0.55).timeout
 		check(nav.active.is_empty() and not nav.detail and world.transform.is_equal_approx(original),
 				"test_restart: alter Zoom läuft nach " + phase)
-		check(main.trip.snapshot() == initial and main.speed == 1, "test_restart: Uhr " + phase)
+		check(main.day.snapshot() == initial and main.speed == 1, "test_restart: Uhr " + phase)
 	main.free()
 
 func test_stationary_pointer() -> void:
@@ -258,7 +246,7 @@ func test_stationary_pointer() -> void:
 	var main = load("res://main.tscn").instantiate()
 	viewport.add_child(main)
 	main.set_process(false)
-	main.advance_time(30)
+	main.advance_time(720)
 	var table = main.get_node("Table")
 	var nav = table.get_node("Navigation")
 	nav.open_detail(&"bus")
@@ -266,7 +254,7 @@ func test_stationary_pointer() -> void:
 	nav.back_to_table()
 	await create_timer(0.15).timeout
 	var event := InputEventMouseMotion.new()
-	event.position = Vector2(796,320)
+	event.position = Vector2(796,345)
 	viewport.push_input(event,true)
 	await create_timer(0.48).timeout
 	check(table.hovered == &"office", "test_stationary_pointer: Umriss fehlt nach Rückkehr")

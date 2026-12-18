@@ -1,10 +1,8 @@
 extends "res://views/figures.gd"
 ## The same side elevation is used in the street and on the cutaway model.
 
-const SEATS := [1,2,3,7,4]
-
 func bus(state: Dictionary, origin: Vector2, factor: float, cutaway := false) -> void:
-	var zoom := Vector2(factor, factor)
+	var zoom := Vector2(-factor if state.inbound else factor, factor)
 	draw_set_transform(origin,0,zoom)
 	box(Rect2(-531,-37,1086,51),Color("120e115d"),25)
 	box(Rect2(-415,-407,450,54),Color("eff0dc"),14,INK,7)
@@ -15,8 +13,8 @@ func bus(state: Dictionary, origin: Vector2, factor: float, cutaway := false) ->
 	box(Rect2(-530,-330,1058,204),INK,18)
 	box(Rect2(-512,-315,736,176),Color("9dd7de"),9)
 	box(Rect2(-512,-237,736,98),Color("4e8d9f"))
-	for i in SEATS.size():
-		var x := -441 + 143*i
+	for i in state.seats.size():
+		var x: int = -441 + 143*i
 		if cutaway:
 			line(x-64,-315,x-64,-259,Color("936217"),6)
 			draw_arc(Vector2(x-64,-256),11,0,TAU,24,SUN,6,true)
@@ -25,8 +23,8 @@ func bus(state: Dictionary, origin: Vector2, factor: float, cutaway := false) ->
 			line(x-40,-303,x-58,-284,Color("ffffffae"),9)
 		box(Rect2(x-54,-249,108,124),Color("054256"),16)
 		box(Rect2(x-46,-237,92,96),Color("49b1a3"),10)
-		if state.places[SEATS[i]] == "bus":
-			person(SEATS[i],origin+zoom*Vector2(x,-127),factor*1.95,0,true)
+		if state.seats[i] != 0:
+			person(state.seats[i],origin+zoom*Vector2(x,-127),factor*1.95,0,true)
 			draw_set_transform(origin,0,zoom)
 	box(Rect2(-532,-147,1063,73),SUN,20)
 	box(Rect2(-529,-143,1058,12),Color("ffea89"),5)
@@ -41,7 +39,6 @@ func bus(state: Dictionary, origin: Vector2, factor: float, cutaway := false) ->
 	line(431,-162,478,-164,INK,14)
 	line(473,-175,491,-149,INK,8)
 	box(Rect2(400,-349,104,75),INK,12)
-	lettering("1",400,-285,65,SUN,900,104,HORIZONTAL_ALIGNMENT_CENTER)
 	box(Rect2(481,-130,55,34),PAPER,8,INK,5)
 	box(Rect2(-537,-144,35,51),RED,9,INK,5)
 	# Sliding door panels reveal the steps at a halt.
@@ -61,5 +58,8 @@ func bus(state: Dictionary, origin: Vector2, factor: float, cutaway := false) ->
 			var p := Vector2(x,-73) + Vector2.from_angle(i*TAU/5 + state.bus_position.x/20.0)*17
 			disc(p.x,p.y,5,INK)
 	disc(-118,-86,46,INK)
-	lettering("1",-164,-61,72,SUN,900,92,HORIZONTAL_ALIGNMENT_CENTER)
+	# Keep the destination numbers readable in both directions.
+	draw_set_transform(origin,0,Vector2.ONE*factor)
+	lettering("1",-504 if state.inbound else 400,-285,65,SUN,900,104,HORIZONTAL_ALIGNMENT_CENTER)
+	lettering("1",72 if state.inbound else -164,-61,72,SUN,900,92,HORIZONTAL_ALIGNMENT_CENTER)
 	draw_set_transform(Vector2.ZERO, 0, Vector2.ONE)

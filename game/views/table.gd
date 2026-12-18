@@ -7,8 +7,9 @@ var hovered: StringName
 var inside := false
 
 func _ready() -> void:
-	for point in [Vector2(304,622), Vector2(998,618)]:
+	for point in [Vector2(320,642), Vector2(965,642)]:
 		var stop := Shelter.new()
+		stop.scale = Vector2.ONE * 0.72
 		stop.position = point
 		stop.mouse_filter = MOUSE_FILTER_IGNORE
 		$World.add_child(stop)
@@ -33,8 +34,8 @@ func _fit() -> void:
 
 func _bounds(place: StringName) -> Rect2:
 	match place:
-		&"stop": return Rect2(237,597,276,138)
-		&"office": return Rect2(1064,285,354,311)
+		&"stop": return Rect2(272,626,202,109)
+		&"office": return Rect2(1122,450,226,204)
 		&"bus": return Rect2(street.state.bus_position - Vector2(146,109), Vector2(292,113))
 	return Rect2()
 

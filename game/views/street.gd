@@ -8,14 +8,17 @@ var frame: Rect2
 func _draw() -> void:
 	if state.is_empty():
 		return
-	var t: float = state.elapsed
-	for id in [5,6,7]:
-		if state.places[id] == "office":
-			person(id, {5: Vector2(1148,471),6: Vector2(1297,392),7: Vector2(1241,575)}[id],0.46)
-	if state.places[7] == "walk":
-		person(7,state.foot,0.64,0.62*sin(t*10))
-	for id in state.queue:
-		person(id,state.queue[id],0.65,queue_stride(state.queue[id].x))
+	for i in state.office.size():
+		var feet := Vector2(1155+52*(i%4),524+54*floori(i/4.0))
+		person(state.office[i],feet,0.27)
+	for id in state.walkers:
+		var pos: Vector2 = state.walkers[id]
+		person(id,pos,0.36 if id == 7 else 0.245,0.55*sin(state.now*5 + id))
+	for stop in state.queues:
+		var waiting: Array = state.queues[stop]
+		for i in mini(9,waiting.size()):
+			var x := (476 if stop == &"market" else 1108) - 25*i
+			person(waiting[i],Vector2(x,730),0.34)
 	bus(state,state.bus_position,BUS_SCALE)
 	if not highlight.is_empty():
 		var bounds := frame

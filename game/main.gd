@@ -1,10 +1,13 @@
 extends Control
 
-const Trip := preload("res://city/trip.gd")
-var trip := Trip.new()
+const SEED := 42
+var day := CityDay.new()
+var projection := CityFrame.new()
+var fraction := 0.0
 var speed := 1.0
 
 func _ready() -> void:
+	day.reset(SEED)
 	resized.connect(_fit)
 	$Sidebar/PanelArt.speed_selected.connect(_speed_selected)
 	$Sidebar/PanelArt.restart.connect(_restart)
@@ -15,12 +18,19 @@ func _process(delta: float) -> void:
 	advance_time(delta)
 
 func advance_time(delta: float) -> void:
-	if speed > 0 and trip.elapsed < Trip.END:
-		trip.advance(delta * speed)
-		_render()
+	if speed <= 0 or day.minute >= CityDay.END or delta <= 0:
+		return
+	fraction += delta * speed * 2.0
+	var steps := floori(fraction+0.0000001)
+	if steps > 0:
+		day.advance_minutes(steps)
+		fraction = 0.0 if day.minute == CityDay.END else maxf(0,fraction-steps)
+	_render()
 
 func _restart() -> void:
-	trip.reset()
+	day.reset(SEED)
+	projection = CityFrame.new()
+	fraction = 0.0
 	$Table/Navigation.reset_view()
 	_speed_selected(1.0)
 
@@ -29,7 +39,7 @@ func _speed_selected(value: float) -> void:
 	_render()
 
 func _render() -> void:
-	var state := trip.snapshot()
+	var state := projection.build(day,fraction)
 	$Table.render(state)
 	$Sidebar/PanelArt.render(state,speed)
 	$Ticker/Strip.render(state)

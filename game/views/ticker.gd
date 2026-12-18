@@ -3,17 +3,20 @@ extends "res://views/paint.gd"
 var headline := ""
 
 func render(state: Dictionary) -> void:
-	var message := "Guten Morgen! Die Linie 1 fährt vom Marktplatz zum Büro."
-	if state.elapsed >= 30:
-		message = "Die gelbe Tasche ist im Büro angekommen. Die nächste Fahrt startet mit „Neu starten“."
-	elif state.elapsed >= 25:
-		message = "Noch ein kurzer Fußweg über den Platz, dann beginnt der Arbeitstag."
-	elif state.elapsed >= 15:
-		message = "Die Linie 1 verlässt den Marktplatz. Nächster Halt am Büro."
-	elif state.elapsed >= 10:
-		message = "Die gelbe Tasche fährt jetzt mit. Wer entdeckt sie im Bus?"
-	elif state.elapsed >= 5:
-		message = "Der Bus hält am Marktplatz. Drei Fahrgäste wollen einsteigen."
+	var t: int = state.minute
+	var message := "Guten Morgen! Die erste Linie 1 fährt um 06:35 Uhr vom Marktplatz ab."
+	if t == CityDay.END:
+		message = "Ein Tag in der Kleinstadt ist vorbei. Mit „Neu starten“ kannst du ihn noch einmal erleben."
+	elif t >= 900:
+		message = "Die letzte Linie 1 ist am Marktplatz angekommen. Jetzt geht es zu Fuß weiter."
+	elif state.last_full >= 0 and t - state.last_full < 12:
+		message = "Linie 1 voll – Fahrgäste warten auf den nächsten Bus."
+	elif state.service.open:
+		var stop := "Büro" if state.service.inbound else "Marktplatz"
+		message = "Die Linie 1 hält am %s. Noch %d von 5 Plätzen frei." % [stop,5-state.counts.bus]
+	elif state.service.running:
+		var stop := "Marktplatz" if state.service.inbound else "Büro"
+		message = "Die Linie 1 fährt zum %s. Im Büro sind gerade %d Personen." % [stop,state.counts.office]
 	if message != headline:
 		headline = message
 		queue_redraw()

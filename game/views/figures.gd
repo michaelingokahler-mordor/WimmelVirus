@@ -1,10 +1,6 @@
 extends "res://views/paint.gd"
 ## Origin at the feet. At scale 1 a standing figure is 100 units tall.
 
-func queue_stride(x: float) -> float:
-	# Two steps per 65-unit gap. Standing passengers keep both feet on the ground.
-	return 0.62 * sin((x - 465.0) * TAU / 32.5)
-
 func person(id: int, feet: Vector2, factor: float, stride := 0.0, seated := false) -> void:
 	draw_set_transform(feet, 0, Vector2(factor, factor))
 	var navy := Color("102969")

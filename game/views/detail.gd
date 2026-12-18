@@ -43,16 +43,20 @@ func _draw() -> void:
 	box(Rect2(0,0,998,80),Color("fff7def5"))
 	line(0,80,998,80,INK,2)
 	lettering(TITLES[place],236,50,27,INK,800,522,HORIZONTAL_ALIGNMENT_CENTER)
-	var count: int = state.places.values().count(String(place))
+	var count: int = state.counts[place]
 	var noun := "Person" if count == 1 else "Personen"
 	if place == &"bus":
 		noun = "Fahrgast" if count == 1 else "Fahrgäste"
-	lettering("%d %s" % [count,noun],772,49,21,TEAL,700,199,HORIZONTAL_ALIGNMENT_RIGHT)
+	var occupancy := "%d %s" % [count,noun]
+	if place == &"office" and count > state.office.size():
+		occupancy = "%d von %d im Bild" % [state.office.size(),count]
+	lettering(occupancy,727,49,20,TEAL,700,244,HORIZONTAL_ALIGNMENT_RIGHT)
 	match place:
 		&"bus":
 			bus(state, Vector2(499,580),0.85,true)
 		&"office":
-			person(5,Vector2(315,464),1.69)
-			person(6,Vector2(675,453),1.69)
-			if state.places[7] == "office":
-				person(7,Vector2(493,570),1.94)
+			var slots := [Vector2(197,438),Vector2(324,451),Vector2(664,451),Vector2(775,438),
+				Vector2(527,461),Vector2(121,535),Vector2(881,535),Vector2(250,567),
+				Vector2(744,567),Vector2(378,559),Vector2(621,559),Vector2(500,582)]
+			for i in state.office.size():
+				person(state.office[i],slots[i],1.22 if i < 5 else 1.36)

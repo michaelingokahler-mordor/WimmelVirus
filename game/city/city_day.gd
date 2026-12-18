@@ -127,7 +127,13 @@ func _rebuild_members() -> void:
 			members[site] = []
 		members[site].append(id)
 
-func snapshot() -> Dictionary:
-	return {"minute":minute,"people":people,"places":places,"members":members,
+## Live indices, read-only to consumers. Use snapshot for comparisons over time.
+func state() -> Dictionary:
+	return {"minute":minute,"places":places,"members":members,
 		"walks":walks,"queues":queues,"seats":seats,"next":_next,
-		"destinations":_destinations,"last_full":last_full}.duplicate(true)
+		"destinations":_destinations,"last_full":last_full}
+
+func snapshot() -> Dictionary:
+	var s := state()
+	s.people = people
+	return s.duplicate(true)

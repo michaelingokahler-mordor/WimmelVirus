@@ -3,7 +3,7 @@ extends "res://views/figures.gd"
 signal speed_selected(value: float)
 signal restart
 
-const Trip := preload("res://city/trip.gd")
+
 var state: Dictionary
 var controls := {}
 var speed := 1.0
@@ -21,10 +21,14 @@ func _ready() -> void:
 	action("Reset","Neu starten",Rect2(18,591,246,48),true).pressed.connect(restart.emit)
 
 func render(snapshot: Dictionary, rate: float) -> void:
+	if not state.is_empty() and state.minute == snapshot.minute and rate == speed:
+		for value in controls:
+			controls[value].set_pressed_no_signal(value == speed)
+		return
 	state = snapshot
 	speed = rate
 	for value in controls:
-		var complete: bool = state.elapsed >= Trip.END
+		var complete: bool = state.minute == CityDay.END
 		controls[value].disabled = complete
 		controls[value].set_pressed_no_signal(not complete and value == speed)
 	queue_redraw()
@@ -38,26 +42,38 @@ func _draw() -> void:
 	line(18,72,264,72,Color("d9cea9"))
 	if state.is_empty():
 		return
-	box(Rect2(18,91,46,36), SUN, 10)
-	lettering("1",18,117,24,INK,900,46,HORIZONTAL_ALIGNMENT_CENTER)
-	lettering("Linie 1",76,118,25,INK,800)
-	lettering("Marktplatz → Büro",18,155,19,INK,600)
-	box(Rect2(18,177,246,102),Color("fffefa"),14,Color("ded2ab"),2)
-	person(7,Vector2(54,263),0.66)
-	lettering("Gelbe Tasche",96,216,20,INK,800)
-	var where := {"stop":"Wartet","bus":"Im Bus","walk":"Zu Fuß","office":"Im Büro"}
-	lettering(where[state.places[7]],96,248,20,TEAL)
-	lettering("PERSONEN",19,315,14,TEAL,800)
-	var labels := {"stop":"Am Marktplatz","bus":"Im Bus","office":"Im Büro"}
-	var y := 349
-	for place in labels:
-		lettering(labels[place],19,y,18,INK,600)
-		lettering(str(state.places.values().count(place)),216,y,20,INK,800,46,HORIZONTAL_ALIGNMENT_RIGHT)
-		y += 34
-	line(18,438,264,438,Color("d9cea9"))
-	var complete: bool = state.elapsed >= Trip.END
-	var status := "Angekommen" if complete else ("Pause" if speed == 0 else "Fahrzeit")
-	lettering(status,18,476,18,TEAL,700)
-	lettering("0:%02d" % int(state.elapsed),182,478,26,INK,800,80,HORIZONTAL_ALIGNMENT_RIGHT)
-	box(Rect2(18,496,246,8),Color("e5d9b8"),4)
-	box(Rect2(18,496,246*state.elapsed/Trip.END,8),TEAL,4)
+	var t: int = state.minute
+	var complete := t == CityDay.END
+	box(Rect2(18,88,246,79),INK,13)
+	if t >= 840 and t < 1420:
+		disc(53,127,17,PAPER)
+		disc(61,121,16,INK)
+	else:
+		for i in 8:
+			var dir := Vector2.from_angle(PI*i/4)
+			draw_line(Vector2(53,127)+dir*17,Vector2(53,127)+dir*22,SUN,3.0,true)
+		disc(53,127,13,SUN)
+	var label := "Tagesende" if complete else ("Pause" if speed == 0 else "Tag 1")
+	lettering(label,92,114,15,Color("98ded1"))
+	lettering(state.time,90,151,35,PAPER,800)
+	lettering("EINWOHNER",19,207,14,TEAL,800)
+	lettering("2.500",148,209,24,INK,800,114,HORIZONTAL_ALIGNMENT_RIGHT)
+	line(19,223,263,223,Color("d9cea9"))
+	var labels := {"home":"Zu Hause","out":"Unterwegs","away":"Am Ziel"}
+	var y := 253
+	for key in labels:
+		lettering(labels[key],19,y,18,INK,600)
+		lettering(str(state.counts[key]),165,y,20,INK,800,97,HORIZONTAL_ALIGNMENT_RIGHT)
+		y += 33
+	box(Rect2(18,341,246,89),Color("fffefa"),14,Color("ded2ab"),2)
+	person(7,Vector2(51,412),0.54)
+	lettering("Gelbe Tasche",90,373,18,INK,800)
+	var where := {"stop_market":"Am Markt","stop_office":"Am Bürohalt","bus":"Im Bus","walk":"Zu Fuß","office":"Im Büro","cafe":"Im Café"}
+	lettering(where.get(state.focus,"Zu Hause"),90,403,18,TEAL)
+	box(Rect2(18,450,34,30),SUN,9)
+	lettering("1",18,472,20,INK,900,34,HORIZONTAL_ALIGNMENT_CENTER)
+	lettering("Linie 1",63,472,18,INK,800)
+	lettering("%d / 5 Plätze" % state.counts.bus,141,472,16,TEAL,700,121,HORIZONTAL_ALIGNMENT_RIGHT)
+	box(Rect2(18,501,246,7),Color("e5d9b8"),4)
+	if t > 0:
+		box(Rect2(18,501,246.0*t/CityDay.END,7),TEAL,4)
